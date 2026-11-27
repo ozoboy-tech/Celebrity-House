@@ -1,0 +1,7 @@
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteRule ^(?:content|templates)(?:/|$) 404.php [END]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [END]
