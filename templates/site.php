@@ -31,6 +31,9 @@ function whatsapp_link(array $site): string
 function icon(string $name): string
 {
     $paths = [
+        'nav-home' => '<path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+        'nav-gallery' => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-4 3 2 3-3 3 3"/>',
+        'nav-news' => '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/>',
         'arrow' => '<path d="M6 18 18 6M8 6h10v10"/>',
         'next' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
         'previous' => '<path d="M20 12H5m6-6-6 6 6 6"/>',
@@ -40,6 +43,7 @@ function icon(string $name): string
         'megaphone' => '<path d="M4 10h5l9-4v12l-9-4H4zm4 4 2 5m11-9v4"/>',
         'people' => '<circle cx="9" cy="8" r="3"/><path d="M3 19v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5"/>',
         'spark' => '<path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/>',
+        'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
         'pin' => '<path d="M19 10c0 4.2-7 10-7 10s-7-5.8-7-10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
         'target' => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
         'social' => '<path d="M20 11.5a8 8 0 0 1-8 8 8.3 8.3 0 0 1-3.2-.6L4 20l1.1-4.3A8 8 0 1 1 20 11.5Z"/><path d="M8 12h8"/>',
@@ -128,6 +132,12 @@ function site_head(array $site, string $title, string $description, bool $home =
       <meta name="theme-color" content="#150e28">
       <link rel="icon" href="<?= h(site_path('assets/favicon.svg')) ?>" type="image/svg+xml">
       <link rel="stylesheet" href="<?= h(site_path('assets/site.css')) ?>">
+      <?php if ($home): ?>
+        <link rel="stylesheet" href="<?= h(site_path('assets/home-motion.css')) ?>">
+        <script src="<?= h(site_path('assets/home-motion.js')) ?>"></script>
+      <?php endif; ?>
+      <link rel="stylesheet" href="<?= h(site_path('assets/nav-gooey.css')) ?>">
+      <script defer src="<?= h(site_path('assets/nav-gooey.js')) ?>"></script>
       <script defer src="<?= h(site_path('assets/site.js')) ?>"></script>
       <?php if ($home):
           $organization = [
@@ -152,11 +162,53 @@ function site_head(array $site, string $title, string $description, bool $home =
     <?php
 }
 
-function nav_links(array $site): void
+function nav_links(array $site, bool $desktop = false): void
 {
-    foreach ($site['nav'] as $id => $label) {
-        echo '<a href="' . h(home_link($id)) . '">' . h($label) . '</a>';
+    $icons = [
+        'accueil' => 'nav-home',
+        'services' => 'megaphone',
+        'realisations' => 'nav-gallery',
+        'a-propos' => 'people',
+        'actualites' => 'nav-news',
+        'contact' => 'social',
+    ];
+    $script = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    $isHome = $script === 'index.php';
+    $isNews = $script === 'actualites.php';
+
+    if ($desktop) {
+        ?>
+        <svg class="nav-gooey-filter" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="chm-nav-liquid" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
+              <feColorMatrix in="blur" type="matrix"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 23 -10" result="goo"/>
+              <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+            </filter>
+          </defs>
+        </svg>
+        <span class="nav-gooey-layer" aria-hidden="true">
+          <span class="nav-gooey-pill"></span>
+        </span>
+        <?php
     }
+
+        foreach ($site['nav'] as $id => $label) {
+        $href = $id === 'actualites' ? site_path('actualites.php') : home_link($id);
+        $current = '';
+
+        if ($isHome && $id === 'accueil') {
+            $current = ' aria-current="location"';
+        } elseif ($isNews && $id === 'actualites') {
+            $current = ' aria-current="page"';
+        }
+
+        echo '<a class="nav-item" data-nav-link="' . h($id) . '" href="'
+            . h($href) . '"' . $current . '>'
+            . icon($icons[$id] ?? 'spark') . '<span>' . h($label) . '</span></a>';
+    }
+
     echo button_link($site['cta']['button'], home_link('contact'));
 }
 
@@ -171,7 +223,9 @@ function site_header(array $site): void
         <button class="menu-toggle icon-control" type="button" aria-controls="navigation-mobile" aria-expanded="false">
           <?= h($ui['menu']) ?><?= icon('menu') ?>
         </button>
-        <nav class="nav" aria-label="<?= h($ui['navigation']) ?>"><?php nav_links($site); ?></nav>
+          <nav class="nav" data-gooey-nav aria-label="<?= h($ui['navigation']) ?>">
+          <?php nav_links($site, desktop: true); ?>
+        </nav>
       </div>
     </header>
     <dialog class="mobile-menu" id="navigation-mobile" aria-label="<?= h($ui['navigation']) ?>">
@@ -187,36 +241,85 @@ function site_header(array $site): void
 function site_footer(array $site): void
 {
     $ui = $site['ui'];
+    $footer = $site['footer'];
+    $newsletter = $footer['newsletter'];
+    $draft = 'mailto:' . $site['email'] . '?subject=' . rawurlencode($newsletter['subject']);
     ?>
     <footer class="footer dark">
       <div class="container">
-        <div class="footer-grid">
-          <div>
+        <div class="footer-intro">
+          <div class="footer-identity">
             <?= brand($site) ?>
-            <p><?= h($site['footer']['description']) ?></p>
+            <p><?= h($footer['description']) ?></p>
           </div>
-          <div>
-            <h2><?= h($site['footer']['explore']) ?></h2>
-            <nav aria-label="<?= h($ui['footerNavigation']) ?>">
-              <?php foreach ($site['nav'] as $id => $label): ?>
-                <a href="<?= h(home_link($id)) ?>"><?= h($label) ?></a>
-              <?php endforeach; ?>
-            </nav>
-          </div>
-          <div>
-            <h2><?= h($site['footer']['contact']) ?></h2>
-            <div class="footer-links">
-              <a href="<?= h(whatsapp_link($site)) ?>"><?= h($ui['whatsapp'] . ' · ' . $site['whatsappDisplay']) ?></a>
-              <a href="<?= h('mailto:' . $site['email']) ?>"><?= h($site['email']) ?></a>
-              <a href="<?= h($site['facebook']) ?>" target="_blank" rel="noopener noreferrer"><?= h($ui['facebook']) ?></a>
-              <a href="<?= h($site['instagram']) ?>" target="_blank" rel="noopener noreferrer"><?= h($ui['instagram']) ?></a>
-              <p><?= h($site['city'] . ', ' . $site['country']) ?></p>
-            </div>
-          </div>
+
+          <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
+            <h2 id="footer-newsletter-title"><?= h($newsletter['title']) ?></h2>
+
+            <a class="text-link" href="<?= h($draft) ?>" data-newsletter-fallback>
+              <?= h($newsletter['button']) ?><?= icon('arrow') ?>
+            </a>
+
+            <form class="footer-newsletter__form" data-newsletter-draft="<?= h($draft) ?>" hidden>
+              <label class="sr-only" for="footer-newsletter-email"><?= h($newsletter['email']) ?></label>
+              <input id="footer-newsletter-email" name="email" type="email" maxlength="254"
+                autocomplete="email" placeholder="<?= h($newsletter['email']) ?>"
+                aria-describedby="footer-newsletter-note" required>
+              <button class="button" type="submit">
+                <?= h($newsletter['button']) ?><?= icon('arrow') ?>
+              </button>
+            </form>
+
+            <p id="footer-newsletter-note"><?= h($newsletter['note']) ?></p>
+          </section>
         </div>
+
+        <div class="footer-directory">
+          <nav class="footer-group" aria-labelledby="footer-pages-title">
+            <h2 id="footer-pages-title"><?= h($footer['explore']) ?></h2>
+            <?php foreach ($site['nav'] as $id => $label): ?>
+              <?php if ($id === 'actualites') continue; ?>
+              <a href="<?= h(home_link($id)) ?>"><?= h($label) ?></a>
+            <?php endforeach; ?>
+          </nav>
+
+          <nav class="footer-group" aria-labelledby="footer-resources-title">
+            <h2 id="footer-resources-title"><?= h($footer['resources']) ?></h2>
+            <a href="<?= h(home_link('faq-title')) ?>"><?= h($footer['faq']) ?></a>
+            <a href="<?= h(home_link('contact-form')) ?>"><?= h($site['cta']['button']) ?></a>
+            <a href="<?= h(site_path('mentions-legales.php')) ?>"><?= h($site['legal']['title']) ?></a>
+          </nav>
+
+          <nav class="footer-group" aria-labelledby="footer-social-title">
+            <h2 id="footer-social-title"><?= h($footer['social']) ?></h2>
+            <?= external_link($ui['facebook'], $site['facebook']) ?>
+            <?= external_link($ui['instagram'], $site['instagram']) ?>
+          </nav>
+
+          <section class="footer-contact" aria-labelledby="footer-contact-title">
+            <h2 id="footer-contact-title"><?= h($footer['contact']) ?></h2>
+
+            <address class="footer-group">
+              <a href="<?= h(whatsapp_link($site)) ?>">
+                <?= icon('social') ?>
+                <span><?= h($ui['whatsapp'] . ' · ' . $site['whatsappDisplay']) ?></span>
+              </a>
+              <a href="<?= h('mailto:' . $site['email']) ?>">
+                <?= icon('mail') ?><span><?= h($site['email']) ?></span>
+              </a>
+              <p><?= icon('pin') ?><span><?= h($site['city'] . ', ' . $site['country']) ?></span></p>
+            </address>
+          </section>
+        </div>
+
+        <div class="footer-signature" aria-hidden="true">
+          <span><?= h($site['brand'][0]) ?></span>
+          <strong><?= h($site['brand'][1]) ?></strong>
+        </div>
+
         <div class="footer-bottom">
-          <p>© <?= (int) $site['year'] ?> <?= h($site['name']) ?></p>
-          <a href="<?= h(site_path('mentions-legales.php')) ?>"><?= h($site['legal']['title']) ?></a>
+          <small>© <?= (int) $site['year'] ?> <?= h($site['name']) ?></small>
+          <a href="#"><?= h($footer['backToTop']) ?> ↑</a>
         </div>
       </div>
     </footer>

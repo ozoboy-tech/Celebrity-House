@@ -16,9 +16,13 @@ $showGallery = $site['features']['gallery'] && $site['gallery'] !== [];
 site_head($site, $site['seo']['title'], $site['seo']['description'], home: true);
 ?>
 <body>
+  <div class="home-opening-veil" aria-hidden="true">
+    <div class="home-opening-brand">CELEBRITY HOUSE <span>MALI</span></div>
+  </div>
   <?php site_header($site); ?>
   <main id="contenu" tabindex="-1">
     <section class="hero dark" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-stage">
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow"><?= h($hero['label']) ?></p>
@@ -40,59 +44,87 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
           </div>
         </div>
       </div>
-    </section>
-
-    <div class="marquee">
-      <div class="marquee-window">
-        <div class="marquee-track">
-          <?php foreach ([false, true] as $duplicate): ?>
-            <ul class="marquee-list" <?= $duplicate ? 'aria-hidden="true"' : 'aria-label="' . h($ui['marquee']) . '"' ?>>
-              <?php foreach ($site['marquee'] as $word): ?>
-                <li><?= h($word) ?><span aria-hidden="true">/</span></li>
-              <?php endforeach; ?>
-            </ul>
-          <?php endforeach; ?>
-        </div>
-      </div>
-      <button class="marquee-toggle" type="button" hidden
-        aria-label="<?= h($ui['pauseMarquee']) ?>"
-        data-pause-label="<?= h($ui['pauseMarquee']) ?>" data-play-label="<?= h($ui['playMarquee']) ?>"
-        data-pause-text="<?= h($ui['pause']) ?>" data-play-text="<?= h($ui['play']) ?>"><?= h($ui['pause']) ?></button>
-    </div>
-
-    <section class="section about surface" id="a-propos" aria-labelledby="about-title">
-      <div class="container">
-        <p class="eyebrow"><span aria-hidden="true">01 /</span><?= h($site['about']['label']) ?></p>
-        <div data-reveal>
-          <h2 class="editorial" id="about-title"><?= h($site['about']['title']) ?></h2>
-          <p class="subtle"><?= h($site['about']['description']) ?></p>
-        </div>
+      <button class="opening-continue" type="button" hidden>
+          Défiler pour découvrir <span aria-hidden="true">↓</span>
+        </button>
       </div>
     </section>
 
-    <section class="section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <?php section_heading($site['servicesHeading'], 'services-title', 2); ?>
-        <div class="services-layout">
-          <div class="services-list">
-            <?php $number = 0; foreach ($site['services'] as $key => $service): ?>
-              <article class="service-row" data-service="<?= h($key) ?>" data-reveal>
-                <span class="service-number" aria-hidden="true"><?= sprintf('%02d', ++$number) ?></span>
-                <div>
-                  <h3><?= h($service['title']) ?></h3>
-                  <p><?= h($service['description']) ?></p>
-                  <ul class="tags">
-                    <?php foreach ($service['tags'] as $tag): ?><li class="tag"><?= h($tag) ?></li><?php endforeach; ?>
-                  </ul>
-                  <a class="text-link" href="#contact" data-project="<?= h($key) ?>"><?= h($ui['serviceCta']) ?><span class="sr-only"> · <?= h($service['title']) ?></span><?= icon('arrow') ?></a>
-                </div>
-              </article>
+        <div class="agency-band" id="a-propos">
+      <div class="marquee">
+        <div class="marquee-window">
+          <div class="marquee-track">
+            <?php foreach ([false, true] as $duplicate): ?>
+              <ul class="marquee-list" <?= $duplicate ? 'aria-hidden="true"' : 'aria-label="' . h($ui['marquee']) . '"' ?>>
+                <?php foreach ($site['marquee'] as $word): ?>
+                  <li><?= h($word) ?><span aria-hidden="true">/</span></li>
+                <?php endforeach; ?>
+              </ul>
             <?php endforeach; ?>
           </div>
-          <div class="service-visuals">
-            <?php $tone = 0; foreach ($site['services'] as $key => $service):
-                media($service['image'], $service['icon'], ++$tone, 'data-service-image="' . h($key) . '"' . ($tone === 1 ? '' : ' hidden'));
-            endforeach; ?>
+        </div>
+      </div>
+
+      <section class="section about" aria-labelledby="about-title">
+        <div class="container">
+          <p class="eyebrow">
+            <span aria-hidden="true">01 /</span><?= h($site['about']['label']) ?>
+          </p>
+          <div data-agency-scroll>
+            <h2 class="editorial" id="about-title" data-agency-proximity>
+              <?= h($site['about']['title']) ?>
+            </h2>
+            <p class="subtle"><?= h($site['about']['description']) ?></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+        <section class="section dark" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <?php section_heading($site['servicesHeading'], 'services-title', 2); ?>
+
+        <div class="service-folder" data-service-folder data-reveal>
+          <div class="service-folder__art" hidden>
+            <div class="service-folder__back" aria-hidden="true"></div>
+
+            <div class="service-folder__files" role="group" aria-label="Sélectionner un métier">
+              <?php foreach ($site['services'] as $key => $service): ?>
+                <button
+                  class="service-folder__file"
+                  type="button"
+                  data-folder-file="<?= h($key) ?>"
+                  aria-controls="metier-<?= h($key) ?>"
+                  aria-pressed="false"
+                >
+                  <?= icon($service['icon']) ?>
+                  <span><?= h($service['title']) ?></span>
+                </button>
+              <?php endforeach; ?>
+            </div>
+
+            <div class="service-folder__front" aria-hidden="true">
+              <span>Métiers</span>
+            </div>
+          </div>
+
+          <div class="service-folder__details">
+            <?php foreach ($site['services'] as $key => $service): ?>
+              <article
+                class="service-folder__card"
+                id="metier-<?= h($key) ?>"
+                aria-labelledby="metier-titre-<?= h($key) ?>"
+              >
+                <h3 id="metier-titre-<?= h($key) ?>"><?= h($service['title']) ?></h3>
+                <p><?= h($service['description']) ?></p>
+
+                <a class="button" href="#contact" data-project="<?= h($key) ?>">
+                  <?= h($ui['serviceCta']) ?>
+                  <span class="sr-only"> · <?= h($service['title']) ?></span>
+                  <?= icon('arrow') ?>
+                </a>
+              </article>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
@@ -113,15 +145,21 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
       </div>
     </section>
 
-    <section class="section surface" aria-labelledby="values-title">
+        <section class="section surface values-section" id="valeurs" aria-labelledby="values-title">
       <div class="container">
         <?php section_heading($site['valuesHeading'], 'values-title', 4); ?>
-        <div class="grid grid-three">
+
+        <div class="values-grid">
           <?php foreach ($site['values'] as $value): ?>
             <article class="value-card" data-reveal>
-              <div class="icon-badge"><?= icon($value['icon']) ?></div>
-              <h3><?= h($value['title']) ?></h3>
-              <p><?= h($value['description']) ?></p>
+              <div class="values-art" aria-hidden="true">
+                <span class="icon-badge"><?= icon($value['icon']) ?></span>
+              </div>
+
+              <div class="values-copy">
+                <h3><?= h($value['title']) ?></h3>
+                <p><?= h($value['description']) ?></p>
+              </div>
             </article>
           <?php endforeach; ?>
         </div>
@@ -130,27 +168,47 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
 
     <section class="section dark" id="realisations" aria-labelledby="realisations-title">
       <div class="container">
-        <?php section_heading($site['workHeading'], 'realisations-title', 5); ?>
-        <div class="grid">
-          <?php foreach ($site['projects'] as $project): ?>
-            <article class="work-card" data-reveal>
-              <?php media($project['image'], $project['icon'], 2); ?>
-              <div class="card-copy">
-                <span class="tag"><?= h($project['category']) ?></span>
-                <h3><?= h($project['title']) ?></h3>
-                <p><?= h($project['description']) ?></p>
-                <dl class="work-meta">
-                  <?php if ($project['client'] !== null): ?>
-                    <div><dt><?= h($ui['client']) ?></dt><dd><?= h($project['client']) ?></dd></div>
-                  <?php else: ?>
-                    <div><dt><?= h($ui['brand']) ?></dt><dd><?= h($project['brand']) ?></dd></div>
+                <?php
+        $workSlides = array_merge($site['projects'], $site['workExamples']);
+        ?>
+        <div class="work-swap" data-work-swap>
+          <div class="work-swap__intro">
+            <?php section_heading($site['workHeading'], 'realisations-title', 5); ?>
+                        <p class="work-swap__hint" id="work-swap-help" hidden>
+              Glissez la carte vers la gauche ou la droite. Au clavier, utilisez les flèches.
+            </p>
+            <p class="sr-only" data-swap-status role="status"></p>
+          </div>
+
+          <div class="work-swap__deck" data-swap-deck>
+            <?php foreach ($workSlides as $index => $project): ?>
+              <article class="work-card work-swap__card" data-swap-card>
+                <?php media($project['image'], $project['icon'], 2); ?>
+                <div class="card-copy">
+                  <span class="tag"><?= h($project['category']) ?></span>
+                  <h3><?= h($project['title']) ?></h3>
+                  <p><?= h($project['description']) ?></p>
+                  <?php if ($index < count($site['projects'])): ?>
+                    <dl class="work-meta">
+                      <div>
+                        <dt><?= h($project['client'] !== null ? $ui['client'] : $ui['brand']) ?></dt>
+                        <dd><?= h($project['client'] ?? $project['brand']) ?></dd>
+                      </div>
+                      <div>
+                        <dt><?= h($ui['service']) ?></dt>
+                        <dd><?= h($project['service']) ?></dd>
+                      </div>
+                    </dl>
+                    <?= external_link(
+                      $project['url'] !== null ? $ui['facebookPost'] : $ui['facebookLink'],
+                      $project['url'] ?? $site['facebook'],
+                      $project['title']
+                    ) ?>
                   <?php endif; ?>
-                  <div><dt><?= h($ui['service']) ?></dt><dd><?= h($project['service']) ?></dd></div>
-                </dl>
-                <?= external_link($project['url'] !== null ? $ui['facebookPost'] : $ui['facebookLink'], $project['url'] ?? $site['facebook'], $project['title']) ?>
-              </div>
-            </article>
-          <?php endforeach; ?>
+                </div>
+              </article>
+            <?php endforeach; ?>
+          </div>
         </div>
 
         <?php if ($showGallery): ?>
@@ -248,35 +306,6 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
       </div>
     </section>
 
-    <section class="section" id="actualites" aria-labelledby="actualites-title">
-      <div class="container">
-        <?php section_heading($site['newsHeading'], 'actualites-title', 7); ?>
-        <div class="grid grid-three" id="news-list">
-          <?php foreach ($site['news'] as $i => $news): ?>
-            <article class="news-card" data-reveal>
-              <?php media($news['image'], $news['icon'], ($i % 3) + 1); ?>
-              <div class="card-copy">
-                <span class="tag"><?= h($news['category']) ?></span>
-                <time datetime="<?= h($news['date']) ?>"><?= h($news['dateLabel']) ?></time>
-                <h3><?= h($news['title']) ?></h3>
-                <p><?= h($news['description']) ?></p>
-                <?= external_link($news['url'] !== null ? $ui['facebookPost'] : $ui['facebookLink'], $news['url'] ?? $site['facebook'], $news['title']) ?>
-              </div>
-            </article>
-          <?php endforeach; ?>
-          <article class="news-card news-social" data-reveal>
-            <?php media(null, 'social'); ?>
-            <div class="card-copy">
-              <span class="tag"><?= h($site['socialCard']['category']) ?></span>
-              <h3><?= h($site['socialCard']['title']) ?></h3>
-              <p><?= h($site['socialCard']['description']) ?></p>
-              <?= external_link($ui['facebookLink'], $site['facebook']) ?>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="cta-wrap" aria-labelledby="cta-title">
       <div class="container">
         <div class="cta-band dark" data-reveal>
@@ -289,7 +318,7 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
     <section class="section contact-section dark" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout">
         <div class="contact-intro">
-          <p class="eyebrow"><span aria-hidden="true">08 /</span><?= h($site['nav']['contact']) ?></p>
+           <p class="eyebrow"><span aria-hidden="true">07 /</span><?= h($site['nav']['contact']) ?></p>
           <h2 id="contact-title"><?= h($contact['title']) ?></h2>
           <p class="subtle"><?= h($contact['description']) ?></p>
           <address class="contact-details">
@@ -300,37 +329,89 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
           </address>
         </div>
 
-        <form class="contact-form" id="contact-form" method="post" aria-describedby="form-note" data-whatsapp="<?= h(whatsapp_link($site)) ?>"
+                <?php $stepper = $contact['stepper']; ?>
+        <form class="contact-form" id="contact-form" method="post"
+          data-whatsapp="<?= h(whatsapp_link($site)) ?>"
           data-prefill="<?= h(json_encode($contact['prefill'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
-          <div class="field">
-            <label for="name"><?= h($contact['fields']['name']) ?></label>
-            <input id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error">
-            <p class="field-error" id="name-error" hidden><?= h($contact['errors']['name']) ?></p>
-          </div>
-          <div class="field">
-            <label for="phone"><?= h($contact['fields']['phone']) ?></label>
-            <input id="phone" name="phone" type="tel" inputmode="tel" required maxlength="32" autocomplete="tel" aria-describedby="phone-error">
-            <p class="field-error" id="phone-error" hidden><?= h($contact['errors']['phone']) ?></p>
-          </div>
-          <div class="field">
-            <label for="project"><?= h($contact['fields']['project']) ?></label>
-            <select id="project" name="project" required aria-describedby="project-error">
-              <option value=""><?= h($contact['select']) ?></option>
-              <?php foreach ($site['services'] as $key => $service): ?>
-                <option value="<?= h($key) ?>"><?= h($service['title']) ?></option>
+
+          <ol class="contact-stepper" aria-label="<?= h($stepper['label']) ?>" data-contact-progress hidden>
+            <?php foreach ($stepper['steps'] as $index => $step): ?>
+              <li>
+                <span class="contact-stepper__number" aria-hidden="true">
+                  <span class="contact-stepper__index"><?= $index + 1 ?></span>
+                  <span class="contact-stepper__check">✓</span>
+                </span>
+                <span><?= h($step['label']) ?></span>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+
+          <section class="contact-step" data-contact-step aria-labelledby="contact-step-project">
+            <h3 id="contact-step-project" tabindex="-1"><?= h($stepper['steps'][0]['title']) ?></h3>
+
+            <div class="field">
+              <label for="project"><?= h($contact['fields']['project']) ?></label>
+              <select id="project" name="project" required aria-describedby="project-error">
+                <option value=""><?= h($contact['select']) ?></option>
+                <?php foreach ($site['services'] as $key => $service): ?>
+                  <option value="<?= h($key) ?>"><?= h($service['title']) ?></option>
+                <?php endforeach; ?>
+                <option value="autre"><?= h($contact['other']) ?></option>
+              </select>
+              <p class="field-error" id="project-error" hidden><?= h($contact['errors']['project']) ?></p>
+            </div>
+
+            <div class="field">
+              <label for="message"><?= h($contact['fields']['message']) ?></label>
+              <textarea id="message" name="message" required maxlength="1200" rows="4" aria-describedby="message-error"></textarea>
+              <p class="field-error" id="message-error" hidden><?= h($contact['errors']['message']) ?></p>
+            </div>
+          </section>
+
+          <section class="contact-step" data-contact-step aria-labelledby="contact-step-details">
+            <h3 id="contact-step-details" tabindex="-1"><?= h($stepper['steps'][1]['title']) ?></h3>
+
+            <div class="field">
+              <label for="name"><?= h($contact['fields']['name']) ?></label>
+              <input id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error">
+              <p class="field-error" id="name-error" hidden><?= h($contact['errors']['name']) ?></p>
+            </div>
+
+            <div class="field">
+              <label for="phone"><?= h($contact['fields']['phone']) ?></label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" required maxlength="32" autocomplete="tel" aria-describedby="phone-error">
+              <p class="field-error" id="phone-error" hidden><?= h($contact['errors']['phone']) ?></p>
+            </div>
+          </section>
+
+          <section class="contact-step" data-contact-step aria-labelledby="contact-step-review" hidden>
+            <h3 id="contact-step-review" tabindex="-1"><?= h($stepper['steps'][2]['title']) ?></h3>
+
+            <dl class="contact-step__summary">
+              <?php foreach (['project', 'message', 'name', 'phone'] as $name): ?>
+                <div>
+                  <dt><?= h($contact['prefill'][$name]) ?></dt>
+                  <dd data-contact-value="<?= h($name) ?>"></dd>
+                </div>
               <?php endforeach; ?>
-              <option value="autre"><?= h($contact['other']) ?></option>
-            </select>
-            <p class="field-error" id="project-error" hidden><?= h($contact['errors']['project']) ?></p>
+            </dl>
+
+            <p class="form-note" id="form-note"><?= h($contact['note']) ?></p>
+          </section>
+
+          <div class="contact-step__actions" data-contact-actions hidden>
+            <button class="contact-step__back" type="button" data-contact-back hidden>
+              <?= icon('previous') ?><?= h($stepper['back']) ?>
+            </button>
+
+            <button class="button" type="submit" disabled>
+              <span data-contact-next><?= h($stepper['next']) ?></span>
+              <span data-contact-finish hidden><?= h($stepper['finish']) ?></span>
+              <?= icon('arrow') ?>
+            </button>
           </div>
-          <div class="field">
-            <label for="message"><?= h($contact['fields']['message']) ?></label>
-            <textarea id="message" name="message" required maxlength="1200" rows="4" aria-describedby="message-error"></textarea>
-            <p class="field-error" id="message-error" hidden><?= h($contact['errors']['message']) ?></p>
-          </div>
-          <div class="form-actions">
-            <button class="button" type="submit" disabled hidden><?= h($contact['button']) ?><?= icon('arrow') ?></button>
-            <p class="form-note" id="form-note" hidden><?= h($contact['note']) ?></p>
+
+          <div class="contact-step__direct">
             <?= external_link($contact['direct'], whatsapp_link($site)) ?>
           </div>
         </form>

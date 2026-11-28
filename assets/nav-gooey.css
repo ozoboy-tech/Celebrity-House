@@ -1,0 +1,123 @@
+:root {
+  --nav-liquid: #7c3aed;
+}
+
+.site-header {
+  position: relative;
+  top: auto;
+}
+
+html[data-home-opening] .site-header {
+  position: absolute;
+}
+
+.nav[data-gooey-nav] {
+  position: relative;
+  isolation: isolate;
+}
+
+.nav-gooey-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.nav-gooey-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: url(#chm-nav-liquid);
+}
+
+.nav-gooey-pill,
+.nav-gooey-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 999px;
+  background: var(--nav-liquid);
+}
+
+.nav-gooey-pill {
+  visibility: hidden;
+}
+
+[data-gooey-ready] .nav-gooey-pill {
+  visibility: visible;
+}
+
+.nav-gooey-dot {
+  width: 13px;
+  height: 13px;
+}
+
+.site-header .nav .nav-item,
+.mobile-menu nav .nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .43em;
+  min-height: 44px;
+  padding: .65rem .68rem;
+  border-radius: 999px;
+  color: var(--white);
+  font-size: .84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-header .nav .nav-item:hover,
+.mobile-menu nav .nav-item:hover {
+  color: var(--white);
+  text-decoration: none;
+}
+
+[data-gooey-nav] .nav-item[aria-current] {
+  background: var(--nav-liquid);
+}
+
+.nav[data-gooey-ready] .nav-item[aria-current] {
+  background: transparent;
+}
+
+.mobile-menu nav .nav-item {
+  min-height: 48px;
+  width: fit-content;
+  border-bottom: 0;
+  padding-inline: .85rem;
+  font-size: 1.05rem;
+}
+
+@media (min-width: 1280px) {
+  .site-header .nav[data-gooey-nav] {
+    gap: clamp(3px, .45vw, 8px);
+    flex-wrap: nowrap;
+    padding: 0;
+  }
+
+  .site-header .nav[data-gooey-nav] .button {
+    margin-inline-start: .5rem;
+    padding-inline: clamp(.7rem, 1.2vw, 1.15rem);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1400px) {
+  .site-header .nav .nav-item {
+    padding-inline: .88rem;
+    font-size: .92rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-gooey-pill {
+    transition:
+      transform .38s cubic-bezier(.2,.8,.28,1.12),
+      width .38s cubic-bezier(.2,.8,.28,1),
+      height .25s ease;
+  }
+}
