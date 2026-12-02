@@ -1,5 +1,5 @@
 :root {
-  --nav-liquid: #7c3aed;
+  --nav-liquid: var(--violet-deep);
 }
 
 .site-header {
@@ -114,10 +114,23 @@ html[data-home-opening] .site-header {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .nav-gooey-pill {
+  [data-gooey-ready] .nav-gooey-pill {
     transition:
       transform .38s cubic-bezier(.2,.8,.28,1.12),
       width .38s cubic-bezier(.2,.8,.28,1),
       height .25s ease;
   }
+}
+
+.site-header {
+  overflow-x: clip;
+}
+
+.site-header .nav[data-gooey-ready] .button[data-gooey-target] {
+  background: transparent;
+  color: var(--white);
+}
+
+.mobile-menu .nav-item[aria-current="page"] {
+  background: var(--nav-liquid);
 }

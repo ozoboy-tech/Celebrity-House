@@ -31,6 +31,14 @@ site_head($site, $page['title'] . ' | ' . $site['name'], $page['description']);
 
             <h2><?= h($news['title']) ?></h2>
             <p><?= h($news['description']) ?></p>
+            
+                        <?php if (isset($news['projectSlug'], $site['projects'][$news['projectSlug']])): ?>
+              <a class="text-link" href="<?= h(project_url($news['projectSlug'])) ?>">
+                Voir la fiche de réalisation
+                <span class="sr-only"> · <?= h($news['title']) ?></span>
+                <?= icon('arrow') ?>
+              </a>
+            <?php endif; ?>
 
             <?php if ($news['url'] !== null): ?>
               <?= external_link($ui['facebookPost'], $news['url'], $news['title']) ?>
@@ -47,7 +55,7 @@ site_head($site, $page['title'] . ' | ' . $site['name'], $page['description']);
     <section class="container news-page__cta" aria-labelledby="news-cta-title">
       <div class="cta-band dark">
         <h2 id="news-cta-title"><?= h($site['cta']['title']) ?></h2>
-        <?= button_link('Accéder au formulaire', home_link('contact-form')) ?>
+        <?= button_link('Accéder au formulaire', nav_url('contact') . '#contact-form') ?>
       </div>
     </section>
   </main>

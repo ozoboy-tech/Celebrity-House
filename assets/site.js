@@ -41,6 +41,27 @@
     root.dataset.menuReady = '';
   }
 
+  const marqueeToggle = document.querySelector('[data-marquee-toggle]');
+
+  if (marqueeToggle) {
+    const marquee = marqueeToggle.closest('.marquee');
+
+    function syncMarquee() {
+      marquee.toggleAttribute('data-marquee-motion', !reducedMotion.matches);
+      marqueeToggle.hidden = reducedMotion.matches;
+    }
+
+    marqueeToggle.addEventListener('click', () => {
+      const paused = marquee.toggleAttribute('data-marquee-paused');
+      marqueeToggle.textContent = paused
+        ? 'Relancer le bandeau'
+        : 'Mettre en pause le bandeau';
+    });
+
+    onMediaChange(reducedMotion, syncMarquee);
+    syncMarquee();
+  }
+
   const agencyText = document.querySelectorAll('[data-agency-scroll] > p');
 
   if (agencyText.length) {
@@ -217,40 +238,23 @@
     const serviceFolder = document.querySelector('[data-service-folder]');
 
   if (serviceFolder) {
-    const art = serviceFolder.querySelector('.service-folder__art');
-    const files = [...serviceFolder.querySelectorAll('[data-folder-file]')];
-    const details = serviceFolder.querySelector('.service-folder__details');
-    const cards = [...details.querySelectorAll('.service-folder__card')];
-    const canHover = window.matchMedia('(hover: hover)');
+    const trigger = serviceFolder.querySelector('[data-folder-trigger]');
+    const drawer = serviceFolder.querySelector('.service-folder__drawer');
     const project = document.querySelector('#project');
 
-    function showService(file) {
-      const panelId = file.getAttribute('aria-controls');
+    function openFolder() {
+      if (serviceFolder.hasAttribute('data-folder-open')) return;
 
-      files.forEach((item) => {
-        item.setAttribute('aria-pressed', String(item === file));
-      });
-
-      cards.forEach((card) => {
-        card.hidden = card.id !== panelId;
-      });
+      serviceFolder.setAttribute('data-folder-open', '');
+      trigger.setAttribute('aria-expanded', 'true');
+      drawer.inert = false;
     }
 
-    for (const file of files) {
-      file.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse' && !details.contains(document.activeElement)) {
-          showService(file);
-        }
-      });
+    trigger.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') openFolder();
+    });
 
-      file.addEventListener('click', (event) => {
-        showService(file);
-
-        if (event.pointerType === 'touch' || !canHover.matches) {
-          art.setAttribute('data-folder-open', '');
-        }
-      });
-    }
+    trigger.addEventListener('click', openFolder);
 
     serviceFolder.querySelectorAll('[data-project]').forEach((link) => {
       link.addEventListener('click', () => {
@@ -261,10 +265,9 @@
       });
     });
 
-    if (files.length) {
-      showService(files[0]);
-      art.hidden = false;
-    }
+    drawer.inert = true;
+    trigger.hidden = false;
+    serviceFolder.setAttribute('data-folder-ready', '');
   }
 
     document.querySelectorAll('.values-grid .value-card').forEach((card) => {
@@ -430,7 +433,7 @@
     deck.addEventListener('pointerdown', (event) => {
       if (!event.isPrimary || event.button !== 0) return;
       suppressClick = false;
-      if (busy) return;
+      if (busy || event.target.closest('a, button')) return;
 
       drag = {
         id: event.pointerId,
@@ -487,6 +490,12 @@
       if (suppressClick && event.detail > 0) event.preventDefault();
     }, true);
 
+        const controls = workSwap.querySelector('[data-swap-controls]');
+    controls.querySelector('[data-swap-previous]').addEventListener('click', () => moveSwap(-1));
+    controls.querySelector('[data-swap-next]').addEventListener('click', () => moveSwap(1));
+    controls.hidden = false;
+
+
     keyNavigation(deck, moveSwap);
     renderSwap();
     deck.setAttribute('data-swap-ready', '');
@@ -540,7 +549,19 @@
   const form = document.querySelector('#contact-form');
   if (form) {
     const prefill = JSON.parse(form.dataset.prefill);
-    const fields = ['name', 'phone', 'project', 'message'].map((name) => form.elements.namedItem(name));
+    const fieldNames = ['project', 'event_date', 'event_location', 'event_guests', 'message', 'name', 'phone'];
+    const fields = fieldNames.map((name) => form.elements.namedItem(name));
+    const projectField = form.elements.namedItem('project');
+    const eventFields = form.querySelector('[data-event-fields]');
+
+    function syncEventFields() {
+      const isEvent = projectField.value === 'evenement';
+      eventFields.hidden = !isEvent;
+      eventFields.disabled = !isEvent;
+    }
+
+    projectField.addEventListener('change', syncEventFields);
+    syncEventFields();
     const submit = form.querySelector('[type="submit"]');
     const isValidPhone = (value) => {
       if (!/^\+?[\d\s().-]+$/.test(value)) return false;
@@ -552,13 +573,14 @@
     const validators = {
       name: (value) => (value.match(/\p{L}/gu) || []).length >= 2
         && /^[\p{L}\p{M}\p{Zs}\p{Pd}.'’·]+$/u.test(value),
-      phone: isValidPhone,
+      phone: (value) => value === '' || isValidPhone(value),
       project: (value) => value !== '',
       message: (value) => value.length > 0,
     };
 
     const validate = (field) => {
-      const valid = field.validity.valid && validators[field.name](field.value.trim());
+      const validateValue = validators[field.name];
+      const valid = field.validity.valid && (validateValue?.(field.value.trim()) ?? true);
       document.getElementById(field.id + '-error').hidden = valid;
       field.setAttribute('aria-invalid', String(!valid));
       return valid;
@@ -583,9 +605,12 @@
     let currentStep = 0;
 
     function fieldValue(field) {
-      return field.name === 'project'
-        ? field.selectedOptions[0]?.textContent.trim() ?? ''
-        : field.value.trim();
+      if (field.name === 'project') {
+        return field.selectedOptions[0]?.textContent.trim() ?? '';
+      }
+
+      const value = field.value.trim();
+      return field.name === 'event_date' && value ? value.split('-').reverse().join('/') : value;
     }
 
     function showStep(index, moveFocus = true) {
@@ -610,11 +635,14 @@
 
       if (reviewing) {
         fields.forEach((field) => {
-          form.querySelector(`[data-contact-value="${field.name}"]`).textContent = fieldValue(field);
+          const entry = form.querySelector(`[data-contact-value="${field.name}"]`);
+          const value = field.matches(':disabled') ? '' : fieldValue(field);
+          entry.textContent = value;
+          entry.parentElement.hidden = value === '';
         });
       }
 
-      if (moveFocus) steps[index].querySelector('h3').focus();
+      if (moveFocus) steps[index].querySelector('[tabindex="-1"]').focus();
     }
 
     back.addEventListener('click', () => showStep(currentStep - 1));
@@ -627,9 +655,9 @@
       event.preventDefault();
 
       const reviewing = currentStep === lastStep;
-      const relevantFields = reviewing
-        ? fields
-        : fields.filter((field) => steps[currentStep].contains(field));
+      const relevantFields = fields.filter((field) =>
+        !field.matches(':disabled') && (reviewing || steps[currentStep].contains(field))
+      );
       const invalid = relevantFields.filter((field) => !validate(field));
 
       if (invalid.length) {
@@ -648,19 +676,14 @@
         return;
       }
 
-      const [name, phone, project, message] = fields.map(fieldValue);
-      const lines = [
-        prefill.greeting,
-        '',
-        prefill.intro,
-        '',
-        prefill.name + ' : ' + name,
-        prefill.phone + ' : ' + phone,
-        prefill.project + ' : ' + project,
-        '',
-        prefill.message + ' :',
-        message,
-      ];
+      const lines = [prefill.greeting, '', prefill.intro, ''];
+
+      for (const field of relevantFields) {
+        const value = fieldValue(field);
+        if (value === '') continue;
+
+        lines.push(`${prefill[field.name]} : ${value}`);
+      }
 
       const url = new URL(form.dataset.whatsapp);
       url.searchParams.set('text', lines.join('\n'));
@@ -693,3 +716,166 @@
     document.querySelector('[data-newsletter-fallback]').hidden = true;
     newsletter.hidden = false;
   }
+
+
+  (() => {
+  const heading = document.querySelector('[data-footer-mask]');
+  if (!heading || !window.IntersectionObserver || !window.ResizeObserver) return;
+
+  const label = heading.querySelector('.footer-mask__label');
+  const baseline = heading.querySelector('.footer-mask__baseline');
+  const clip = heading.querySelector('clipPath');
+  const layer = heading.querySelector('.footer-mask__layer');
+  const media = heading.querySelector('video');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const range = document.createRange();
+  const text = label.firstChild;
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  const letters = [];
+
+  for (let index = 0; index < text.length; index += 1) {
+    if (/\s/.test(text.data[index])) continue;
+
+    const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    glyph.textContent = text.data[index];
+    clip.append(glyph);
+    letters.push({ glyph, index, center: 0 });
+  }
+
+  let fontSize = 0;
+  let lineCenter = 0;
+  let width = 0;
+  let height = 0;
+  let visible = false;
+  let hovering = false;
+  let startedAt = null;
+  let revealed = false;
+  let frame = 0;
+  let previous = null;
+  let clock = 0;
+  let x = 0;
+  let y = 0;
+  let zoom = 0;
+  let targetX = 0;
+  let targetY = 0;
+
+  function measure() {
+    const box = heading.getBoundingClientRect();
+    const font = getComputedStyle(label);
+    const labelBox = label.getBoundingClientRect();
+    const baselineY = baseline.getBoundingClientRect().top - box.top;
+
+    width = box.width;
+    height = box.height;
+    fontSize = parseFloat(font.fontSize);
+    lineCenter = labelBox.left - box.left + labelBox.width / 2;
+
+    for (const letter of letters) {
+      range.setStart(text, letter.index);
+      range.setEnd(text, letter.index + 1);
+
+      const bounds = range.getBoundingClientRect();
+      letter.center = bounds.left - box.left + bounds.width / 2;
+      letter.glyph.setAttribute('x', bounds.left - box.left);
+      letter.glyph.setAttribute('y', baselineY);
+      letter.glyph.style.fontFamily = font.fontFamily;
+      letter.glyph.style.fontSize = font.fontSize;
+      letter.glyph.style.fontWeight = font.fontWeight;
+    }
+  }
+
+  function draw(now) {
+    const dt = previous === null ? 0 : Math.min(.05, (now - previous) / 1000);
+    previous = now;
+    clock += dt;
+
+    const ease = 1 - Math.exp(-dt / .18);
+    x += (targetX + Math.sin(clock * .21) * 18 - x) * ease;
+    y += (targetY + Math.cos(clock * .17) * 10.8 - y) * ease;
+    zoom += ((hovering ? .23 : 0) - zoom) * (1 - Math.exp(-dt / .35));
+
+    const scale = 1.65 * (1 + zoom);
+    const dx = clamp(x, (scale - 1) * width / 2);
+    const dy = clamp(y, (scale - 1) * height / 2);
+    media.style.transform =
+      `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+    if (!revealed) {
+      startedAt ??= now;
+      const progress = Math.min(1, (now - startedAt) / 1320);
+      const remaining = (1 - progress) ** 3;
+      const spread = progress < 1 ? .22 * 2 ** (-10 * progress) : 0;
+
+      layer.style.opacity = (1 - remaining).toFixed(3);
+      layer.style.filter = remaining
+        ? `blur(${(fontSize * .3 * remaining).toFixed(2)}px)`
+        : '';
+
+      for (const { glyph, center } of letters) {
+        const offset = ((center - lineCenter) * spread).toFixed(2);
+        glyph.setAttribute('transform', `translate(${offset} 0)`);
+      }
+
+      revealed = progress === 1;
+    }
+
+    frame = requestAnimationFrame(draw);
+  }
+
+  function update() {
+    if (visible && !motion.matches) {
+      if (!frame) {
+        if (!media.hasAttribute('src')) media.src = media.dataset.src;
+        frame = requestAnimationFrame(draw);
+        media.play().catch(() => {});
+      }
+      return;
+    }
+
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previous = null;
+    media.pause();
+
+    if (motion.matches) {
+      layer.style.opacity = '1';
+      layer.style.filter = '';
+      media.style.transform = 'scale(1.65)';
+      letters.forEach(({ glyph }) => glyph.removeAttribute('transform'));
+      revealed = true;
+    }
+  }
+
+  function aim(event) {
+    if (event.pointerType === 'touch') return;
+
+    const box = heading.getBoundingClientRect();
+    hovering = true;
+    targetX = clamp(1 - 2 * (event.clientX - box.left) / (box.width || 1), 1) * 26;
+    targetY = clamp(1 - 2 * (event.clientY - box.top) / (box.height || 1), 1) * 26;
+  }
+
+  heading.addEventListener('pointerenter', aim);
+  heading.addEventListener('pointermove', aim);
+  heading.addEventListener('pointerleave', () => {
+    hovering = false;
+    targetX = 0;
+    targetY = 0;
+  });
+
+  measure();
+  heading.classList.add('is-masked');
+  layer.style.opacity = motion.matches ? '1' : '0';
+
+  new ResizeObserver(measure).observe(heading);
+  document.fonts?.ready.then(measure);
+
+  new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .25) visible = true;
+    else if (!entry.isIntersecting) visible = false;
+    update();
+  }, { threshold: [0, .25] }).observe(heading);
+
+  motion.addEventListener('change', update);
+  update();
+})();

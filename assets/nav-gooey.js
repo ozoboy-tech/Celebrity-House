@@ -4,18 +4,18 @@
   const nav = document.querySelector('.nav[data-gooey-nav]');
   if (!nav) return;
 
-  const menu = document.querySelector('.mobile-menu [data-gooey-nav]');
-  const links = [...nav.querySelectorAll('[data-nav-link]')];
+  const links = [...nav.querySelectorAll('[data-nav-link], a.button')];
+  const current = nav.querySelector('[aria-current="page"]');
   const layer = nav.querySelector('.nav-gooey-layer');
   const pill = layer.querySelector('.nav-gooey-pill');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const home = document.getElementById('accueil');
   const particleCount = 18;
   const spread = 48;
   const wobble = .25;
   const duration = 440;
 
-  let active;
+  let active = null;
+  let hovered = null;
 
   function positionPill() {
     if (!active || nav.clientWidth === 0) {
@@ -26,7 +26,10 @@
     pill.style.width = active.offsetWidth + 'px';
     pill.style.height = active.offsetHeight + 'px';
     pill.style.transform = 'translate(' + active.offsetLeft + 'px, ' + active.offsetTop + 'px)';
-    nav.setAttribute('data-gooey-ready', '');
+    if (!nav.hasAttribute('data-gooey-ready')) {
+      void pill.offsetWidth;
+      nav.setAttribute('data-gooey-ready', '');
+    }
   }
 
   function splash(link) {
@@ -69,54 +72,46 @@
       animation.finished.then(() => dot.remove(), () => dot.remove());
     }
   }
-
-  function select(id, animate = false) {
-    const next = links.find((link) => link.dataset.navLink === id) ?? null;
+  function followLink(animate = false) {
+    const next = hovered ?? nav.querySelector('a:focus-visible') ?? current;
     if (next === active) return;
+
+    active?.removeAttribute('data-gooey-target');
     active = next;
-
-    for (const list of [nav, menu]) {
-      if (!list) continue;
-      for (const link of list.querySelectorAll('[data-nav-link]')) {
-        if (link.dataset.navLink === id) link.setAttribute('aria-current', home ? 'location' : 'page');
-        else link.removeAttribute('aria-current');
-      }
-    }
-
+    active?.setAttribute('data-gooey-target', '');
     positionPill();
 
-    if (active && animate && !reducedMotion.matches) {
-      pill.animate?.([
-        { scale: '1' },
-        { scale: '1.065 .96', offset: .5 },
-        { scale: '1' },
-      ], { duration, easing: 'ease-out' });
-      splash(active);
-    }
+    if (!active || !animate || reducedMotion.matches
+        || !nav.hasAttribute('data-gooey-ready')) return;
+
+    pill.animate?.([
+      { scale: '1' },
+      { scale: '1.065 .96', offset: .5 },
+      { scale: '1' },
+    ], { duration, easing: 'ease-out' });
+
+    splash(active);
   }
 
-    function syncHash() {
-    if (!home) {
-      const pageLink = nav.querySelector('[aria-current="page"]');
-      select(pageLink?.dataset.navLink);
-      return;
-    }
+  for (const link of links) {
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'touch') return;
 
-    const anchor = window.location.hash.slice(1);
-    select(anchor === 'contact-form' ? 'contact' : (anchor || 'accueil'));
+      hovered = link;
+      followLink(true);
+    });
   }
 
-  nav.addEventListener('click', (event) => {
-    const link = event.target.closest('[data-nav-link]');
-    if (!link || !home || event.button !== 0
-        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    select(link.dataset.navLink, true);
+  nav.addEventListener('pointerleave', () => {
+    hovered = null;
+    followLink();
   });
 
-  window.addEventListener('hashchange', syncHash);
+  nav.addEventListener('focusin', () => followLink(true));
+  nav.addEventListener('focusout', () => queueMicrotask(followLink));
+
   window.addEventListener('resize', positionPill);
   if ('ResizeObserver' in window) new ResizeObserver(positionPill).observe(nav);
   document.fonts?.ready.then(positionPill);
-  syncHash();
+  followLink();
 })();

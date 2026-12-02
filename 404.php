@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 http_response_code(404);
-require __DIR__ . '/templates/site.php';
+require_once __DIR__ . '/templates/site.php';
 
 $page = $site['notFound'];
 site_head($site, $page['title'] . ' | ' . $site['name'], $page['description'], noIndex: true);

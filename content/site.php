@@ -5,8 +5,8 @@ declare(strict_types=1);
 $illustration = 'Visuel d’illustration';
 $photos = [
     'hero' => [
-        'src' => 'assets/images/hero.webp', 'width' => 1100, 'height' => 733,
-        'alt' => 'Deux personnes échangent sur un stand de promotion aux tons violets.', 'note' => $illustration,
+      'src' => 'assets/images/hero-batouly.webp', 'width' => 1672, 'height' => 941,
+      'alt' => 'Fatoumata Batouly Niane en tenue traditionnelle blanche et dorée.',
     ],
     'promotion' => [
         'src' => 'assets/images/promotion.webp', 'width' => 720, 'height' => 900,
@@ -21,8 +21,11 @@ $photos = [
         'alt' => 'Un technicien règle la lumière devant une scène et des tables.', 'note' => $illustration,
     ],
     'the-bamako' => [
-        'src' => 'assets/images/the-bamako.webp', 'width' => 1040, 'height' => 650,
-        'alt' => 'Une personne verse du thé dans un verre sur un stand de dégustation.', 'note' => $illustration,
+        'src' => 'assets/images/chm-ideal-plus-couverture-illustration.webp',
+        'width' => 1672,
+        'height' => 941,
+        'alt' => 'Deux animatrices servent du thé à des visiteurs sur un stand en plein air.',
+        'note' => 'Illustration générée',
     ],
 ];
 
@@ -55,10 +58,10 @@ return [
         'contact' => 'Contact',
     ],
     'hero' => [
-        'label' => 'Promotion · Animation · Événementiel',
-        'title' => 'Faites rayonner',
-        'accent' => 'vos idées.',
-        'description' => 'À Bamako, Celebrity House Mali accompagne les marques qui veulent faire découvrir leurs produits, animer leurs points de vente ou donner vie à un événement.',
+        'label' => 'Celebrity House Mali',
+        'title' => 'Agence de promotion,',
+        'accent' => 'd’animation commerciale et d’événementiel à Bamako',
+        'description' => 'Faites découvrir votre produit, animez votre point de vente ou échangeons sur l’événement que vous préparez.',
         'primary' => 'Présenter mon projet',
         'secondary' => 'Découvrir nos réalisations',
         'card' => 'Des idées qui rencontrent leur public.',
@@ -71,6 +74,30 @@ return [
         'title' => 'Nous créons des occasions de rencontre entre les marques et leur public, sur le terrain.',
         'description' => 'À Bamako, notre approche part d’une question simple : où et comment le public pourra-t-il découvrir votre marque ? Selon le projet, cette rencontre prend la forme d’une promotion, d’une animation commerciale ou d’un événement.',
     ],
+
+        'agencyProfile' => [
+        'photo' => [
+            'src' => 'assets/images/chm-equipe-animation-illustration.webp',
+            'width' => 1672,
+            'height' => 941,
+            'alt' => 'Quatre animatrices disposent des verres et des plateaux sur un comptoir en plein air.',
+            'caption' => 'Préparation d’un stand · Illustration générée avec des personnages fictifs',
+        ],
+        'facts' => [
+            [
+                'title' => 'L’équipe sur le terrain',
+                'description' => 'Les animatrices de vente de Celebrity House Mali présentent les produits et échangent avec le public lors des opérations commerciales.',
+            ],
+            [
+                'title' => 'Bamako et les demandes hors de la ville',
+                'description' => 'L’agence est basée à Bamako. Si votre projet se déroule dans une autre localité, indiquez le lieu lors du premier échange.',
+            ],
+            [
+                'title' => 'Votre demande de devis',
+                'description' => 'Indiquez le public visé, le format, le lieu et la période du projet. Nous pourrons préciser ensemble les prestations à prévoir.',
+            ],
+        ],
+    ],
     'servicesHeading' => [
         'label' => 'Nos métiers',
         'title' => 'Ce que nous faisons',
@@ -81,6 +108,8 @@ return [
             'title' => 'Promotion de produits',
             'description' => 'Faire connaître un produit et créer des occasions de le découvrir ou de l’essayer.',
             'tags' => ['Présentation', 'Démonstration', 'Sensibilisation'],
+            'scope' => 'Nous échangeons sur le produit à présenter, le message à transmettre et les conditions de la démonstration sur le terrain.',
+            'audience' => 'Marques et distributeurs qui souhaitent faire découvrir un produit.',
             'icon' => 'megaphone',
             'image' => $photos['promotion'],
         ],
@@ -88,6 +117,8 @@ return [
             'title' => 'Animation commerciale',
             'description' => 'Donner de la visibilité à une offre et engager la conversation en point de vente ou lors d’une opération terrain.',
             'tags' => ['Point de vente', 'Activation de marque', 'Équipe terrain'],
+            'scope' => 'Nous préparons l’animation en fonction du lieu, de l’offre à mettre en avant et du public attendu.',
+            'audience' => 'Commerces et marques qui souhaitent animer un point de vente ou présenter une offre.',
             'icon' => 'people',
             'image' => $photos['animation'],
         ],
@@ -95,6 +126,8 @@ return [
             'title' => 'Événementiel',
             'description' => 'Préparer le format, l’animation et la communication de votre événement selon le public attendu.',
             'tags' => ['Lancement', 'Animation', 'Coordination'],
+            'scope' => 'Nous définissons avec vous le format de l’événement, les besoins d’animation et le périmètre de la coordination.',
+            'audience' => 'Marques, promoteurs et organisateurs qui préparent un événement.',
             'icon' => 'spark',
             'image' => $photos['evenement'],
         ],
@@ -123,18 +156,36 @@ return [
         'title' => 'Sur le terrain',
         'description' => 'Découvrez les opérations de promotion et d’animation présentées par l’agence.',
     ],
-    // TODO: à valider — confirmer le nom du commanditaire et ajouter le lien direct de la publication.
     'projects' => [
-        [
+        'the-ideal-plus-bamako' => [
             'title' => 'Promotion du thé Idéal Plus à Bamako',
             'category' => 'Opération terrain',
             'brand' => 'Thé Idéal Plus',
             'client' => null,
-            'service' => 'Promotion de produits',
-            'description' => 'Une opération de promotion dans les rues de Bamako, présentée sur la page Facebook de l’agence.',
+            'serviceKey' => 'promotion',
+            'description' => 'Une opération de promotion du thé Idéal Plus dans les rues de Bamako.',
+            'story' => 'Dans la vidéo publiée par Celebrity House Mali, on suit l’équipe sur le terrain pendant l’opération de promotion.',
             'icon' => 'megaphone',
             'image' => $photos['the-bamako'],
-            'url' => null,
+            'galleryTitle' => 'Scènes de dégustation illustrées',
+            'gallery' => [
+                [
+                    'src' => 'assets/images/chm-ideal-plus-service-the-illustration.webp',
+                    'width' => 1536,
+                    'height' => 1024,
+                    'alt' => 'Une théière métallique verse du thé dans un verre posé sur un plateau.',
+                    'caption' => 'Service du thé · Illustration générée',
+                ],
+                [
+                    'src' => 'assets/images/chm-ideal-plus-stand-illustration.webp',
+                    'width' => 1536,
+                    'height' => 1024,
+                    'alt' => 'Une animatrice échange avec une visiteuse qui tient un verre de thé.',
+                    'caption' => 'Échange sur le stand · Illustration générée',
+                ],
+            ],
+            'video' => null,
+            'url' => 'https://www.facebook.com/reel/1532909814655220/',
         ],
     ],
 
@@ -211,6 +262,7 @@ return [
             'category' => 'Sur le terrain',
             'title' => 'Promotion du thé Idéal Plus à Bamako',
             'description' => 'Une vidéo suit l’équipe de Celebrity House Mali dans les rues de Bamako lors d’une opération de promotion du thé Idéal Plus.',
+            'projectSlug' => 'the-ideal-plus-bamako',
             'image' => $photos['the-bamako'],
             'icon' => 'megaphone',
             'url' => 'https://www.facebook.com/reel/1532909814655220/',
@@ -249,11 +301,19 @@ return [
     ],
     'cta' => ['title' => 'Prêt à faire rayonner votre marque ?', 'button' => 'Parlons de votre projet'],
     'contact' => [
-        'title' => 'Donnons vie à votre projet.',
-        'description' => 'Une promotion, une animation ou un événement en préparation ? Décrivez votre besoin pour engager la discussion.',
+        'title' => 'Préparer mon message WhatsApp',
+        'description' => 'Décrivez votre projet, relisez le récapitulatif, puis ouvrez WhatsApp pour envoyer votre message à l’agence.',
         'place' => 'Localisation',
         'hours' => 'Horaires',
-        'fields' => ['name' => 'Votre nom', 'phone' => 'Votre téléphone', 'project' => 'Votre projet', 'message' => 'Quelques détails'],
+        'fields' => [
+            'name' => 'Votre nom',
+            'phone' => 'Numéro de rappel (facultatif)',
+            'project' => 'Votre projet',
+            'message' => 'Quelques détails',
+            'event_date' => 'Date envisagée',
+            'event_location' => 'Lieu',
+            'event_guests' => 'Nombre d’invités',
+        ],
         'select' => 'Choisir un type de projet',
         'other' => 'Autre projet',
         'button' => 'Préparer mon message WhatsApp',
@@ -263,7 +323,7 @@ return [
             'label' => 'Étapes du formulaire',
             'steps' => [
                 ['label' => 'Projet', 'title' => 'Parlez-nous de votre projet'],
-                ['label' => 'Coordonnées', 'title' => 'Comment vous joindre ?'],
+                ['label' => 'Coordonnées', 'title' => 'Qui nous contacte ?'],
                 ['label' => 'Récapitulatif', 'title' => 'Vérifiez votre demande'],
             ],
             'back' => 'Retour',
@@ -275,11 +335,20 @@ return [
             'phone' => 'Saisissez un numéro de téléphone valide, par exemple +223 70 12 34 56.',
             'project' => 'Choisissez le type de projet.',
             'message' => 'Décrivez votre projet en quelques mots.',
+            'event_date' => 'Saisissez une date valide.',
+            'event_location' => 'Indiquez un lieu de 120 caractères maximum.',
+            'event_guests' => 'Saisissez un nombre entier supérieur à zéro.',
         ],
         'prefill' => [
             'greeting' => 'Bonjour Celebrity House Mali,',
             'intro' => 'Je souhaite vous parler d’un projet.',
-            'name' => 'Nom', 'phone' => 'Téléphone', 'project' => 'Type de projet', 'message' => 'Détails',
+            'name' => 'Nom',
+            'phone' => 'Numéro de rappel',
+            'project' => 'Type de projet',
+            'message' => 'Détails',
+            'event_date' => 'Date envisagée',
+            'event_location' => 'Lieu',
+            'event_guests' => 'Nombre d’invités',
         ],
     ],
     'footer' => [

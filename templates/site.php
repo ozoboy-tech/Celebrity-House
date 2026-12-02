@@ -23,6 +23,21 @@ function home_link(string $anchor = ''): string
         : site_path() . $fragment;
 }
 
+function nav_url(string $id): string
+{
+    return $id === 'accueil' ? home_link('accueil') : site_path($id . '.php');
+}
+
+function project_url(string $slug): string
+{
+    return site_path('realisation.php') . '?projet=' . rawurlencode($slug);
+}
+
+function service_contact_url(string $serviceKey): string
+{
+    return nav_url('contact') . '?projet=' . rawurlencode($serviceKey) . '#contact-form';
+}
+
 function whatsapp_link(array $site): string
 {
     return 'https://wa.me/' . $site['whatsapp'];
@@ -54,8 +69,11 @@ function icon(string $name): string
 
 function brand(array $site): string
 {
-    return '<a class="brand" href="' . h(home_link('accueil')) . '">'
-        . h($site['brand'][0]) . ' <span>' . h($site['brand'][1]) . '</span></a>';
+    $logo = site_path('assets/images/Celebrity-House-logo.svg');
+
+    return '<a class="brand" href="' . h(home_link('accueil')) . '" aria-label="' . h($site['name']) . '">'
+        . '<img class="brand-logo" src="' . h($logo) . '" alt="" width="1304" height="796">'
+        . '</a>';
 }
 
 function button_link(string $label, string $href, string $extraClass = ''): string
@@ -71,13 +89,14 @@ function external_link(string $label, string $href, string $context = ''): strin
         . h($label) . $contextHtml . icon('arrow') . '</a>';
 }
 
-function section_heading(array $heading, string $id, ?int $number = null): void
+function section_heading(array $heading, string $id, ?int $number = null, bool $primary = false): void
 {
+    $tag = $primary ? 'h1' : 'h2';
     ?>
     <div class="section-heading">
       <div>
         <p class="eyebrow"><?php if ($number !== null): ?><span aria-hidden="true"><?= h(sprintf('%02d', $number)) ?> /</span><?php endif; ?><?= h($heading['label']) ?></p>
-        <h2 id="<?= h($id) ?>"><?= h($heading['title']) ?></h2>
+        <<?= $tag ?> id="<?= h($id) ?>"><?= h($heading['title']) ?></<?= $tag ?>>
       </div>
       <?php if (isset($heading['description'])): ?><p><?= h($heading['description']) ?></p><?php endif; ?>
     </div>
@@ -107,7 +126,7 @@ function site_head(array $site, string $title, string $description, bool $home =
     $baseUrl = rtrim((string) $site['seo']['baseUrl'], '/');
     ?>
     <!doctype html>
-    <html lang="fr">
+    <html lang="fr"<?= $home && $site['hero']['image'] !== null ? ' data-home-opening data-home-ready data-home-locked' : '' ?>>
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,12 +148,11 @@ function site_head(array $site, string $title, string $description, bool $home =
           <?php endif; ?>
         <?php endif; ?>
       <?php endif; ?>
-      <meta name="theme-color" content="#150e28">
-      <link rel="icon" href="<?= h(site_path('assets/favicon.svg')) ?>" type="image/svg+xml">
+      <meta name="theme-color" content="#0e0c09">
+      <link rel="icon" href="<?= h(site_path('assets/images/favicon-celebrity.svg.svg')) ?>" type="image/svg+xml">
       <link rel="stylesheet" href="<?= h(site_path('assets/site.css')) ?>">
       <?php if ($home): ?>
         <link rel="stylesheet" href="<?= h(site_path('assets/home-motion.css')) ?>">
-        <script src="<?= h(site_path('assets/home-motion.js')) ?>"></script>
       <?php endif; ?>
       <link rel="stylesheet" href="<?= h(site_path('assets/nav-gooey.css')) ?>">
       <script defer src="<?= h(site_path('assets/nav-gooey.js')) ?>"></script>
@@ -172,9 +190,8 @@ function nav_links(array $site, bool $desktop = false): void
         'actualites' => 'nav-news',
         'contact' => 'social',
     ];
-    $script = basename($_SERVER['SCRIPT_NAME'] ?? '');
-    $isHome = $script === 'index.php';
-    $isNews = $script === 'actualites.php';
+    $page = pathinfo($_SERVER['SCRIPT_NAME'] ?? '/index.php', PATHINFO_FILENAME);
+    $activePage = $page === 'index' ? 'accueil' : $page;
 
     if ($desktop) {
         ?>
@@ -195,21 +212,15 @@ function nav_links(array $site, bool $desktop = false): void
     }
 
         foreach ($site['nav'] as $id => $label) {
-        $href = $id === 'actualites' ? site_path('actualites.php') : home_link($id);
-        $current = '';
-
-        if ($isHome && $id === 'accueil') {
-            $current = ' aria-current="location"';
-        } elseif ($isNews && $id === 'actualites') {
-            $current = ' aria-current="page"';
-        }
+        $href = nav_url($id);
+        $current = $id === $activePage ? ' aria-current="page"' : '';
 
         echo '<a class="nav-item" data-nav-link="' . h($id) . '" href="'
             . h($href) . '"' . $current . '>'
             . icon($icons[$id] ?? 'spark') . '<span>' . h($label) . '</span></a>';
     }
 
-    echo button_link($site['cta']['button'], home_link('contact'));
+    echo button_link($site['cta']['button'], 	nav_url('contact'));
 }
 
 function site_header(array $site): void
@@ -279,15 +290,16 @@ function site_footer(array $site): void
             <h2 id="footer-pages-title"><?= h($footer['explore']) ?></h2>
             <?php foreach ($site['nav'] as $id => $label): ?>
               <?php if ($id === 'actualites') continue; ?>
-              <a href="<?= h(home_link($id)) ?>"><?= h($label) ?></a>
+              <a href="<?= h(nav_url($id)) ?>"><?= h($label) ?></a>
             <?php endforeach; ?>
           </nav>
 
           <nav class="footer-group" aria-labelledby="footer-resources-title">
             <h2 id="footer-resources-title"><?= h($footer['resources']) ?></h2>
             <a href="<?= h(home_link('faq-title')) ?>"><?= h($footer['faq']) ?></a>
-            <a href="<?= h(home_link('contact-form')) ?>"><?= h($site['cta']['button']) ?></a>
+            <a href="<?= h(nav_url('contact') . '#contact-form') ?>"><?= h($site['cta']['button']) ?></a>
             <a href="<?= h(site_path('mentions-legales.php')) ?>"><?= h($site['legal']['title']) ?></a>
+            <a href="<?= h(site_path('confidentialite.php')) ?>">Politique de confidentialité</a>
           </nav>
 
           <nav class="footer-group" aria-labelledby="footer-social-title">
@@ -313,8 +325,23 @@ function site_footer(array $site): void
         </div>
 
         <div class="footer-signature" aria-hidden="true">
-          <span><?= h($site['brand'][0]) ?></span>
-          <strong><?= h($site['brand'][1]) ?></strong>
+          <div class="footer-mask" data-footer-mask>
+            <span class="footer-mask__label"><?= h($site['brand'][0]) ?><span class="footer-mask__baseline"></span></span>
+
+            <svg class="footer-mask__defs" width="0" height="0" focusable="false">
+              <defs>
+                <clipPath id="footer-signature-letters" clipPathUnits="userSpaceOnUse"></clipPath>
+              </defs>
+            </svg>
+
+            <span class="footer-mask__layer">
+              <span class="footer-mask__clip">
+                <video class="footer-mask__video"
+                  data-src="<?= h(site_path('assets/video/masked-heading.mp4')) ?>"
+                  muted loop playsinline preload="none" disablepictureinpicture></video>
+              </span>
+            </span>
+          </div>
         </div>
 
         <div class="footer-bottom">
