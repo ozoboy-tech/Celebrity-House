@@ -55,22 +55,7 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
       </div>
     </section>
 
-
-        <?php $featuredSlug = array_key_first($site['projects']); ?>
-    <?php if ($featuredSlug !== null): ?>
-      <?php $featured = $site['projects'][$featuredSlug]; ?>
-      <section class="featured-project dark" aria-labelledby="featured-project-title">
-        <div class="container featured-project__inner">
-          <div>
-            <p class="eyebrow">Sur le terrain</p>
-            <h2 id="featured-project-title"><?= h($featured['title']) ?></h2>
-          </div>
-          <?= button_link('Voir la réalisation', project_url($featuredSlug), 'button-outline') ?>
-        </div>
-      </section>
-    <?php endif; ?>
-        
-      <?php require __DIR__ . '/templates/sections/a-propos.php'; ?>
+    <?php require __DIR__ . '/templates/sections/a-propos.php'; ?>
        
       	<?php require __DIR__ . '/templates/sections/services.php'; ?>
     <?php require __DIR__ . '/templates/sections/realisations.php'; ?>

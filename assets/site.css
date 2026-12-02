@@ -432,11 +432,11 @@ p {
 }
 
 .hero-copy .eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 4.25rem);
+  font-size: clamp(1.65rem, 3.65vw, 3rem);
 }
 
 .hero h1 em {
@@ -446,7 +446,7 @@ p {
 }
 
 .hero-copy > p:not(.eyebrow) {
-  margin-top: 20px;
+  margin-top: 16px;
   color: var(--light-text);
   font-size: clamp(1rem, 1.7vw, 1.2rem);
   max-width: 48ch;
@@ -457,6 +457,10 @@ p {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 24px;
+}
+
+.hero .actions {
+  margin-top: 18px;
 }
 
 .hero-art {
@@ -606,12 +610,12 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .marquee[data-marquee-motion] .marquee-track {
+  .marquee-track {
     width: max-content;
     animation: marquee 29s linear infinite;
   }
 
-  .marquee[data-marquee-motion] .marquee-list {
+  .marquee-list {
     flex: 0 0 auto;
     min-width: 100vw;
     flex-wrap: nowrap;
@@ -619,7 +623,7 @@ p {
     gap: 20px;
   }
 
-  .marquee[data-marquee-motion] .marquee-list[aria-hidden] {
+  .marquee-list[aria-hidden] {
     display: flex;
   }
 
@@ -2524,24 +2528,6 @@ p {
 }
 
 
-.featured-project {
-  padding-block: clamp(1.5rem, 4vw, 3rem);
-  border-block: 1px solid #ba914e70;
-}
-
-.featured-project__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-.featured-project h2 {
-  margin-top: .45rem;
-  font-size: clamp(1.35rem, 3vw, 2.4rem);
-}
-
 :is(.service-overview, .work-list) .card-copy h2,
 .project-story__section h2 {
   font-size: clamp(1.4rem, 3vw, 2.2rem);
@@ -2642,36 +2628,6 @@ p {
   font-weight: 800;
 }
 
-.marquee-control {
-  flex: 0 0 auto;
-  min-height: 44px;
-  margin: .5rem var(--gutter) .5rem .5rem;
-  padding: .55rem .9rem;
-  border: 1px solid var(--gold);
-  border-radius: 999px;
-  background: var(--dark-soft);
-  color: #fff;
-  font-size: .85rem;
-  font-weight: 800;
-}
-
-.marquee[data-marquee-motion][data-marquee-paused] .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (max-width: 580px) {
-  .marquee {
-    flex-wrap: wrap;
-  }
-
-  .marquee-window {
-    flex-basis: 100%;
-  }
-
-  .marquee-control {
-    margin-inline-start: var(--gutter);
-  }
-}
 @media (pointer: coarse) {
   :is(.service-overview, .work-list, .work-swap__card, .project-story, .news-page__feed, .contact-step__direct) .text-link,
   .footer-group a {

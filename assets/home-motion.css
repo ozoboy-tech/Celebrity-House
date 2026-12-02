@@ -88,9 +88,10 @@ html[data-home-opening] .hero-stage {
   position: sticky;
   top: 0;
   display: grid;
-  align-content: end;
+  align-content: center;
   min-height: 100vh;
   min-height: 100svh;
+  min-height: 100dvh;
   isolation: isolate;
   overflow: clip;
 }
@@ -98,7 +99,7 @@ html[data-home-opening] .hero-stage {
 html[data-home-opening] .hero-inner {
   display: block;
   min-height: 0;
-  padding-block: calc(var(--header) + 1.25rem) clamp(2.25rem, 7vh, 5rem);
+  padding-block: calc(var(--header) + 1.25rem) 2rem;
 }
 
 html[data-home-opening] .hero-copy {
@@ -132,6 +133,7 @@ html[data-home-opening] .hero-photo {
 
 html[data-home-opening] .hero-art.has-hero-photo::after {
   background:
+    linear-gradient(180deg, var(--dark) 1px, transparent clamp(44px, 7vh, 72px)),
     linear-gradient(90deg, #0e0c09d9 0%, #0e0c0940 47%, transparent 70%),
     linear-gradient(0deg, #0e0c0999, transparent 48%);
   opacity: var(--opening-copy);
@@ -170,6 +172,16 @@ html[data-home-opening] .opening-continue:focus-visible {
   opacity: 1;
 }
 
+@media (max-width: 1279px) {
+  html[data-home-opening]:not([data-menu-ready]) .site-header {
+    position: relative;
+  }
+
+  html[data-home-opening]:not([data-menu-ready]) #accueil {
+    --header: 0px;
+  }
+}
+
 @media (max-width: 700px), (max-width: 960px) and (pointer: coarse) and (orientation: landscape) {
   html[data-home-opening] #accueil {
     --opening-side: 8%;
@@ -177,11 +189,15 @@ html[data-home-opening] .opening-continue:focus-visible {
   }
 
   html[data-home-opening] .hero-stage {
-    min-height: 0;
+    align-content: stretch;
   }
 
   html[data-home-opening] .hero-inner {
-    padding-block: calc(var(--header) + 1.5rem) 2rem;
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1.25rem;
+    padding-block: calc(var(--header) + 1.5rem) clamp(1rem, 3vh, 2rem);
   }
 
   html[data-home-opening] .hero-copy {
@@ -192,8 +208,7 @@ html[data-home-opening] .opening-continue:focus-visible {
     position: relative;
     inset: auto;
     z-index: 0;
-    height: clamp(150px, 29svh, 260px);
-    margin-top: 1.25rem;
+    min-height: 96px;
     border-radius: 16px;
   }
 
@@ -203,6 +218,18 @@ html[data-home-opening] .opening-continue:focus-visible {
 
   html[data-home-opening] .hero-photo {
     object-position: 83% top;
+  }
+}
+
+@media (min-width: 650px) and (max-width: 960px) and (pointer: coarse) and (orientation: landscape) {
+  html[data-home-opening] .hero-inner {
+    grid-template: auto / minmax(min(30.75rem, 85%), 2fr) minmax(0, 1fr);
+    align-items: center;
+    padding-block: calc(var(--header) + 1rem) 1rem;
+  }
+
+  html[data-home-opening] .hero-art {
+    align-self: stretch;
   }
 }
 

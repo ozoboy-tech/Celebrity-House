@@ -69,27 +69,6 @@
     root.dataset.menuReady = '';
   }
 
-  const marqueeToggle = document.querySelector('[data-marquee-toggle]');
-
-  if (marqueeToggle) {
-    const marquee = marqueeToggle.closest('.marquee');
-
-    function syncMarquee() {
-      marquee.toggleAttribute('data-marquee-motion', !reducedMotion.matches);
-      marqueeToggle.hidden = reducedMotion.matches;
-    }
-
-    marqueeToggle.addEventListener('click', () => {
-      const paused = marquee.toggleAttribute('data-marquee-paused');
-      marqueeToggle.textContent = paused
-        ? 'Relancer le bandeau'
-        : 'Mettre en pause le bandeau';
-    });
-
-    onMediaChange(reducedMotion, syncMarquee);
-    syncMarquee();
-  }
-
   const agencyText = document.querySelectorAll('[data-agency-scroll] > p');
 
   if (agencyText.length) {

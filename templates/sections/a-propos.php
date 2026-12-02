@@ -1,7 +1,7 @@
 <div class="agency-band" id="a-propos">
       <div class="marquee">
         <div class="marquee-window">
-          <div class="marquee-track" id="agency-marquee-track">
+          <div class="marquee-track">
             <?php foreach ([false, true] as $duplicate): ?>
               <ul class="marquee-list" <?= $duplicate ? 'aria-hidden="true"' : 'aria-label="' . h($ui['marquee']) . '"' ?>>
                 <?php foreach ($site['marquee'] as $word): ?>
@@ -11,10 +11,6 @@
             <?php endforeach; ?>
           </div>
         </div>
-        <button class="marquee-control" type="button" data-marquee-toggle
-                aria-controls="agency-marquee-track" hidden>
-          Mettre en pause le bandeau
-        </button>
       </div>
 
       <section class="section about" aria-labelledby="about-title">

@@ -59,8 +59,8 @@ $site = [
     ],
     'hero' => [
         'label' => 'Celebrity House Mali',
-        'title' => 'Agence de promotion,',
-        'accent' => 'd’animation commerciale et d’événementiel à Bamako',
+        'title' => 'Promotion, animation',
+        'accent' => 'et événementiel à Bamako',
         'description' => 'Faites découvrir votre produit, animez votre point de vente ou échangeons sur l’événement que vous préparez.',
         'primary' => 'Présenter mon projet',
         'secondary' => 'Découvrir nos réalisations',

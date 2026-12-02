@@ -1,10 +1,17 @@
 (() => {
   const intro = document.querySelector('.chm-logo-intro');
   const svg = intro?.querySelector('svg');
-  const navigation = performance.getEntriesByType('navigation')[0];
+  const navigationType = performance.getEntriesByType?.('navigation')[0]?.type;
 
-  if (!svg || navigation?.type !== 'reload'
-      || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  if (!svg || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+  if (navigationType !== 'navigate' && navigationType !== 'reload') return;
+
+  if (navigationType === 'navigate' && document.referrer) {
+    const previousPage = new URL(document.referrer);
+    const siteRoot = new URL('./', window.location.href);
+    if (previousPage.origin === siteRoot.origin
+        && previousPage.pathname.startsWith(siteRoot.pathname)) return;
+  }
 
   const defs = svg.querySelector('defs');
   if (!defs) return;
@@ -66,5 +73,14 @@
     part.style.setProperty('--delay', delay + 'ms');
   }
 
+  const stopIntro = () => intro.classList.remove('is-playing');
+  const stopOnOverlayAnimation = (event) => {
+    if (event.target === intro) stopIntro();
+  };
+
+  intro.addEventListener('animationend', stopOnOverlayAnimation);
+  intro.addEventListener('animationcancel', stopOnOverlayAnimation);
+  window.addEventListener('pagehide', stopIntro, { once: true });
+  window.addEventListener('popstate', stopIntro, { once: true });
   intro.classList.add('is-playing');
 })();
