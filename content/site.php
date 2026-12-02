@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 $illustration = 'Visuel d’illustration';
+$agencyPublicArchive = 'https://www.findglocal.com/ML/Bamako/100260724746899/Celebrity-House';
+$idealPlusPublication = 'https://www.facebook.com/reel/1532909814655220/';
 $photos = [
     'hero' => [
       'src' => 'assets/images/hero-batouly.webp', 'width' => 1672, 'height' => 941,
@@ -67,7 +69,7 @@ $site = [
         'card' => 'Des idées qui rencontrent leur public.',
         'image' => $photos['hero'],
     ],
-    'marquee' => ['Promotion', 'Animation commerciale', 'Événementiel', 'Activation de marque', 'Bamako'],
+    'marquee' => ['Promotion', 'Animation commerciale', 'Événementiel', 'Animatrices de vente', 'Activation de marque', 'Bamako'],
     // TODO: à valider — présentation, offres, tags et étendue de chaque prestation.
     'about' => [
         'label' => 'L’agence',
@@ -103,39 +105,82 @@ $site = [
     'servicesHeading' => [
         'label' => 'Nos métiers',
         'title' => 'Ce que nous faisons',
-        'description' => 'Trois façons de faire connaître votre marque et d’engager la conversation avec votre public.',
-        'homeDescription' => 'Promotion de produits, animation commerciale et événementiel.',
+        'description' => 'Découvrez comment nous présentons vos produits, animons vos points de vente, préparons vos événements et mobilisons une équipe sur place.',
+        'homeDescription' => 'Promotion de produits, animation commerciale, événementiel et animatrices de vente.',
     ],
     'services' => [
         'promotion' => [
             'title' => 'Promotion de produits',
-            'description' => 'Faire connaître un produit et créer des occasions de le découvrir ou de l’essayer.',
+            'description' => 'La promotion de produits permet au public de découvrir un produit en situation. Selon ce que vous proposez, les personnes peuvent le voir fonctionner, le manipuler ou le goûter, puis poser leurs questions directement à l’équipe.',
             'homeDescription' => 'Faites découvrir et essayer vos produits.',
             'tags' => ['Présentation', 'Démonstration', 'Sensibilisation'],
-            'scope' => 'Nous échangeons sur le produit à présenter, le message à transmettre et les conditions de la démonstration sur le terrain.',
-            'audience' => 'Marques et distributeurs qui souhaitent faire découvrir un produit.',
+            'actions' => [
+                'Définir avec vous le produit à présenter, son public et les messages à retenir.',
+                'Choisir un format adapté au lieu et au produit, comme une démonstration, un essai ou une dégustation.',
+                'Préparer l’équipe à montrer le produit et à expliquer son usage avec des mots simples.',
+            ],
+            'benefit' => 'Le public comprend plus facilement ce que le produit lui apporte lorsqu’il peut le découvrir par lui-même. Nous partons de l’usage du produit et des conditions sur place pour choisir le format de présentation.',
+            'example' => [
+                'text' => 'Sur Facebook, l’équipe de Celebrity House Mali indique avoir fait la promotion du thé Idéal Plus dans les rues de Bamako. Le texte de la publication est aussi consultable sur FindGlocal.',
+                'sources' => [
+                    ['url' => $idealPlusPublication, 'label' => 'Voir la publication sur Facebook'],
+                    ['url' => $agencyPublicArchive, 'label' => 'Lire la publication archivée sur Idéal Plus'],
+                ],
+            ],
             'icon' => 'megaphone',
             'image' => $photos['promotion'],
         ],
         'animation' => [
             'title' => 'Animation commerciale',
-            'description' => 'Donner de la visibilité à une offre et engager la conversation en point de vente ou lors d’une opération terrain.',
+            'description' => 'L’animation commerciale met une offre en avant dans un magasin ou sur un espace de vente. L’équipe attire l’attention des visiteurs, leur explique l’offre et répond à leurs questions pendant qu’ils découvrent les produits concernés.',
             'homeDescription' => 'Attirez l’attention sur votre offre en point de vente.',
             'tags' => ['Point de vente', 'Activation de marque', 'Équipe terrain'],
-            'scope' => 'Nous préparons l’animation en fonction du lieu, de l’offre à mettre en avant et du public attendu.',
-            'audience' => 'Commerces et marques qui souhaitent animer un point de vente ou présenter une offre.',
+            'actions' => [
+                'Préciser l’offre, les conditions à expliquer et le public attendu.',
+                'Préparer le déroulement de l’animation selon l’espace et la circulation des visiteurs.',
+                'Accueillir les visiteurs, présenter l’offre et les orienter dans le point de vente.',
+            ],
+            'benefit' => 'Les visiteurs voient l’offre et comprennent comment en profiter. Le format est préparé à partir de la configuration du magasin et de la façon dont les visiteurs s’y déplacent.',
+            'example' => [
+                'text' => 'Par exemple, accompagner une offre de rentrée en magasin avec un espace où les visiteurs peuvent découvrir les produits concernés et poser leurs questions.',
+            ],
             'icon' => 'people',
             'image' => $photos['animation'],
         ],
         'evenement' => [
             'title' => 'Événementiel',
-            'description' => 'Préparer le format, l’animation et la communication de votre événement selon le public attendu.',
+            'description' => 'L’événementiel consiste à préparer une rencontre autour d’un objectif précis, comme présenter une nouveauté ou réunir des invités. Il faut définir le format, prévoir les différents temps et préciser qui intervient à chaque moment.',
             'homeDescription' => 'Concevons et animons votre événement de marque.',
             'tags' => ['Lancement', 'Animation', 'Coordination'],
-            'scope' => 'Nous définissons avec vous le format de l’événement, les besoins d’animation et le périmètre de la coordination.',
-            'audience' => 'Marques, promoteurs et organisateurs qui préparent un événement.',
+            'actions' => [
+                'Clarifier l’objectif de la rencontre, le public et les contraintes du lieu.',
+                'Construire avec vous le programme, de l’accueil aux temps de présentation et d’animation.',
+                'Préciser les rôles et coordonner les interventions confiées à l’agence.',
+            ],
+            'benefit' => 'Un programme clair aide les invités et les intervenants à se repérer. Nous convenons avec vous des moments à coordonner et des responsabilités de chacun avant l’événement.',
+            'example' => [
+                'text' => 'Par exemple, préparer un lancement de produit qui enchaîne l’accueil des invités, une présentation et un temps d’échange.',
+            ],
             'icon' => 'spark',
             'image' => $photos['evenement'],
+        ],
+        'animatrices' => [
+            'title' => 'Animatrices de vente',
+            'description' => 'Ce service mobilise des hôtesses et des animatrices pour votre événement ou votre présentation de produits. Les hôtesses accueillent et orientent les visiteurs. Les animatrices expliquent l’offre, montrent les produits et répondent aux questions du public.',
+            'homeDescription' => 'Des hôtesses et animatrices pour accueillir et présenter vos produits.',
+            'tags' => ['Accueil', 'Orientation', 'Présentation de produits'],
+            'actions' => [
+                'Définir avec vous les postes, les horaires et les tâches nécessaires sur place.',
+                'Préparer l’équipe aux consignes d’accueil et aux informations essentielles sur les produits.',
+                'Assurer l’accueil des invités ou la présentation des produits selon les rôles convenus.',
+            ],
+            'benefit' => 'Les visiteurs savent à qui s’adresser sur place. La répartition des rôles entre accueil et présentation permet à chaque membre de l’équipe de se concentrer sur sa mission.',
+            'example' => [
+                'text' => 'Par exemple, sur un salon, des hôtesses accueillent les visiteurs à l’entrée et des animatrices présentent les produits sur le stand.',
+            ],
+            'reference' => ['url' => $agencyPublicArchive, 'label' => 'Voir la publication qui présente l’équipe d’animatrices'],
+            'icon' => 'people',
+            'image' => null,
         ],
     ],
     // TODO: à valider — confirmer les étapes, la coordination et le livrable de bilan.
@@ -193,7 +238,7 @@ $site = [
             'video' => null,
             'approvedMedia' => ['photos' => [], 'video' => null],
             'contactMessage' => 'Je souhaite une prestation similaire à la promotion du thé Idéal Plus à Bamako.',
-            'url' => 'https://www.facebook.com/reel/1532909814655220/',
+            'url' => $idealPlusPublication,
         ],
     ],
 
@@ -273,7 +318,7 @@ $site = [
             'projectSlug' => 'the-ideal-plus-bamako',
             'image' => $photos['the-bamako'],
             'icon' => 'megaphone',
-            'url' => 'https://www.facebook.com/reel/1532909814655220/',
+            'url' => $idealPlusPublication,
         ],
         [
             'date' => '2026-07-29',
@@ -304,7 +349,7 @@ $site = [
             'image' => null,
             'icon' => 'spark',
             'url' => null,
-            'archive' => 'https://www.findglocal.com/ML/Bamako/100260724746899/Celebrity-House',
+            'archive' => $agencyPublicArchive,
         ],
     ],
     'cta' => ['title' => 'Prêt à faire rayonner votre marque ?', 'button' => 'Parlons de votre projet'],

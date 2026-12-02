@@ -4,30 +4,58 @@ if (!$isSectionPage) {
     $servicesHeading['description'] = $servicesHeading['homeDescription'];
 }
 ?>
-<section class="section dark" id="services" aria-labelledby="services-title">
+<section class="section dark<?= $isSectionPage ? ' services-page' : '' ?>" id="services" aria-labelledby="services-title">
       <div class="container">
         <?php section_heading($servicesHeading, 'services-title', $isSectionPage ? null : 2, $isSectionPage); ?>
         <?php if ($isSectionPage): ?>
-          <div class="grid grid-three service-overview">
+          <nav class="services-index" aria-label="Accéder à un service">
             <?php foreach ($site['services'] as $key => $service): ?>
-              <article class="work-card" id="service-<?= h($key) ?>">
-                <div class="card-copy">
-                  <h2><?= h($service['title']) ?></h2>
-                  <p><?= h($service['description']) ?></p>
-                  <ul class="service-folder__tags" aria-label="Formats proposés">
-                    <?php foreach ($service['tags'] as $tag): ?>
-                      <li class="tag"><?= h($tag) ?></li>
-                    <?php endforeach; ?>
-                  </ul>
-                  <p><?= h($service['scope']) ?></p>
-                  <p><strong>Pour qui ?</strong> <?= h($service['audience']) ?></p>
+              <a href="#service-<?= h($key) ?>"><?= h($service['title']) ?><?= icon('next') ?></a>
+            <?php endforeach; ?>
+          </nav>
 
-                  <?php foreach ($site['projects'] as $slug => $project): ?>
-                    <?php if ($project['serviceKey'] !== $key) continue; ?>
-                    <a class="text-link" href="<?= h(project_url($slug)) ?>">
-                      <?= h($project['title']) ?><?= icon('arrow') ?>
-                    </a>
-                  <?php endforeach; ?>
+          <div class="service-details">
+            <?php foreach ($site['services'] as $key => $service): ?>
+              <article class="service-detail" id="service-<?= h($key) ?>" aria-labelledby="service-title-<?= h($key) ?>">
+                <header class="service-detail__intro">
+                  <span class="service-detail__icon" aria-hidden="true"><?= icon($service['icon']) ?></span>
+                  <h2 id="service-title-<?= h($key) ?>"><?= h($service['title']) ?></h2>
+                  <p><?= h($service['description']) ?></p>
+                </header>
+
+                <div class="service-detail__body">
+                  <div>
+                    <h3>Ce que fait l’agence</h3>
+                    <ul class="service-detail__tasks">
+                      <?php foreach ($service['actions'] as $action): ?>
+                        <li><?= h($action) ?></li>
+                      <?php endforeach; ?>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3>Ce que vous y gagnez</h3>
+                    <p><?= h($service['benefit']) ?></p>
+                  </div>
+
+                  <?php $sources = $service['example']['sources'] ?? []; ?>
+                  <div class="service-detail__example">
+                    <h3><?= $sources === [] ? 'Exemple de projet' : 'Exemple documenté' ?></h3>
+                    <p><?= h($service['example']['text']) ?></p>
+                    <?php foreach ($sources as $source): ?>
+                      <?= external_link($source['label'], $source['url']) ?>
+                    <?php endforeach; ?>
+                    <?php foreach ($site['projects'] as $slug => $project): ?>
+                      <?php if ($project['serviceKey'] !== $key) continue; ?>
+                      <a class="text-link" href="<?= h(project_url($slug)) ?>">
+                        <?= h($project['title']) ?><?= icon('arrow') ?>
+                      </a>
+                    <?php endforeach; ?>
+                  </div>
+
+                  <?php if (isset($service['reference'])): ?>
+                    <?= external_link($service['reference']['label'], $service['reference']['url']) ?>
+                  <?php endif; ?>
 
                   <a class="button" href="<?= h(service_contact_url($key)) ?>">
                     <?= h($ui['serviceCta']) ?>
