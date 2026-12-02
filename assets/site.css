@@ -868,6 +868,7 @@ p {
   --value-glow: #dfbe7980;
   --value-ink: #62451f;
   --value-body: var(--muted);
+  --value-accent: #8a5a25;
 
   position: relative;
   isolation: isolate;
@@ -895,6 +896,7 @@ p {
   --value-glow: #815a2898;
   --value-ink: #f0dfbd;
   --value-body: #f0dfbd;
+  --value-accent: #f3c671;
 
   grid-template-rows: 1fr auto;
   min-height: clamp(21rem, 34vw, 32rem);
@@ -938,10 +940,9 @@ p {
 }
 
 .values-art {
-  position: relative;
   display: grid;
   place-items: center;
-  width: clamp(62px, 12vw, 140px);
+  width: clamp(82px, 12vw, 140px);
   aspect-ratio: 1;
   color: var(--value-ink);
 }
@@ -956,75 +957,65 @@ p {
   grid-area: 1 / 2;
 }
 
-.values-art::before,
-.values-art::after {
-  position: absolute;
-  pointer-events: none;
+.values-animation {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  --value-cycle: 5.6s;
 }
 
-.value-card:first-child .values-art::before {
-  content: "";
-  inset: 3%;
-  background: repeating-radial-gradient(
-    ellipse at 50% 50%,
-    transparent 0 13px,
-    #dfbe7968 14px 15px
-  );
-  mask-image: radial-gradient(ellipse, #000 22%, transparent 72%);
-  transform: rotate(-12deg) scale(1.12);
+.values-animation--dialogue { --value-cycle: 4.6s; }
+.values-animation--idee { --value-cycle: 6.4s; }
+
+.values-animation__guides {
+  opacity: .34;
 }
 
-.value-card:nth-child(2) .values-art::before,
-.value-card:nth-child(2) .values-art::after {
-  content: "";
-  top: 15%;
-  width: 60%;
-  height: 70%;
-  border: 1px solid #815a286e;
-  border-radius: 50%;
-  background: #ba914e3d;
+.values-animation__trace,
+.values-animation__signal,
+.values-animation__pulse {
+  fill: none;
+  stroke: var(--value-accent);
 }
 
-.value-card:nth-child(2) .values-art::before {
-  left: 3%;
-  transform: rotate(-27deg);
+.values-animation__trace {
+  opacity: .55;
 }
 
-.value-card:nth-child(2) .values-art::after {
-  right: 3%;
-  transform: rotate(27deg);
+.values-animation__signal {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: .22 .78;
+  stroke-dashoffset: -.2;
 }
 
-.value-card:nth-child(3) .values-art::before {
-  content: "";
-  inset: 0;
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle,
-    transparent 0 9px,
-    #815a2867 10px 11px
-  );
+.values-animation__light,
+.values-animation__number {
+  fill: var(--value-accent);
 }
 
-.icon-badge {
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(42px, 5vw, 60px);
-  aspect-ratio: 1;
-  border: 1px solid #815a286b;
-  border-radius: 50%;
-  background: #f8f1e4;
-  color: var(--value-ink);
-  font-size: 1.45rem;
+.values-animation__number {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .07em;
 }
 
-.value-card:first-child .icon-badge {
-  width: clamp(58px, 6vw, 82px);
-  border-color: #dfbe7985;
-  background: #2b2116;
-  box-shadow: 0 0 38px #ba914e70;
-  font-size: 1.9rem;
+.values-animation__pulse,
+.values-animation__orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: .58;
+}
+
+.values-animation__bubble {
+  --value-bubble-drift: 5px;
+  fill: #efdbb6;
+}
+
+.values-animation__bubble--reply {
+  --value-bubble-drift: -5px;
+  fill: #f8f1e4;
 }
 
 @media (min-width: 900px) {
@@ -1037,14 +1028,71 @@ p {
   }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .values-art {
-    transition: transform .38s ease;
+    transform: translate(var(--value-shift-x, 0px), calc(var(--value-shift-y, 0px) + var(--value-lift, 0px)));
+    transition: transform .32s ease-out;
   }
 
-  .value-card:hover .values-art {
-    transform: translateY(-5px) rotate(-2deg);
+  .value-card[data-value-active] {
+    --value-lift: -4px;
+    border-color: #ba914e;
+    box-shadow: 0 12px 36px #815a2833;
   }
+
+  .values-section[data-values-running] {
+    --value-play-state: running;
+  }
+
+  [data-values-started] .values-animation__signal {
+    animation: values-art-signal var(--value-cycle) linear infinite;
+  }
+
+  [data-values-started] .values-animation__pulse {
+    animation: values-art-pulse var(--value-cycle) ease-out infinite;
+  }
+
+  [data-values-started] :is(.values-animation__number, .values-animation__light) {
+    animation: values-art-glow var(--value-cycle) ease-in-out infinite;
+  }
+
+  [data-values-started] .values-animation__bubble {
+    animation: values-art-dialogue var(--value-cycle) ease-in-out infinite;
+  }
+
+  [data-values-started] .values-animation__orbit {
+    animation: values-art-orbit 14s linear infinite;
+  }
+
+  [data-values-started] .values-animation :is(
+    .values-animation__signal, .values-animation__pulse, .values-animation__number,
+    .values-animation__light, .values-animation__bubble, .values-animation__orbit
+  ) {
+    animation-play-state: var(--value-play-state, paused);
+  }
+}
+
+@keyframes values-art-signal {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes values-art-pulse {
+  from { opacity: .75; transform: scale(.65); }
+  85%, to { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes values-art-glow {
+  0%, 100% { opacity: .58; }
+  40%, 60% { opacity: 1; }
+}
+
+@keyframes values-art-dialogue {
+  50% { transform: translateX(var(--value-bubble-drift)); }
+}
+
+@keyframes values-art-orbit {
+  to { transform: rotate(360deg); }
 }
 
 .work-card {

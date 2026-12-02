@@ -277,20 +277,78 @@
     serviceFolder.setAttribute('data-folder-ready', '');
   }
 
-    document.querySelectorAll('.values-grid .value-card').forEach((card) => {
-    card.addEventListener('pointermove', (event) => {
-      if (reducedMotion.matches || event.pointerType === 'touch') return;
+  const valuesSection = document.querySelector('#valeurs');
+  if (valuesSection && 'IntersectionObserver' in window) {
+    const cards = valuesSection.querySelectorAll('.value-card');
+    let inView = false;
+    let activeCard = null;
+    let feedbackTimer = 0;
 
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--value-x', (event.clientX - bounds.left) + 'px');
-      card.style.setProperty('--value-y', (event.clientY - bounds.top) + 'px');
-    });
+    function clearValueFeedback() {
+      window.clearTimeout(feedbackTimer);
+      if (!activeCard) return;
 
-    card.addEventListener('pointerleave', () => {
-      card.style.removeProperty('--value-x');
-      card.style.removeProperty('--value-y');
-    });
-  });
+      activeCard.removeAttribute('data-value-active');
+      for (const property of ['--value-x', '--value-y', '--value-shift-x', '--value-shift-y']) {
+        activeCard.style.removeProperty(property);
+      }
+      activeCard = null;
+    }
+
+    function syncValuesMotion() {
+      const running = inView && !document.hidden && !reducedMotion.matches;
+      if (running) valuesSection.setAttribute('data-values-started', '');
+      valuesSection.toggleAttribute('data-values-running', running);
+      if (!running) clearValueFeedback();
+    }
+
+    function followValuePointer(event) {
+      if (!event.isPrimary || reducedMotion.matches || !valuesSection.hasAttribute('data-values-running')) return;
+
+      const card = event.currentTarget;
+      if (card !== activeCard) {
+        clearValueFeedback();
+        activeCard = card;
+        card.setAttribute('data-value-active', '');
+      }
+      window.clearTimeout(feedbackTimer);
+
+      const { left, top, width, height } = card.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (event.clientX - left) / width));
+      const y = Math.min(1, Math.max(0, (event.clientY - top) / height));
+      card.style.setProperty('--value-x', `${x * 100}%`);
+      card.style.setProperty('--value-y', `${y * 100}%`);
+      card.style.setProperty('--value-shift-x', `${(x - .5) * 14}px`);
+      card.style.setProperty('--value-shift-y', `${(y - .5) * 8}px`);
+    }
+
+    for (const card of cards) {
+      card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') followValuePointer(event);
+      });
+      card.addEventListener('pointermove', followValuePointer);
+      card.addEventListener('pointerleave', (event) => {
+        if (event.isPrimary && event.pointerType !== 'touch' && activeCard === card) clearValueFeedback();
+      });
+      card.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch') followValuePointer(event);
+      });
+      card.addEventListener('pointerup', (event) => {
+        if (!event.isPrimary || event.pointerType !== 'touch' || activeCard !== card) return;
+        feedbackTimer = window.setTimeout(clearValueFeedback, 260);
+      });
+      card.addEventListener('pointercancel', (event) => {
+        if (event.isPrimary && activeCard === card) clearValueFeedback();
+      });
+    }
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncValuesMotion();
+    }).observe(valuesSection);
+    document.addEventListener('visibilitychange', syncValuesMotion);
+    onMediaChange(reducedMotion, syncValuesMotion);
+  }
 
   document.querySelectorAll('.faq details').forEach((detail) => {
     const summary = detail.querySelector('summary');

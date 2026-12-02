@@ -67,10 +67,10 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
         <?php section_heading($site['valuesHeading'], 'values-title', 4); ?>
 
         <div class="values-grid">
-          <?php foreach ($site['values'] as $value): ?>
+          <?php foreach ($site['values'] as $index => $value): ?>
             <article class="value-card" data-reveal>
               <div class="values-art" aria-hidden="true">
-                <span class="icon-badge"><?= icon($value['icon']) ?></span>
+                <?php require __DIR__ . '/templates/sections/valeur-visuel.php'; ?>
               </div>
 
               <div class="values-copy">
