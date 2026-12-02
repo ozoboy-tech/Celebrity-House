@@ -284,6 +284,7 @@ $site = [
         'title' => 'Actualités & événements',
         'description' => 'Les annonces, les équipes et les opérations de Celebrity House Mali à Bamako.',
     ],
+    // Réserver le champ image à un visuel validé pour la publication concernée.
     'news' => [
         [
             'date' => '2026-09-22',
@@ -291,8 +292,7 @@ $site = [
             'category' => 'Animation commerciale',
             'title' => 'Les animatrices de vente de Celebrity House Mali',
             'description' => 'L’agence présente son équipe d’animatrices de vente sur sa page Facebook.',
-            'image' => $photos['animation'],
-            'icon' => 'people',
+            'image' => null,
             'url' => 'https://www.facebook.com/celebrityhousemali/posts/pfbid0bdGcM16Tp9xyiP6sCEv6HG9aW6Y3aibKniwtMc5Xpmur9XPDpyrVx2rDVzH2waHBl',
         ],
         [
@@ -302,8 +302,7 @@ $site = [
             'title' => 'Promotion du thé Idéal Plus à Bamako',
             'description' => 'Une vidéo suit l’équipe de Celebrity House Mali dans les rues de Bamako lors d’une opération de promotion du thé Idéal Plus.',
             'projectSlug' => 'the-ideal-plus-bamako',
-            'image' => $photos['the-bamako'],
-            'icon' => 'megaphone',
+            'image' => null,
             'url' => $idealPlusPublication,
         ],
         [
@@ -312,8 +311,7 @@ $site = [
             'category' => 'Annonce',
             'title' => 'Lancement du thé Idéal Plus',
             'description' => 'Dans la vidéo publiée le 29 juillet, l’agence annonce le lancement du thé Idéal Plus pour le samedi 1er août 2026.',
-            'image' => $photos['promotion'],
-            'icon' => 'megaphone',
+            'image' => null,
             'url' => 'https://www.facebook.com/reel/721284724413652/',
         ],
         [
@@ -322,8 +320,7 @@ $site = [
             'category' => 'Événementiel',
             'title' => 'Promotion et organisation d’événements',
             'description' => 'L’agence revient en vidéo sur deux de ses activités, la promotion et l’organisation d’événements.',
-            'image' => $photos['evenement'],
-            'icon' => 'spark',
+            'image' => null,
             'url' => 'https://www.facebook.com/reel/927219413167305/',
         ],
         [
@@ -333,7 +330,6 @@ $site = [
             'title' => 'Dîner de gala et remise de trophées',
             'description' => 'Une publication de décembre 2025 fait mention d’un dîner de gala avec remise de trophées.',
             'image' => null,
-            'icon' => 'spark',
             'url' => null,
             'archive' => $agencyPublicArchive,
         ],

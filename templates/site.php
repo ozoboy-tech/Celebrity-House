@@ -270,7 +270,7 @@ function site_header(array $site): void
     <?php
 }
 
-function site_footer(array $site): void
+function site_footer(array $site, bool $animatedSignature = true): void
 {
     $ui = $site['ui'];
     $footer = $site['footer'];
@@ -333,22 +333,24 @@ function site_footer(array $site): void
         </div>
 
         <div class="footer-signature" aria-hidden="true">
-          <div class="footer-mask" data-footer-mask>
+          <div class="footer-mask"<?= $animatedSignature ? ' data-footer-mask' : '' ?>>
             <span class="footer-mask__label"><?= h($site['brand'][0]) ?><span class="footer-mask__baseline"></span></span>
 
-            <svg class="footer-mask__defs" width="0" height="0" focusable="false">
-              <defs>
-                <clipPath id="footer-signature-letters" clipPathUnits="userSpaceOnUse"></clipPath>
-              </defs>
-            </svg>
+            <?php if ($animatedSignature): ?>
+              <svg class="footer-mask__defs" width="0" height="0" focusable="false">
+                <defs>
+                  <clipPath id="footer-signature-letters" clipPathUnits="userSpaceOnUse"></clipPath>
+                </defs>
+              </svg>
 
-            <span class="footer-mask__layer">
-              <span class="footer-mask__clip">
-                <video class="footer-mask__video"
-                  data-src="<?= h(site_path('assets/video/masked-heading.mp4')) ?>"
-                  muted loop playsinline preload="none" disablepictureinpicture></video>
+              <span class="footer-mask__layer">
+                <span class="footer-mask__clip">
+                  <video class="footer-mask__video"
+                    data-src="<?= h(site_path('assets/video/masked-heading.mp4')) ?>"
+                    muted loop playsinline preload="none" disablepictureinpicture></video>
+                </span>
               </span>
-            </span>
+            <?php endif; ?>
           </div>
         </div>
 

@@ -21,32 +21,36 @@ site_head($site, $page['title'] . ' | ' . $site['name'], $page['description']);
     <section class="container news-page__feed" aria-label="Publications de l’agence">
       <?php foreach ($site['news'] as $index => $news): ?>
         <article class="news-card<?= $index === 0 ? ' news-page__featured' : '' ?>">
-          <?php media($news['image'], $news['icon'], ($index % 3) + 1); ?>
+          <?php if ($news['image'] !== null): ?>
+            <div class="news-card__media"><?= image_tag($news['image']) ?></div>
+          <?php endif; ?>
 
           <div class="card-copy">
             <div class="news-page__meta">
-              <span class="tag"><?= h($news['category']) ?></span>
               <time datetime="<?= h($news['date']) ?>"><?= h($news['dateLabel']) ?></time>
+              <span class="news-page__category"><?= h($news['category']) ?></span>
             </div>
 
             <h2><?= h($news['title']) ?></h2>
             <p><?= h($news['description']) ?></p>
-            
-                        <?php if (isset($news['projectSlug'], $site['projects'][$news['projectSlug']])): ?>
-              <a class="text-link" href="<?= h(project_url($news['projectSlug'])) ?>">
-                Voir la fiche de réalisation
-                <span class="sr-only"> · <?= h($news['title']) ?></span>
-                <?= icon('arrow') ?>
-              </a>
-            <?php endif; ?>
 
-            <?php if ($news['url'] !== null): ?>
-              <?= external_link($ui['facebookPost'], $news['url'], $news['title']) ?>
-            <?php elseif (isset($news['archive'])): ?>
-              <?= external_link('Voir l’archive de la publication', $news['archive'], $news['title']) ?>
-            <?php else: ?>
-              <?= external_link($ui['facebookLink'], $site['facebook'], $news['title']) ?>
-            <?php endif; ?>
+            <div class="news-page__links">
+              <?php if (isset($news['projectSlug'], $site['projects'][$news['projectSlug']])): ?>
+                <a class="text-link" href="<?= h(project_url($news['projectSlug'])) ?>">
+                  Voir la fiche de réalisation
+                  <span class="sr-only"> · <?= h($news['title']) ?></span>
+                  <?= icon('arrow') ?>
+                </a>
+              <?php endif; ?>
+
+              <?php if ($news['url'] !== null): ?>
+                <?= external_link($ui['facebookPost'], $news['url'], $news['title']) ?>
+              <?php elseif (isset($news['archive'])): ?>
+                <?= external_link('Voir l’archive de la publication', $news['archive'], $news['title']) ?>
+              <?php else: ?>
+                <?= external_link($ui['facebookLink'], $site['facebook'], $news['title']) ?>
+              <?php endif; ?>
+            </div>
           </div>
         </article>
       <?php endforeach; ?>
@@ -60,6 +64,6 @@ site_head($site, $page['title'] . ' | ' . $site['name'], $page['description']);
     </section>
   </main>
 
-  <?php site_footer($site); ?>
+  <?php site_footer($site, animatedSignature: false); ?>
 </body>
 </html>

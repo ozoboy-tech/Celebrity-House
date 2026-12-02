@@ -294,6 +294,19 @@
     onMediaChange(reducedMotion, syncValuesMotion);
   }
 
+  const newsFeed = document.querySelector('.news-page__feed');
+  if (newsFeed) {
+    const syncNewsPress = (event) => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      const card = event.target.closest('.news-card');
+      card?.toggleAttribute('data-news-pressed', event.type === 'pointerdown');
+    };
+
+    for (const event of ['pointerdown', 'pointerup', 'pointercancel']) {
+      newsFeed.addEventListener(event, syncNewsPress);
+    }
+  }
+
   document.querySelectorAll('.faq details').forEach((detail) => {
     const summary = detail.querySelector('summary');
     const sync = () => summary.setAttribute('aria-expanded', String(detail.open));
