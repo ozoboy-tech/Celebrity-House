@@ -1,17 +1,5 @@
 <section class="section contact-section dark" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-layout">
-        <div class="contact-intro">
-           <p class="eyebrow"><span aria-hidden="true">07 /</span><?= h($site['nav']['contact']) ?></p>
-          <<?= $sectionTitleTag ?> id="contact-title"><?= h($contact['title']) ?></<?= $sectionTitleTag ?>>
-          <p class="subtle"><?= h($contact['description']) ?></p>
-          <address class="contact-details">
-            <p><strong><?= h($ui['whatsapp']) ?></strong><a href="<?= h(whatsapp_link($site)) ?>"><?= h($site['whatsappDisplay']) ?></a></p>
-            <p><strong><?= h($ui['email']) ?></strong><a href="<?= h('mailto:' . $site['email']) ?>"><?= h($site['email']) ?></a></p>
-            <p><strong><?= h($contact['place']) ?></strong><?= h($site['city'] . ', ' . $site['country']) ?></p>
-            <?php if ($site['hours'] !== null): ?><p><strong><?= h($contact['hours']) ?></strong><?= h($site['hours']) ?></p><?php endif; ?>
-          </address>
-        </div>
-
+      <div class="container">
         <?php
         $stepper = $contact['stepper'];
         $stepTitleTag = $isSectionPage ? 'h2' : 'h3';
@@ -26,10 +14,9 @@
           data-whatsapp="<?= h(whatsapp_link($site)) ?>"
           data-prefill="<?= h(json_encode($contact['prefill'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
 
-          <p class="form-note">
-            <?= h($contact['privacyNotice']) ?>
-            <a href="<?= h(site_path('confidentialite.php')) ?>"><?= h($site['privacy']['title']) ?></a>
-          </p>
+          <header class="contact-form__header">
+            <<?= $sectionTitleTag ?> id="contact-title"><?= h($contact['title']) ?></<?= $sectionTitleTag ?>>
+          </header>
           <ol class="contact-stepper" aria-label="<?= h($stepper['label']) ?>" data-contact-progress hidden>
             <?php foreach ($stepper['steps'] as $index => $step): ?>
               <li>
@@ -114,25 +101,31 @@
                 </div>
               <?php endforeach; ?>
             </dl>
-
-            <p class="form-note" id="form-note"><?= h($contact['note']) ?></p>
           </section>
 
           <div class="contact-step__actions" data-contact-actions hidden>
-            <button class="contact-step__back" type="button" data-contact-back hidden>
-              <?= icon('previous') ?><?= h($stepper['back']) ?>
-            </button>
+            <p class="contact-form__notice">
+              <?= h($contact['privacyNotice']) ?>
+              <a href="<?= h(site_path('confidentialite.php')) ?>">Confidentialité</a>
+            </p>
+            <div class="contact-step__buttons">
+              <button class="contact-step__back" type="button" data-contact-back hidden>
+                <?= icon('previous') ?><?= h($stepper['back']) ?>
+              </button>
 
-            <button class="button" type="submit" disabled>
-              <span data-contact-next><?= h($stepper['next']) ?></span>
-              <span data-contact-finish hidden><?= h($stepper['finish']) ?></span>
-              <?= icon('arrow') ?>
-            </button>
+              <button class="button" type="submit" disabled>
+                <span data-contact-next><?= h($stepper['next']) ?></span>
+                <span data-contact-finish hidden><?= h($stepper['finish']) ?></span>
+                <?= icon('arrow') ?>
+              </button>
+            </div>
           </div>
 
-          <div class="contact-step__direct">
-            <?= external_link($contact['direct'], whatsapp_link($site)) ?>
-          </div>
+          <noscript>
+            <div class="contact-step__direct">
+              <?= external_link($contact['direct'], whatsapp_link($site)) ?>
+            </div>
+          </noscript>
         </form>
       </div>
     </section>

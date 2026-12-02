@@ -336,10 +336,8 @@ $site = [
     ],
     'cta' => ['title' => 'Prêt à faire rayonner votre marque ?', 'button' => 'Parlons de votre projet'],
     'contact' => [
-        'title' => 'Préparer mon message WhatsApp',
+        'title' => 'Contact',
         'description' => 'Décrivez votre projet, relisez le récapitulatif, puis ouvrez WhatsApp pour envoyer votre message à l’agence.',
-        'place' => 'Localisation',
-        'hours' => 'Horaires',
         'fields' => [
             'name' => 'Votre nom',
             'phone' => 'Numéro de rappel (facultatif)',
@@ -352,18 +350,17 @@ $site = [
         'select' => 'Choisir un type de projet',
         'other' => 'Autre projet',
         'button' => 'Préparer mon message WhatsApp',
-        'note' => 'Vous pourrez relire le message prérempli dans WhatsApp avant de l’envoyer.',
-        'privacyNotice' => 'À l’ouverture du brouillon, votre nom, votre numéro facultatif et votre brief sont transmis à WhatsApp dans le lien. L’agence reçoit le message lorsque vous l’envoyez.',
+        'privacyNotice' => 'L’ouverture du brouillon transmet vos réponses à WhatsApp. L’agence reçoit le message après votre envoi.',
         'direct' => 'Ouvrir WhatsApp directement',
                 'stepper' => [
             'label' => 'Étapes du formulaire',
             'steps' => [
-                ['label' => 'Projet', 'title' => 'Parlez-nous de votre projet'],
-                ['label' => 'Coordonnées', 'title' => 'Qui nous contacte ?'],
+                ['label' => 'Projet', 'title' => 'Décrivez votre projet'],
+                ['label' => 'Coordonnées', 'title' => 'Vos coordonnées'],
                 ['label' => 'Récapitulatif', 'title' => 'Vérifiez votre demande'],
             ],
             'back' => 'Retour',
-            'next' => 'Continuer',
+            'next' => 'Suivant',
             'finish' => 'Ouvrir dans WhatsApp',
         ],
         'errors' => [

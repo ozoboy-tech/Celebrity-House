@@ -25,7 +25,7 @@ html {
   margin-block-end: .5rem;
 }
 
-.home-main :is(.section-heading, .contact-intro, .cta-band) h2 {
+.home-main :is(.section-heading, .cta-band) h2 {
   font-size: clamp(1.9rem, 3.8vw, 3.5rem);
 }
 
@@ -130,92 +130,17 @@ html {
 }
 
 .home-main > #contact {
-  --section: clamp(1.25rem, 1.5vw, 2rem);
+  padding-block: clamp(1.25rem, 1.5vw, 2rem);
 }
 
-.home-main .contact-layout {
-  gap: clamp(1rem, 3vw, 2.5rem);
-}
-
-.home-main .contact-intro :is(.eyebrow, h2) {
-  margin-bottom: .65rem;
-}
-
-.home-main .contact-details {
-  gap: .35rem;
-  margin-top: .75rem;
-}
-
-.home-main .contact-details p {
-  display: grid;
-  align-items: center;
-  grid-template-columns: minmax(6rem, .45fr) minmax(0, 1fr);
-  column-gap: .5rem;
-}
-
-.home-main #contact-form {
-  gap: .65rem;
-  padding: clamp(.85rem, 2vw, 1.5rem);
-}
-
-.home-main #contact-form > .form-note {
-  margin: 0;
-}
-
-.home-main #contact-form > .form-note a {
-  display: inline;
-}
-
-.home-main .contact-stepper {
-  padding-block: .35rem;
-}
-
-.home-main .contact-step {
-  gap: .6rem;
-}
-
-.home-main .contact-step textarea {
-  height: 5.5rem;
-  min-height: 5rem;
-}
-
-.home-main .contact-event-fields {
-  gap: .55rem;
-  padding: .65rem;
-}
-
-.home-main .contact-step__summary > div {
-  display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: .2rem .75rem;
-  padding-block: .45rem;
-}
-
-.home-main .contact-step__summary > div:has([data-contact-value="message"]) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.home-main .contact-step__summary dd {
-  margin: 0;
-}
-
-@media (min-width: 360px) {
-  .home-main .contact-event-fields {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
-  }
+.home-main .contact-form {
+  --form-padding: clamp(.9rem, 2.1vw, 1.5rem);
+  gap: clamp(.85rem, 2vw, 1.2rem);
 }
 
 @media (min-width: 700px) {
   .home-main .process-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1000px) {
-  .home-main .contact-event-fields {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
