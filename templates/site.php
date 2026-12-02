@@ -106,9 +106,24 @@ function section_heading(array $heading, string $id, ?int $number = null, bool $
 function image_tag(array $image, bool $hero = false): string
 {
     $loading = $hero ? 'class="hero-photo" loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    $responsive = '';
+    if (str_ends_with($image['src'], '.webp')) {
+        $candidates = [];
+        foreach ([480, 960] as $width) {
+            $variant = substr($image['src'], 0, -5) . '-' . $width . '.webp';
+            if ($width < $image['width'] && is_file(__DIR__ . '/../' . $variant)) {
+                $candidates[] = site_path($variant) . ' ' . $width . 'w';
+            }
+        }
+        if ($candidates !== []) {
+            $candidates[] = site_path($image['src']) . ' ' . (int) $image['width'] . 'w';
+            $sizes = $hero ? '100vw' : 'auto, (max-width: 700px) 100vw, 960px';
+            $responsive = ' srcset="' . h(implode(', ', $candidates)) . '" sizes="' . $sizes . '"';
+        }
+    }
     return '<img src="' . h(site_path($image['src'])) . '" alt="' . h($image['alt'])
         . '" width="' . (int) $image['width'] . '" height="' . (int) $image['height']
-        . '" ' . $loading . ' decoding="async">';
+        . '"' . $responsive . ' ' . $loading . ' decoding="async">';
 }
 
 function media(?array $image, string $icon, int $tone = 1, string $attributes = ''): void
@@ -121,9 +136,15 @@ function media(?array $image, string $icon, int $tone = 1, string $attributes = 
     <?php
 }
 
-function site_head(array $site, string $title, string $description, bool $home = false, bool $noIndex = false): void
+function site_head(array $site, string $title, string $description, bool $home = false, bool $noIndex = false, ?string $projectSlug = null): void
 {
+    header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
     $baseUrl = rtrim((string) $site['seo']['baseUrl'], '/');
+    $page = $home ? '' : basename($_SERVER['SCRIPT_NAME']);
+    $canonical = $baseUrl . '/' . $page;
+    if ($projectSlug !== null) {
+        $canonical .= '?projet=' . rawurlencode($projectSlug);
+    }
     ?>
     <!doctype html>
     <html lang="fr"<?= $home && $site['hero']['image'] !== null ? ' data-home-opening data-home-ready data-home-locked' : '' ?>>
@@ -138,9 +159,9 @@ function site_head(array $site, string $title, string $description, bool $home =
       <meta property="og:site_name" content="<?= h($site['name']) ?>">
       <meta property="og:title" content="<?= h($title) ?>">
       <meta property="og:description" content="<?= h($description) ?>">
-      <?php if ($home && $baseUrl !== ''): ?>
-        <link rel="canonical" href="<?= h($baseUrl . '/') ?>">
-        <meta property="og:url" content="<?= h($baseUrl . '/') ?>">
+      <?php if (!$noIndex && $baseUrl !== ''): ?>
+        <link rel="canonical" href="<?= h($canonical) ?>">
+        <meta property="og:url" content="<?= h($canonical) ?>">
         <?php if ($site['seo']['image'] !== null): ?>
           <meta property="og:image" content="<?= h($baseUrl . '/' . ltrim($site['seo']['image'], '/')) ?>">
           <?php if ($site['seo']['imageAlt'] !== null): ?>
@@ -253,8 +274,6 @@ function site_footer(array $site): void
 {
     $ui = $site['ui'];
     $footer = $site['footer'];
-    $newsletter = $footer['newsletter'];
-    $draft = 'mailto:' . $site['email'] . '?subject=' . rawurlencode($newsletter['subject']);
     ?>
     <footer class="footer dark">
       <div class="container">
@@ -264,25 +283,13 @@ function site_footer(array $site): void
             <p><?= h($footer['description']) ?></p>
           </div>
 
-          <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
-            <h2 id="footer-newsletter-title"><?= h($newsletter['title']) ?></h2>
-
-            <a class="text-link" href="<?= h($draft) ?>" data-newsletter-fallback>
-              <?= h($newsletter['button']) ?><?= icon('arrow') ?>
-            </a>
-
-            <form class="footer-newsletter__form" data-newsletter-draft="<?= h($draft) ?>" hidden>
-              <label class="sr-only" for="footer-newsletter-email"><?= h($newsletter['email']) ?></label>
-              <input id="footer-newsletter-email" name="email" type="email" maxlength="254"
-                autocomplete="email" placeholder="<?= h($newsletter['email']) ?>"
-                aria-describedby="footer-newsletter-note" required>
-              <button class="button" type="submit">
-                <?= h($newsletter['button']) ?><?= icon('arrow') ?>
-              </button>
-            </form>
-
-            <p id="footer-newsletter-note"><?= h($newsletter['note']) ?></p>
-          </section>
+          <nav class="footer-project" aria-labelledby="footer-project-title">
+            <h2 id="footer-project-title"><?= h($footer['projectCta']) ?></h2>
+            <div class="actions">
+              <?= button_link($site['cta']['button'], nav_url('contact') . '#contact-form') ?>
+              <?= button_link($site['hero']['secondary'], nav_url('realisations'), 'button-outline') ?>
+            </div>
+          </nav>
         </div>
 
         <div class="footer-directory">

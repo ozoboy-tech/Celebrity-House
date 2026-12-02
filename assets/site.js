@@ -1,6 +1,34 @@
 (() => {
   'use strict';
 
+  // Seul le type d’action est transmis aux écouteurs de cet événement local.
+  function track(name) {
+    window.dispatchEvent(new CustomEvent('chm:audience', { detail: name }));
+  }
+
+  if (document.querySelector('[data-project-detail]')) track('project_view');
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    if (link.protocol === 'mailto:') track('email_click');
+    if (link.hostname === 'wa.me') track('whatsapp_open');
+    if (link.hasAttribute('data-external-video')) track('external_video_open');
+  });
+
+  const videoLink = document.querySelector('[data-play-video]');
+  if (videoLink) {
+    videoLink.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const video = document.querySelector('[data-video-player]').content.querySelector('video').cloneNode(true);
+      video.addEventListener('playing', () => track('video_play'), { once: true });
+      videoLink.replaceWith(video);
+      video.focus();
+      video.play().catch(() => {});
+    });
+  }
+
   const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('.site-header');
@@ -548,6 +576,7 @@
 
   const form = document.querySelector('#contact-form');
   if (form) {
+    form.addEventListener('input', () => track('form_start'), { once: true });
     const prefill = JSON.parse(form.dataset.prefill);
     const fieldNames = ['project', 'event_date', 'event_location', 'event_guests', 'message', 'name', 'phone'];
     const fields = fieldNames.map((name) => form.elements.namedItem(name));
@@ -687,6 +716,8 @@
 
       const url = new URL(form.dataset.whatsapp);
       url.searchParams.set('text', lines.join('\n'));
+      track('form_complete');
+      track('whatsapp_open');
       window.open(url.href, '_blank', 'noopener,noreferrer');
     });
 
@@ -698,27 +729,7 @@
   }
 })();
 
-  const newsletter = document.querySelector('[data-newsletter-draft]');
-
-  if (newsletter) {
-    const email = newsletter.elements.namedItem('email');
-
-    newsletter.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const message = 'Bonjour, je souhaite recevoir les nouvelles de Celebrity House Mali à cette adresse : '
-        + email.value.trim();
-
-      window.location.href = newsletter.dataset.newsletterDraft
-        + '&body=' + encodeURIComponent(message);
-    });
-
-    document.querySelector('[data-newsletter-fallback]').hidden = true;
-    newsletter.hidden = false;
-  }
-
-
-  (() => {
+(() => {
   const heading = document.querySelector('[data-footer-mask]');
   if (!heading || !window.IntersectionObserver || !window.ResizeObserver) return;
 

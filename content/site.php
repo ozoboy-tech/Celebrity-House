@@ -29,7 +29,7 @@ $photos = [
     ],
 ];
 
-return [
+$site = [
     'name' => 'Celebrity House Mali',
     'brand' => ['CELEBRITY HOUSE', 'MALI'],
     'city' => 'Bamako',
@@ -44,10 +44,10 @@ return [
     'seo' => [
         'title' => 'Celebrity House Mali | Promotion et événementiel à Bamako',
         'description' => 'Celebrity House Mali, agence de promotion de produits, d’animation commerciale et d’événementiel à Bamako.',
-        // URL publique de la racine du site et image de partage, une fois validées.
+        // URL publique complète, sous-dossier inclus le cas échéant.
         'baseUrl' => null,
-        'image' => null,
-        'imageAlt' => null,
+        'image' => 'assets/images/chm-ideal-plus-couverture-illustration.png',
+        'imageAlt' => $photos['the-bamako']['alt'] . ' (illustration)',
     ],
     'nav' => [
         'accueil' => 'Accueil',
@@ -359,13 +359,7 @@ return [
         'social' => 'Réseaux sociaux',
         'faq' => 'Questions fréquentes',
         'backToTop' => 'Haut de page',
-        'newsletter' => [
-        'title' => 'Recevoir les nouvelles de l’agence',
-        'email' => 'Votre adresse e-mail',
-        'button' => 'Faire la demande',
-        'note' => 'Votre messagerie s’ouvre avec une demande prête à envoyer.',
-        'subject' => 'Recevoir les nouvelles de Celebrity House Mali',
-        ],
+        'projectCta' => 'Votre projet à Bamako',
     ],
     // TODO: à valider — compléter l’identité de l’éditeur, le contact légal, la publication et l’hébergement.
     'legal' => [
@@ -394,3 +388,9 @@ return [
         'testimonial' => 'Témoignage',
     ],
 ];
+
+foreach ($site['projects'] as $project) {
+    array_push($site['gallery'], ...$project['gallery']);
+}
+
+return $site;

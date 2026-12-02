@@ -15,13 +15,13 @@ if ($project === null) {
 $service = $site['services'][$project['serviceKey']];
 $video = $project['video'];
 $gallery = $project['gallery'];
-site_head($site, $project['title'] . ' | ' . $site['name'], $project['description']);
+site_head($site, $project['title'] . ' | ' . $site['name'], $project['description'], projectSlug: $slug);
 ?>
 <body>
   <?php site_header($site); ?>
 
   <main class="section dark" id="contenu" tabindex="-1">
-    <div class="container project-story">
+    <div class="container project-story" data-project-detail>
       <a class="text-link" href="<?= h(nav_url('realisations')) ?>">
         <?= icon('previous') ?> Toutes les réalisations
       </a>
@@ -77,23 +77,34 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
       <?php if ($video !== null || $project['url'] !== null): ?>
         <section class="project-story__section" aria-labelledby="project-video-title">
           <h2 id="project-video-title">Vidéo de l’opération</h2>
+          <?php $preview = $project['image'] ?? $site['hero']['image']; ?>
+          <a class="video-preview"
+             <?php if ($video !== null): ?>
+               href="<?= h(site_path($video['src'])) ?>" data-play-video
+             <?php else: ?>
+               href="<?= h($project['url']) ?>" data-external-video target="_blank" rel="noopener noreferrer"
+             <?php endif; ?>>
+            <?php if (!empty($video['poster'])): ?>
+              <img src="<?= h(site_path($video['poster'])) ?>" alt="" loading="lazy" decoding="async">
+            <?php elseif ($preview !== null): ?>
+              <?= image_tag(array_merge($preview, ['alt' => ''])) ?>
+            <?php endif; ?>
+            <span><?= $video !== null ? 'Lire la vidéo' : 'Voir la vidéo sur Facebook' ?> <?= icon('arrow') ?></span>
+          </a>
           <?php if ($video !== null): ?>
-            <video class="project-video" controls playsinline preload="metadata"
-              <?php if (!empty($video['poster'])): ?>
-                poster="<?= h(site_path($video['poster'])) ?>"
-              <?php endif; ?>>
-              <source src="<?= h(site_path($video['src'])) ?>" type="video/mp4">
-              <?php if (!empty($video['captions'])): ?>
-                <track kind="captions" srclang="fr" label="Français"
-                       src="<?= h(site_path($video['captions'])) ?>">
-              <?php endif; ?>
-              <a href="<?= h(site_path($video['src'])) ?>">Ouvrir la vidéo</a>
-            </video>
+            <template data-video-player>
+              <video class="project-video" controls playsinline preload="none" tabindex="0"
+                     aria-label="<?= h($project['title']) ?>" src="<?= h(site_path($video['src'])) ?>">
+                <?php if (!empty($video['captions'])): ?>
+                  <track kind="captions" srclang="fr" label="Français" src="<?= h(site_path($video['captions'])) ?>">
+                <?php endif; ?>
+              </video>
+            </template>
             <?php if (!empty($video['description'])): ?>
               <p><?= h($video['description']) ?></p>
             <?php endif; ?>
           <?php endif; ?>
-          <?php if ($project['url'] !== null): ?>
+          <?php if ($video !== null && $project['url'] !== null): ?>
             <?= external_link('Voir la vidéo sur Facebook', $project['url'], $project['title']) ?>
           <?php endif; ?>
         </section>
