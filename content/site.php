@@ -73,6 +73,8 @@ $site = [
         'label' => 'L’agence',
         'title' => 'Nous créons des occasions de rencontre entre les marques et leur public, sur le terrain.',
         'description' => 'À Bamako, notre approche part d’une question simple : où et comment le public pourra-t-il découvrir votre marque ? Selon le projet, cette rencontre prend la forme d’une promotion, d’une animation commerciale ou d’un événement.',
+        // TEXTE PROVISOIRE — récit fictif à remplacer par le propriétaire.
+        'provisionalIntro' => 'En 2005, à Bamako, une petite équipe issue du commerce de proximité fonde Celebrity House Mali pour rapprocher les marques de leurs publics. Les premières démonstrations en boutique donnent le ton. On y prend le temps de faire essayer un produit, d’écouter les réactions et d’ajuster la présentation. Cette attention au terrain guide aussi l’animation commerciale et l’événementiel. Pour chaque opération, l’agence choisit le format selon le lieu et le public, prépare les équipes et soigne les détails qui comptent au moment de la rencontre. La même exigence relie ainsi une dégustation en magasin, une animation en point de vente et un événement de marque.',
     ],
 
         'agencyProfile' => [

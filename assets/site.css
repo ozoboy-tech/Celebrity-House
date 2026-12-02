@@ -1839,7 +1839,52 @@ p {
   min-width: 0;
 }
 
-.agency-band .editorial {
+.agency-intro {
+  padding-block: clamp(2.25rem, 7vw, 6rem);
+  background: var(--lavender);
+}
+
+.agency-intro .container {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.agency-intro .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.agency-intro__story {
+  max-width: 52ch;
+}
+
+.agency-intro__city {
+  color: var(--violet);
+  font-size: clamp(1.75rem, 3.1vw, 3rem);
+}
+
+.agency-intro__status {
+  margin-top: .65rem;
+  color: var(--violet-deep);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.agency-intro__text {
+  margin-top: .8rem;
+}
+
+@media (min-width: 900px) {
+  .agency-intro .container {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 6vw, 5.5rem);
+  }
+}
+
+.agency-band .editorial,
+.agency-intro .editorial {
   max-width: 26ch;
   color: #815a28;
   font-size: clamp(2rem, 5.2vw, 74px);
