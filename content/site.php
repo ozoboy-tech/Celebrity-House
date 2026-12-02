@@ -70,23 +70,9 @@ $site = [
         'image' => $photos['hero'],
     ],
     'marquee' => ['Promotion', 'Animation commerciale', 'Événementiel', 'Animatrices de vente', 'Activation de marque', 'Bamako'],
-    // TODO: à valider — présentation, offres, tags et étendue de chaque prestation.
-    'about' => [
-        'label' => 'L’agence',
-        'title' => 'Nous créons des occasions de rencontre entre les marques et leur public, sur le terrain.',
-        'description' => 'À Bamako, notre approche part d’une question simple : où et comment le public pourra-t-il découvrir votre marque ? Selon le projet, cette rencontre prend la forme d’une promotion, d’une animation commerciale ou d’un événement.',
-        // TEXTE PROVISOIRE — récit fictif à remplacer par le propriétaire.
-        'provisionalIntro' => 'En 2005, à Bamako, une petite équipe issue du commerce de proximité fonde Celebrity House Mali pour rapprocher les marques de leurs publics. Les premières démonstrations en boutique donnent le ton. On y prend le temps de faire essayer un produit, d’écouter les réactions et d’ajuster la présentation. Cette attention au terrain guide aussi l’animation commerciale et l’événementiel. Pour chaque opération, l’agence choisit le format selon le lieu et le public, prépare les équipes et soigne les détails qui comptent au moment de la rencontre. La même exigence relie ainsi une dégustation en magasin, une animation en point de vente et un événement de marque.',
-    ],
-
-        'agencyProfile' => [
-        'photo' => [
-            'src' => 'assets/images/chm-equipe-animation-illustration.webp',
-            'width' => 1672,
-            'height' => 941,
-            'alt' => 'Quatre animatrices disposent des verres et des plateaux sur un comptoir en plein air.',
-            'caption' => 'Préparation d’un stand · Illustration générée avec des personnages fictifs',
-        ],
+    'about' => require __DIR__ . '/agence.php',
+    'team' => require __DIR__ . '/equipe.php',
+    'agencyProfile' => [
         'facts' => [
             [
                 'title' => 'L’équipe sur le terrain',

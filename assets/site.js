@@ -69,63 +69,7 @@
     root.dataset.menuReady = '';
   }
 
-  const agencyText = document.querySelectorAll('[data-agency-scroll] > p');
-
-  if (agencyText.length) {
-    const groups = Array.from(agencyText, (element) => {
-      const words = [];
-      const fragment = document.createDocumentFragment();
-
-      for (const part of element.textContent.trim().split(/(\s+)/u)) {
-        if (/^\s+$/u.test(part)) {
-          fragment.append(part);
-          continue;
-        }
-
-        const word = document.createElement('span');
-        word.className = 'agency-word';
-        word.textContent = part;
-        words.push(word);
-        fragment.append(word);
-      }
-
-      element.replaceChildren(fragment);
-      return { element, words };
-    });
-
-    let frame = null;
-
-    const updateAgencyText = () => {
-      frame = null;
-      if (reducedMotion.matches) return;
-
-      const viewport = window.innerHeight;
-
-      for (const { element, words } of groups) {
-        const { top, height } = element.getBoundingClientRect();
-        const distance = Math.min(viewport * .5, Math.max(110, height));
-        const progress = Math.max(0, Math.min(1, (viewport * .88 - top) / distance));
-        const revealed = Math.round(progress * words.length);
-
-        words.forEach((word, index) => {
-          word.classList.toggle('is-revealed', index < revealed);
-        });
-      }
-    };
-
-    const scheduleAgencyText = () => {
-      if (frame === null && !reducedMotion.matches) {
-        frame = window.requestAnimationFrame(updateAgencyText);
-      }
-    };
-
-    window.addEventListener('scroll', scheduleAgencyText, { passive: true });
-    window.addEventListener('resize', scheduleAgencyText);
-    onMediaChange(reducedMotion, scheduleAgencyText);
-    scheduleAgencyText();
-  }
-
-    const proximityTitle = document.querySelector('[data-agency-proximity]');
+  const proximityTitle = document.querySelector('[data-agency-proximity]');
 
   if (proximityTitle && 'IntersectionObserver' in window) {
     const section = proximityTitle.closest('.about');

@@ -626,15 +626,6 @@ p {
   .marquee-list[aria-hidden] {
     display: flex;
   }
-
-  .agency-word {
-    color: var(--muted);
-    transition: color .22s ease;
-  }
-
-  .agency-word.is-revealed {
-    color: var(--text);
-  }
 }
 
 @keyframes marquee {
@@ -1891,10 +1882,6 @@ p {
   overflow: clip;
 }
 
-.agency-band [data-agency-scroll] {
-  min-width: 0;
-}
-
 .agency-intro {
   padding-block: clamp(2.25rem, 7vw, 6rem);
   background: var(--lavender);
@@ -1988,6 +1975,148 @@ p {
   }
 }
 
+.agency-editorial,
+.agency-team {
+  background: var(--cream);
+}
+
+.agency-editorial__card,
+.agency-team__card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.agency-editorial__card {
+  padding: clamp(1.25rem, 3.4vw, 2.75rem);
+}
+
+.agency-editorial__card h3,
+.agency-interventions__card h3 {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+}
+
+.agency-editorial__card p {
+  margin-block-start: .8rem;
+  color: var(--muted);
+}
+
+.agency-glossary {
+  background: var(--lavender);
+}
+
+.agency-glossary__terms {
+  border-block-start: 1px solid var(--line);
+}
+
+.agency-glossary__terms > div {
+  display: grid;
+  gap: .45rem 2rem;
+  padding-block: clamp(.9rem, 2vw, 1.5rem);
+  border-block-end: 1px solid var(--line);
+}
+
+.agency-glossary__terms dt a {
+  color: var(--violet-deep);
+  font-weight: 800;
+}
+
+.agency-glossary__terms dd {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.agency-team__card {
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.agency-team__portrait {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--lavender);
+}
+
+.agency-team__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.agency-team__body {
+  display: grid;
+  gap: .65rem;
+  padding: clamp(1.1rem, 2.4vw, 1.8rem);
+}
+
+.agency-team__body h3 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+}
+
+.agency-team__body p {
+  color: var(--muted);
+}
+
+.agency-team__body .agency-team__position {
+  color: var(--violet-deep);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.agency-team__contact {
+  display: grid;
+  gap: .35rem;
+  margin-block-start: .45rem;
+  padding-block-start: .7rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.agency-team__contact > div {
+  display: grid;
+  grid-template-columns: minmax(5.2rem, auto) minmax(0, 1fr);
+  gap: .45rem;
+}
+
+.agency-team__contact dt {
+  font-weight: 750;
+}
+
+.agency-team__contact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.agency-interventions {
+  background: radial-gradient(ellipse at 85% 0%, #62451f63, transparent 60%), var(--dark);
+}
+
+.agency-interventions__card {
+  background: linear-gradient(140deg, #62451f52, transparent), var(--dark-soft);
+}
+
+@media (min-width: 640px) {
+  .agency-editorial__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agency-glossary__terms > div {
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .agency-interventions__card {
+    transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+
+  .agency-interventions__card:hover {
+    translate: 0 -3px;
+  }
+}
 
 #services {
   background: radial-gradient(ellipse at 70% 12%, #62451f, var(--dark) 65%);

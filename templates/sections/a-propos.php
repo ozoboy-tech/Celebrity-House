@@ -13,21 +13,5 @@
         </div>
       </div>
 
-      <?php if ($isSectionPage): ?>
-        <section class="section about" aria-labelledby="about-title">
-          <div class="container">
-            <p class="eyebrow">
-              <span aria-hidden="true">01 /</span><?= h($site['about']['label']) ?>
-            </p>
-            <div data-agency-scroll>
-              <<?= $sectionTitleTag ?> class="editorial" id="about-title" data-agency-proximity>
-                <?= h($site['about']['title']) ?>
-              </<?= $sectionTitleTag ?>>
-              <p class="subtle"><?= h($site['about']['description']) ?></p>
-            </div>
-          </div>
-        </section>
-      <?php else: ?>
-        <?php require __DIR__ . '/agence-intro.php'; ?>
-      <?php endif; ?>
+      <?php require __DIR__ . '/agence-intro.php'; ?>
     </div>
