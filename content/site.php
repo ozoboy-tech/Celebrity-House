@@ -185,6 +185,8 @@ $site = [
                 ],
             ],
             'video' => null,
+            'approvedMedia' => ['photos' => [], 'video' => null],
+            'contactMessage' => 'Je souhaite une prestation similaire à la promotion du thé Idéal Plus à Bamako.',
             'url' => 'https://www.facebook.com/reel/1532909814655220/',
         ],
     ],
@@ -318,6 +320,7 @@ $site = [
         'other' => 'Autre projet',
         'button' => 'Préparer mon message WhatsApp',
         'note' => 'Vous pourrez relire le message prérempli dans WhatsApp avant de l’envoyer.',
+        'privacyNotice' => 'À l’ouverture du brouillon, votre nom, votre numéro facultatif et votre brief sont transmis à WhatsApp dans le lien. L’agence reçoit le message lorsque vous l’envoyez.',
         'direct' => 'Ouvrir WhatsApp directement',
                 'stepper' => [
             'label' => 'Étapes du formulaire',
@@ -365,10 +368,70 @@ $site = [
     'legal' => [
         'title' => 'Mentions légales',
         'description' => 'Informations relatives au site Celebrity House Mali.',
-        'paragraphs' => [
-            'Ce site présente les activités de Celebrity House Mali à Bamako, au Mali.',
-            'Le formulaire prépare un message sur votre appareil. L’envoi s’effectue lorsque vous le confirmez dans WhatsApp.',
-            'Pour toute question concernant le site, contactez l’agence par e-mail ou sur WhatsApp.',
+        'sections' => [
+            'Identité légale de l’éditeur' => [
+                'Nom ou raison sociale' => '',
+                'Forme juridique' => '',
+            ],
+            'Coordonnées professionnelles' => [
+                'Téléphone' => '+223 78 88 88 65',
+                'E-mail' => 'celebrityhousemali@gmail.com',
+            ],
+            'Siège' => ['Adresse complète' => ''],
+            'Immatriculation et capital selon le statut' => [
+                'Registre et numéro d’immatriculation' => '',
+                'Capital social' => '',
+            ],
+            'Publication' => [
+                'Directeur ou codirecteur de publication' => '',
+                'Responsable de la rédaction, le cas échéant' => '',
+            ],
+            'Hébergement' => [
+                'Nom ou raison sociale' => '',
+                'Adresse' => '',
+                'Téléphone' => '',
+                'Pays d’hébergement' => '',
+            ],
+        ],
+    ],
+    'privacy' => [
+        'title' => 'Politique de confidentialité',
+        'description' => 'Utilisation des données pour les demandes adressées à Celebrity House Mali.',
+        'retention' => '',
+        'sections' => [
+            'Données et usage' => [
+                'Le formulaire utilise votre nom, votre numéro de rappel facultatif et votre brief, avec le type de projet et les précisions que vous renseignez. Ces informations servent à répondre à votre demande et à préparer les échanges sur la prestation.',
+                'Le navigateur assemble le message sur votre appareil. Le formulaire ne transmet pas ces champs au serveur du site.',
+            ],
+            'Passage par WhatsApp et accès aux échanges' => [
+                'À l’ouverture du brouillon, les champs sont placés dans le lien transmis à WhatsApp. Vous pouvez relire et modifier le message avant de l’envoyer. WhatsApp traite les informations selon ses propres conditions.',
+                'Les personnes de l’agence qui répondent aux demandes accèdent aux messages envoyés sur ses canaux de contact.',
+            ],
+            'Conservation' => [
+                'La durée de conservation des échanges par l’agence reste à préciser.',
+            ],
+            'Mesure d’audience' => [
+                'Le site émet des événements techniques dans le navigateur, sans le nom, le numéro ni le texte du brief. Aucun outil de mesure d’audience ne reçoit actuellement ces événements.',
+            ],
+            'Contact' => [
+                'Pour une question sur vos données ou une demande concernant vos échanges, contactez l’agence aux coordonnées ci-dessous.',
+            ],
+        ],
+    ],
+    'terms' => [
+        'title' => 'Conditions d’utilisation',
+        'description' => 'Usage des contenus et des liens du site Celebrity House Mali.',
+        'sections' => [
+            'Contenus et crédits' => [
+                'Les textes et visuels présentent les activités de l’agence. Pour réutiliser un contenu, contactez l’agence afin de vérifier les autorisations et les crédits applicables.',
+                'Les visuels portant la mention « Illustration » sont des images générées de scènes fictives. Les publications externes restent attribuées à leurs auteurs.',
+            ],
+            'Liens externes' => [
+                'Les liens vers WhatsApp, Facebook et Instagram ouvrent des services externes qui appliquent leurs propres conditions. Les vidéos externes sont accessibles après une action de votre part.',
+            ],
+            'Demande de contact' => [
+                'Le formulaire prépare une prise de contact. Son utilisation ne confirme ni réservation ni commande. Le périmètre, le prix et les conditions de la prestation sont convenus dans un devis ou un contrat.',
+            ],
         ],
     ],
     'notFound' => [

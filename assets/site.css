@@ -2682,3 +2682,35 @@ p {
     font-size: max(1rem, 16px);
   }
 }
+
+.legal-details {
+  display: grid;
+  gap: 16px;
+}
+
+.legal-details dd {
+  margin-inline-start: 0;
+}
+
+.utility,
+.form-note {
+  overflow-wrap: anywhere;
+}
+
+.utility .container {
+  max-width: 960px;
+}
+
+.contact-form > .form-note {
+  margin-block: 0 20px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.form-note a,
+.contact-details a,
+.project-photos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

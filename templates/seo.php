@@ -29,6 +29,7 @@ foreach (array_keys($site['nav']) as $page) {
 }
 $paths[] = 'mentions-legales.php';
 $paths[] = 'confidentialite.php';
+$paths[] = 'conditions-utilisation.php';
 foreach (array_keys($site['projects']) as $slug) {
     $paths[] = 'realisation.php?projet=' . rawurlencode($slug);
 }

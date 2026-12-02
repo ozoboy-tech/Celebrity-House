@@ -1,7 +1,6 @@
 <section class="section dark" id="realisations" aria-labelledby="realisations-title">
       <div class="container">
-        <?php if ($isSectionPage): ?>
-          <?php section_heading($site['workHeading'], 'realisations-title', null, true); ?>
+          <?php section_heading($site['workHeading'], 'realisations-title', null, $isSectionPage); ?>
 
           <div class="grid grid-three work-list">
             <?php foreach ($site['projects'] as $slug => $project): ?>
@@ -9,7 +8,7 @@
                 <?php media($project['image'], $project['icon'], 2); ?>
                 <div class="card-copy">
                   <span class="tag"><?= h($project['category']) ?></span>
-                  <h2><?= h($project['title']) ?></h2>
+                  <<?= $isSectionPage ? 'h2' : 'h3' ?>><?= h($project['title']) ?></<?= $isSectionPage ? 'h2' : 'h3' ?>>
                   <p><?= h($project['description']) ?></p>
                   <a class="text-link" href="<?= h(project_url($slug)) ?>">
                     Voir la réalisation
@@ -20,48 +19,6 @@
               </article>
             <?php endforeach; ?>
           </div>
-        <?php else: ?>
-          <?php $workSlides = array_merge($site['projects'], $site['workExamples']); ?>
-        <div class="work-swap" data-work-swap>
-          <div class="work-swap__intro">
-            <?php section_heading($site['workHeading'], 'realisations-title', $isSectionPage ? null : 5, $isSectionPage); ?>
-                        <p class="work-swap__hint" id="work-swap-help" hidden>
-              Utilisez les boutons Précédent et Suivant, les flèches du clavier ou faites glisser la carte.
-            </p>
-            <p class="sr-only" data-swap-status role="status"></p>
-                        <div class="actions" data-swap-controls hidden>
-              <button class="button button-outline" type="button" data-swap-previous
-                      aria-controls="work-swap-deck">
-                <?= icon('previous') ?><?= h($ui['previous']) ?>
-              </button>
-              <button class="button button-outline" type="button" data-swap-next
-                      aria-controls="work-swap-deck">
-                <?= h($ui['next']) ?><?= icon('next') ?>
-              </button>
-            </div>
-          </div>
-
-          <div class="work-swap__deck" id="work-swap-deck" data-swap-deck>
-            <?php foreach ($workSlides as $index => $project): ?>
-              <article class="work-card work-swap__card" data-swap-card>
-                <?php media($project['image'], $project['icon'], 2); ?>
-                <div class="card-copy">
-                  <span class="tag"><?= h($project['category']) ?></span>
-                  <h3><?= h($project['title']) ?></h3>
-                  <p><?= h($project['description']) ?></p>
-                  <?php if (is_string($index)): ?>
-                    <a class="text-link" href="<?= h(project_url($index)) ?>">
-                      Voir la réalisation
-                      <span class="sr-only"> · <?= h($project['title']) ?></span>
-                      <?= icon('arrow') ?>
-                    </a>
-                  <?php endif; ?>
-                </div>
-              </article>
-            <?php endforeach; ?>
-          </div>
-        </div>
-         <?php endif; ?>
         <?php if ($showGallery): ?>
           <section class="gallery-grid" aria-labelledby="gallery-title" data-gallery>
             <?php $galleryTitleTag = $isSectionPage ? 'h2' : 'h3'; ?>

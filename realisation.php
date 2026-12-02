@@ -13,8 +13,8 @@ if ($project === null) {
 }
 
 $service = $site['services'][$project['serviceKey']];
-$video = $project['video'];
-$gallery = $project['gallery'];
+$video = $project['approvedMedia']['video'] ?? $project['video'];
+$gallery = array_merge($project['gallery'], $project['approvedMedia']['photos'] ?? []);
 site_head($site, $project['title'] . ' | ' . $site['name'], $project['description'], projectSlug: $slug);
 ?>
 <body>
@@ -111,7 +111,7 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
       <?php endif; ?>
 
       <div class="actions">
-        <?= button_link('Demander une prestation similaire', service_contact_url($project['serviceKey'])) ?>
+        <?= button_link('Demander une prestation similaire', nav_url('contact') . '?realisation=' . rawurlencode($slug) . '#contact-form') ?>
       </div>
     </div>
   </main>

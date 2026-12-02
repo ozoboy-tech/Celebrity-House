@@ -307,6 +307,7 @@ function site_footer(array $site): void
             <a href="<?= h(nav_url('contact') . '#contact-form') ?>"><?= h($site['cta']['button']) ?></a>
             <a href="<?= h(site_path('mentions-legales.php')) ?>"><?= h($site['legal']['title']) ?></a>
             <a href="<?= h(site_path('confidentialite.php')) ?>">Politique de confidentialité</a>
+            <a href="<?= h(site_path('conditions-utilisation.php')) ?>"><?= h($site['terms']['title']) ?></a>
           </nav>
 
           <nav class="footer-group" aria-labelledby="footer-social-title">

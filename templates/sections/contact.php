@@ -16,11 +16,20 @@
         $stepper = $contact['stepper'];
         $stepTitleTag = $isSectionPage ? 'h2' : 'h3';
         $selectedProject = $isSectionPage ? ($_GET['projet'] ?? null) : null;
+        $referenceSlug = $isSectionPage ? ($_GET['realisation'] ?? '') : '';
+        $reference = is_string($referenceSlug) ? ($site['projects'][$referenceSlug] ?? null) : null;
+        if ($reference !== null) {
+            $selectedProject = $reference['serviceKey'];
+        }
         ?>
         <form class="contact-form" id="contact-form" method="post"
           data-whatsapp="<?= h(whatsapp_link($site)) ?>"
           data-prefill="<?= h(json_encode($contact['prefill'], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
 
+          <p class="form-note">
+            <?= h($contact['privacyNotice']) ?>
+            <a href="<?= h(site_path('confidentialite.php')) ?>"><?= h($site['privacy']['title']) ?></a>
+          </p>
           <ol class="contact-stepper" aria-label="<?= h($stepper['label']) ?>" data-contact-progress hidden>
             <?php foreach ($stepper['steps'] as $index => $step): ?>
               <li>
@@ -73,7 +82,7 @@
 
             <div class="field">
               <label for="message"><?= h($contact['fields']['message']) ?></label>
-              <textarea id="message" name="message" required maxlength="1200" rows="4" aria-describedby="message-error"></textarea>
+              <textarea id="message" name="message" required maxlength="1200" rows="4" aria-describedby="message-error"><?= h($reference['contactMessage'] ?? '') ?></textarea>
               <p class="field-error" id="message-error" hidden><?= h($contact['errors']['message']) ?></p>
             </div>
           </section>

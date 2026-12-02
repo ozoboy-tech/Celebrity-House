@@ -73,6 +73,7 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
       <?php require __DIR__ . '/templates/sections/a-propos.php'; ?>
        
       	<?php require __DIR__ . '/templates/sections/services.php'; ?>
+    <?php require __DIR__ . '/templates/sections/realisations.php'; ?>
         <?php require __DIR__ . '/templates/sections/agence-details.php'; ?>
 
 
@@ -97,7 +98,6 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
       </div>
     </section>
 
-    <?php require __DIR__ . '/templates/sections/realisations.php'; ?>
 
     <?php if ($showStats || $showLogos): ?>
       <section class="section" aria-labelledby="proof-title">
