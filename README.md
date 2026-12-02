@@ -2,6 +2,10 @@
 
 Site d’agence en PHP 8 et JavaScript natif. Sous Wamp, ouvrir le site via Apache. Aucun paquet npm n’est requis. Le fichier .htaccess utilise mod_dir et mod_rewrite pour servir la page 404 avec le statut HTTP 404. Sur un autre serveur, configurer une règle équivalente.
 
+## Déployer sur Netlify
+
+Relier le dépôt et choisir `main` comme branche de production. Netlify lit `netlify.toml` à la racine et exécute `php scripts/build-netlify.php` avec PHP 8.3. Seul le dossier généré `netlify-public` est publié. Il contient les pages HTML, les ressources statiques et les règles qui préservent les liens du site en `.php`, y compris les liens vers les fiches et les formulaires préremplis. Pour vérifier la génération en local, lancer la même commande depuis la racine du dépôt. Le dossier généré est ignoré par Git.
+
 ## Texte, coordonnées et publications
 
 Le fichier **content/site.php** rassemble les textes, les services, les coordonnées et les publications. Le formulaire prépare un message à destination du **+223 78 88 88 65**. Le bloc Contact et le pied de page affichent aussi **celebrityhousemali@gmail.com**.

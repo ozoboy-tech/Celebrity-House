@@ -47,7 +47,7 @@ $site = [
         'title' => 'Celebrity House Mali | Promotion et événementiel à Bamako',
         'description' => 'Celebrity House Mali, agence de promotion de produits, d’animation commerciale et d’événementiel à Bamako.',
         // URL publique complète, sous-dossier inclus le cas échéant.
-        'baseUrl' => null,
+        'baseUrl' => defined('SITE_BUILD_PUBLIC_URL') ? SITE_BUILD_PUBLIC_URL : null,
         'image' => 'assets/images/chm-ideal-plus-couverture-illustration.png',
         'imageAlt' => $photos['the-bamako']['alt'] . ' (illustration)',
     ],
