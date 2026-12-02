@@ -5,7 +5,7 @@
           <div class="grid grid-three work-list">
             <?php foreach ($site['projects'] as $slug => $project): ?>
               <article class="work-card">
-                <?php media($project['image'], $project['icon'], 2); ?>
+                <?php media($project['image'], $project['icon'], 2, photoOnly: true); ?>
                 <div class="card-copy">
                   <span class="tag"><?= h($project['category']) ?></span>
                   <<?= $isSectionPage ? 'h2' : 'h3' ?>><?= h($project['title']) ?></<?= $isSectionPage ? 'h2' : 'h3' ?>>
@@ -27,7 +27,7 @@
               <?php foreach ($site['gallery'] as $image): ?>
                 <a href="<?= h(site_path($image['src'])) ?>" data-gallery-item data-caption="<?= h($image['caption']) ?>"
                    aria-label="<?= h($ui['viewImage'] . ' · ' . $image['alt']) ?>">
-                  <?php media($image, 'spark'); ?>
+                  <?php media($image, 'spark', photoOnly: true); ?>
                 </a>
               <?php endforeach; ?>
             </div>

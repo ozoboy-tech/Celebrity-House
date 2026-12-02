@@ -738,6 +738,14 @@ p {
   opacity: .9;
 }
 
+.media--photo-only {
+  background: none;
+}
+
+.media--photo-only::before {
+  content: none;
+}
+
 .media > img {
   position: absolute;
   inset: 0;

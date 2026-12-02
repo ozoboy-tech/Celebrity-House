@@ -126,12 +126,12 @@ function image_tag(array $image, bool $hero = false): string
         . '"' . $responsive . ' ' . $loading . ' decoding="async">';
 }
 
-function media(?array $image, string $icon, int $tone = 1, string $attributes = ''): void
+function media(?array $image, string $icon, int $tone = 1, string $attributes = '', bool $photoOnly = false): void
 {
     ?>
-    <div class="media tone-<?= $tone ?>" <?= $attributes ?><?= $image === null ? ' aria-hidden="true"' : '' ?>>
+    <div class="media tone-<?= $tone ?><?= $photoOnly && $image !== null ? ' media--photo-only' : '' ?>" <?= $attributes ?><?= $image === null ? ' aria-hidden="true"' : '' ?>>
       <?= $image === null ? icon($icon) : image_tag($image) ?>
-      <?php if (!empty($image['note'])): ?><span class="photo-label"><?= h($image['note']) ?></span><?php endif; ?>
+      <?php if (!$photoOnly && !empty($image['note'])): ?><span class="photo-label"><?= h($image['note']) ?></span><?php endif; ?>
     </div>
     <?php
 }

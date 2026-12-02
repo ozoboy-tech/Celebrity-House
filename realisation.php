@@ -32,7 +32,7 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
         <p><?= h($project['description']) ?></p>
       </div>
 
-      <?php media($project['image'], $project['icon'], 2); ?>
+      <?php media($project['image'], $project['icon'], 2, photoOnly: true); ?>
 
       <section class="project-story__section" aria-labelledby="project-story-title">
         <h2 id="project-story-title">L’opération</h2>

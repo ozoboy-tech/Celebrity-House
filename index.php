@@ -28,7 +28,7 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
   </div>
   <script defer src="<?= h(site_path('assets/home-intro.js')) ?>"></script>
   <?php site_header($site); ?>
-  <main id="contenu" tabindex="-1">
+  <main class="home-main" id="contenu" tabindex="-1">
     <section class="hero dark" id="accueil" aria-labelledby="hero-title">
       <div class="hero-stage">
       <div class="container hero-inner">

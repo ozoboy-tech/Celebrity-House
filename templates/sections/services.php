@@ -1,11 +1,18 @@
- <section class="section dark" id="services" aria-labelledby="services-title">
+<?php
+$servicesHeading = $site['servicesHeading'];
+if (!$isSectionPage) {
+    $servicesHeading['description'] = $servicesHeading['homeDescription'];
+}
+?>
+<section class="section dark" id="services" aria-labelledby="services-title">
       <div class="container">
-        <?php section_heading($site['servicesHeading'], 'services-title', $isSectionPage ? null : 2, $isSectionPage); ?>
+        <?php section_heading($servicesHeading, 'services-title', $isSectionPage ? null : 2, $isSectionPage); ?>
+        <?php if ($isSectionPage): ?>
           <div class="grid grid-three service-overview">
             <?php foreach ($site['services'] as $key => $service): ?>
               <article class="work-card" id="service-<?= h($key) ?>">
                 <div class="card-copy">
-                  <<?= $isSectionPage ? 'h2' : 'h3' ?>><?= h($service['title']) ?></<?= $isSectionPage ? 'h2' : 'h3' ?>>
+                  <h2><?= h($service['title']) ?></h2>
                   <p><?= h($service['description']) ?></p>
                   <ul class="service-folder__tags" aria-label="Formats proposés">
                     <?php foreach ($service['tags'] as $tag): ?>
@@ -31,5 +38,44 @@
               </article>
             <?php endforeach; ?>
           </div>
+        <?php else: ?>
+          <div class="service-folder" data-service-folder>
+            <button class="service-folder__art" type="button" data-folder-trigger
+                    aria-expanded="false" aria-controls="metiers-fichiers" hidden>
+              <span class="service-folder__back" aria-hidden="true"></span>
+              <span class="service-folder__papers" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="service-folder__front">Métiers <?= icon('next') ?></span>
+            </button>
+
+            <div class="service-folder__drawer" id="metiers-fichiers">
+              <div class="service-folder__tray">
+                <div class="service-folder__files">
+                  <?php foreach ($site['services'] as $key => $service): ?>
+                    <details class="service-folder__card" name="metiers">
+                      <summary class="service-folder__cover">
+                        <span class="service-folder__badge" aria-hidden="true"><?= icon($service['icon']) ?></span>
+                        <span class="service-folder__title"><?= h($service['title']) ?></span>
+                        <span class="service-folder__chevron" aria-hidden="true"><?= icon('next') ?></span>
+                      </summary>
+                      <div class="service-folder__content">
+                        <p><?= h($service['homeDescription']) ?></p>
+                        <ul class="service-folder__tags">
+                          <?php foreach ($service['tags'] as $tag): ?>
+                            <li class="tag"><?= h($tag) ?></li>
+                          <?php endforeach; ?>
+                        </ul>
+                        <a class="button" href="#contact" data-project="<?= h($key) ?>">
+                          <?= h($ui['serviceCta']) ?>
+                          <span class="sr-only"> · <?= h($service['title']) ?></span>
+                          <?= icon('arrow') ?>
+                        </a>
+                      </div>
+                    </details>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            </div>
+          </div>
+        <?php endif; ?>
       </div>
     </section>

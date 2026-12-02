@@ -104,11 +104,13 @@ $site = [
         'label' => 'Nos métiers',
         'title' => 'Ce que nous faisons',
         'description' => 'Trois façons de faire connaître votre marque et d’engager la conversation avec votre public.',
+        'homeDescription' => 'Promotion de produits, animation commerciale et événementiel.',
     ],
     'services' => [
         'promotion' => [
             'title' => 'Promotion de produits',
             'description' => 'Faire connaître un produit et créer des occasions de le découvrir ou de l’essayer.',
+            'homeDescription' => 'Faites découvrir et essayer vos produits.',
             'tags' => ['Présentation', 'Démonstration', 'Sensibilisation'],
             'scope' => 'Nous échangeons sur le produit à présenter, le message à transmettre et les conditions de la démonstration sur le terrain.',
             'audience' => 'Marques et distributeurs qui souhaitent faire découvrir un produit.',
@@ -118,6 +120,7 @@ $site = [
         'animation' => [
             'title' => 'Animation commerciale',
             'description' => 'Donner de la visibilité à une offre et engager la conversation en point de vente ou lors d’une opération terrain.',
+            'homeDescription' => 'Attirez l’attention sur votre offre en point de vente.',
             'tags' => ['Point de vente', 'Activation de marque', 'Équipe terrain'],
             'scope' => 'Nous préparons l’animation en fonction du lieu, de l’offre à mettre en avant et du public attendu.',
             'audience' => 'Commerces et marques qui souhaitent animer un point de vente ou présenter une offre.',
@@ -127,6 +130,7 @@ $site = [
         'evenement' => [
             'title' => 'Événementiel',
             'description' => 'Préparer le format, l’animation et la communication de votre événement selon le public attendu.',
+            'homeDescription' => 'Concevons et animons votre événement de marque.',
             'tags' => ['Lancement', 'Animation', 'Coordination'],
             'scope' => 'Nous définissons avec vous le format de l’événement, les besoins d’animation et le périmètre de la coordination.',
             'audience' => 'Marques, promoteurs et organisateurs qui préparent un événement.',
@@ -169,21 +173,21 @@ $site = [
             'story' => 'Dans la vidéo publiée par Celebrity House Mali, on suit l’équipe sur le terrain pendant l’opération de promotion.',
             'icon' => 'megaphone',
             'image' => $photos['the-bamako'],
-            'galleryTitle' => 'Scènes de dégustation illustrées',
+            'galleryTitle' => 'Visuels de dégustation',
             'gallery' => [
                 [
                     'src' => 'assets/images/chm-ideal-plus-service-the-illustration.webp',
                     'width' => 1536,
                     'height' => 1024,
                     'alt' => 'Une théière métallique verse du thé dans un verre posé sur un plateau.',
-                    'caption' => 'Service du thé · Illustration générée',
+                    'caption' => '',
                 ],
                 [
                     'src' => 'assets/images/chm-ideal-plus-stand-illustration.webp',
                     'width' => 1536,
                     'height' => 1024,
                     'alt' => 'Une animatrice échange avec une visiteuse qui tient un verre de thé.',
-                    'caption' => 'Échange sur le stand · Illustration générée',
+                    'caption' => '',
                 ],
             ],
             'video' => null,
