@@ -746,6 +746,14 @@ p {
   transition: transform .3s;
 }
 
+.media--uncropped {
+  background: var(--dark);
+}
+
+.media--uncropped > img {
+  object-fit: contain;
+}
+
 .process {
   background:
     radial-gradient(ellipse at 76% 18%, #815a2870, transparent 46%),
@@ -840,7 +848,7 @@ p {
   box-shadow: 0 18px 38px #815a2820;
 }
 
-.work-card:is(:hover, :focus-within) .media img {
+.work-card:is(:hover, :focus-within) .media:not(.media--uncropped) img {
   transform: scale(1.045);
 }
 
@@ -1110,6 +1118,10 @@ p {
 
 .work-card .card-copy p {
   color: var(--light-text);
+}
+
+.work-card__caption {
+  font-size: .82rem;
 }
 
 .card-copy .text-link {
@@ -1858,6 +1870,50 @@ p {
   .agency-intro .container {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     column-gap: clamp(2rem, 6vw, 5.5rem);
+  }
+}
+
+.agency-intro--portrait .container {
+  max-width: 42rem;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.25rem;
+}
+
+.agency-intro--portrait .eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.agency-intro--portrait .agency-intro__story,
+.agency-intro--portrait .agency-intro__text {
+  max-width: none;
+}
+
+.agency-intro__portrait {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.agency-intro__portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, #000 8% 92%, transparent),
+              linear-gradient(to bottom, transparent, #000 10% 90%, transparent);
+  mask-composite: intersect;
+}
+
+@media (min-width: 1200px) {
+  .agency-intro--portrait .container {
+    max-width: 70rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agency-intro__portrait {
+    align-self: stretch;
+    aspect-ratio: auto;
   }
 }
 
@@ -2893,7 +2949,11 @@ p {
   margin-top: 0;
 }
 
-.project-story > .media {
+.project-cover > a {
+  display: block;
+}
+
+.project-cover .media {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius);
@@ -2906,7 +2966,15 @@ p {
 .project-photos img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--dark-soft);
   border-radius: 12px;
+}
+
+.project-sources {
+  margin: 0;
+  padding-inline-start: 1.25rem;
 }
 
 .project-story figcaption {

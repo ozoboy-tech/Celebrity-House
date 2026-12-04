@@ -10,6 +10,9 @@
                   <span class="tag"><?= h($project['category']) ?></span>
                   <<?= $isSectionPage ? 'h2' : 'h3' ?>><?= h($project['title']) ?></<?= $isSectionPage ? 'h2' : 'h3' ?>>
                   <p><?= h($project['description']) ?></p>
+                  <?php if (!empty($project['image']['caption'])): ?>
+                    <p class="work-card__caption"><?= h($project['image']['caption']) ?></p>
+                  <?php endif; ?>
                   <a class="text-link" href="<?= h(project_url($slug)) ?>">
                     Voir la réalisation
                     <span class="sr-only"> · <?= h($project['title']) ?></span>

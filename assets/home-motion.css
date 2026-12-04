@@ -7,6 +7,38 @@ html {
   scroll-padding-top: 0;
 }
 
+.home-page {
+  background: var(--dark) linear-gradient(167deg, var(--dark) 10%, #211910 66%, #17120e 100%);
+  color: var(--white);
+}
+
+.home-main {
+  --muted: #cbbda7;
+  --line: #584631;
+}
+
+.home-main > .section,
+.home-main > #services,
+.home-main :is(.agency-band, .agency-intro),
+.home-page .footer {
+  background: transparent;
+}
+
+.home-main .marquee {
+  color: var(--light-text);
+}
+
+.home-main :is(.eyebrow, .agency-intro__city, .agency-intro__status, .marquee-list span, .faq summary .icon, .faq summary:hover) {
+  color: var(--lilac);
+}
+
+.home-main .agency-intro .editorial {
+  --violet: var(--light-text);
+  --violet-deep: var(--gold);
+  --dark: var(--lilac);
+  color: var(--light-text);
+}
+
 .home-main .agency-band {
   scroll-margin-top: 0;
 }
@@ -111,6 +143,14 @@ html {
   padding: clamp(1rem, 2.5vw, 1.75rem);
 }
 
+.home-main .value-card:not(:first-child) {
+  --value-glow: #815a2850;
+  --value-ink: var(--lilac);
+  --value-body: var(--light-text);
+  --value-accent: var(--gold);
+  background: var(--dark-soft);
+}
+
 .home-main .value-card:first-child .values-art {
   width: min(100%, 16rem);
 }
@@ -135,7 +175,35 @@ html {
 
 .home-main .contact-form {
   --form-padding: clamp(.9rem, 2.1vw, 1.5rem);
+  --cream: var(--dark-soft);
+  --text: var(--white);
+  --lavender: #3e3020;
+  --violet: var(--lilac);
+  --violet-deep: var(--lilac);
   gap: clamp(.85rem, 2vw, 1.2rem);
+  color-scheme: dark;
+}
+
+.home-main .contact-form :is(.field :is(input, select, textarea), .contact-step__summary) {
+  background: var(--dark);
+}
+
+.home-main .contact-form :is(.button, [aria-current="step"] .contact-stepper__number) {
+  background: var(--lilac);
+  color: var(--dark);
+}
+
+.home-main .contact-form .button:hover {
+  background: var(--white);
+}
+
+.home-main .contact-form .field [aria-invalid="true"] {
+  border-color: #f19aab;
+  background: #391f25;
+}
+
+.home-main .contact-form .field-error {
+  color: #ffabbc;
 }
 
 @media (min-width: 700px) {
@@ -215,7 +283,7 @@ html[data-home-opening] #accueil {
   --opening-copy: 1;
   --opening-hint: 1;
   overflow: visible;
-  background: var(--dark);
+  background: transparent;
 }
 
 html[data-home-opening] #accueil::after {

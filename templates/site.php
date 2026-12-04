@@ -129,7 +129,7 @@ function image_tag(array $image, bool $hero = false): string
 function media(?array $image, string $icon, int $tone = 1, string $attributes = '', bool $photoOnly = false): void
 {
     ?>
-    <div class="media tone-<?= $tone ?><?= $photoOnly && $image !== null ? ' media--photo-only' : '' ?>" <?= $attributes ?><?= $image === null ? ' aria-hidden="true"' : '' ?>>
+    <div class="media tone-<?= $tone ?><?= $photoOnly && $image !== null ? ' media--photo-only' : '' ?><?= !empty($image['showEntireImage']) ? ' media--uncropped' : '' ?>" <?= $attributes ?><?= $image === null ? ' aria-hidden="true"' : '' ?>>
       <?= $image === null ? icon($icon) : image_tag($image) ?>
       <?php if (!$photoOnly && !empty($image['note'])): ?><span class="photo-label"><?= h($image['note']) ?></span><?php endif; ?>
     </div>
@@ -171,9 +171,9 @@ function site_head(array $site, string $title, string $description, bool $home =
       <?php endif; ?>
       <meta name="theme-color" content="#0e0c09">
       <link rel="icon" href="<?= h(site_path('assets/images/favicon-celebrity.svg.svg')) ?>" type="image/svg+xml">
-      <link rel="stylesheet" href="<?= h(site_path('assets/site.css')) ?>">
+      <link rel="stylesheet" href="<?= h(site_path('assets/site.css') . '?v=' . filemtime(__DIR__ . '/../assets/site.css')) ?>">
       <?php if ($home): ?>
-        <link rel="stylesheet" href="<?= h(site_path('assets/home-motion.css')) ?>">
+        <link rel="stylesheet" href="<?= h(site_path('assets/home-motion.css') . '?v=' . filemtime(__DIR__ . '/../assets/home-motion.css')) ?>">
       <?php endif; ?>
       <link rel="stylesheet" href="<?= h(site_path('assets/nav-gooey.css')) ?>">
       <script defer src="<?= h(site_path('assets/nav-gooey.js')) ?>"></script>

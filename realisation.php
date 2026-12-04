@@ -12,9 +12,15 @@ if ($project === null) {
     return;
 }
 
-$service = $site['services'][$project['serviceKey']];
+$service = $site['services'][$project['serviceKey']] ?? null;
 $video = $project['approvedMedia']['video'] ?? $project['video'];
 $gallery = array_merge($project['gallery'], $project['approvedMedia']['photos'] ?? []);
+$cover = $project['image'];
+$sources = $project['sources'] ?? [];
+if ($cover !== null) {
+    $site['seo']['image'] = $cover['src'];
+    $site['seo']['imageAlt'] = $cover['alt'];
+}
 site_head($site, $project['title'] . ' | ' . $site['name'], $project['description'], projectSlug: $slug);
 ?>
 <body>
@@ -32,20 +38,39 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
         <p><?= h($project['description']) ?></p>
       </div>
 
-      <?php media($project['image'], $project['icon'], 2, photoOnly: true); ?>
+      <?php if ($cover !== null): ?>
+        <figure class="project-cover">
+          <a href="<?= h(site_path($cover['src'])) ?>" aria-label="<?= h('Agrandir le visuel · ' . $cover['alt']) ?>">
+            <?php media($cover, $project['icon'], 2, photoOnly: true); ?>
+          </a>
+          <?php if (!empty($cover['caption'])): ?>
+            <figcaption><?= h($cover['caption']) ?></figcaption>
+          <?php endif; ?>
+        </figure>
+      <?php endif; ?>
 
       <section class="project-story__section" aria-labelledby="project-story-title">
         <h2 id="project-story-title">L’opération</h2>
         <p><?= h($project['story']) ?></p>
         <dl class="work-meta">
-          <div>
-            <dt><?= h($site['ui']['brand']) ?></dt>
-            <dd><?= h($project['brand']) ?></dd>
-          </div>
-          <div>
-            <dt><?= h($site['ui']['service']) ?></dt>
-            <dd><?= h($service['title']) ?></dd>
-          </div>
+          <?php if (!empty($project['dateLabel'])): ?>
+            <div><dt>Période</dt><dd><?= h($project['dateLabel']) ?></dd></div>
+          <?php endif; ?>
+          <?php if (!empty($project['location'])): ?>
+            <div><dt>Lieu</dt><dd><?= h($project['location']) ?></dd></div>
+          <?php endif; ?>
+          <?php if ($project['brand'] !== null): ?>
+            <div>
+              <dt><?= h($site['ui']['brand']) ?></dt>
+              <dd><?= h($project['brand']) ?></dd>
+            </div>
+          <?php endif; ?>
+          <?php if ($service !== null): ?>
+            <div>
+              <dt><?= h($site['ui']['service']) ?></dt>
+              <dd><?= h($service['title']) ?></dd>
+            </div>
+          <?php endif; ?>
           <?php if ($project['client'] !== null): ?>
             <div>
               <dt><?= h($site['ui']['client']) ?></dt>
@@ -57,7 +82,7 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
 
       <?php if ($gallery !== []): ?>
         <section class="project-story__section" aria-labelledby="project-gallery-title">
-                   <h2 id="project-gallery-title"><?= h($project['galleryTitle'] ?? 'Photos de l’opération') ?></h2>
+          <h2 id="project-gallery-title"><?= h($project['galleryTitle'] ?? 'Photos de l’opération') ?></h2>
           <div class="grid grid-three project-photos">
             <?php foreach ($gallery as $photo): ?>
               <figure>
@@ -77,7 +102,7 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
       <?php if ($video !== null || $project['url'] !== null): ?>
         <section class="project-story__section" aria-labelledby="project-video-title">
           <h2 id="project-video-title">Vidéo de l’opération</h2>
-          <?php $preview = $project['image'] ?? $site['hero']['image']; ?>
+          <?php $preview = $project['videoPreview'] ?? $cover ?? $site['hero']['image']; ?>
           <a class="video-preview"
              <?php if ($video !== null): ?>
                href="<?= h(site_path($video['src'])) ?>" data-play-video
@@ -107,6 +132,17 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
           <?php if ($video !== null && $project['url'] !== null): ?>
             <?= external_link('Voir la vidéo sur Facebook', $project['url'], $project['title']) ?>
           <?php endif; ?>
+        </section>
+      <?php endif; ?>
+
+      <?php if ($sources !== []): ?>
+        <section class="project-story__section" aria-labelledby="project-sources-title">
+          <h2 id="project-sources-title">Sources</h2>
+          <ul class="project-sources">
+            <?php foreach ($sources as $source): ?>
+              <li><?= external_link($source['label'], $source['url']) ?></li>
+            <?php endforeach; ?>
+          </ul>
         </section>
       <?php endif; ?>
 

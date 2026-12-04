@@ -35,6 +35,7 @@
   </div>
 </section>
 
+<?php if ($site['features']['team']): ?>
 <section class="section agency-team" id="equipe" aria-labelledby="agency-team-title">
   <div class="container">
     <div class="section-heading">
@@ -69,6 +70,7 @@
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <section class="section agency-interventions dark" id="interventions" aria-labelledby="agency-profile-title">
   <div class="container">

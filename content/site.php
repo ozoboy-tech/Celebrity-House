@@ -203,7 +203,14 @@ $site = [
             'description' => 'Une opération de promotion du thé Idéal Plus dans les rues de Bamako.',
             'story' => 'Dans la vidéo publiée par Celebrity House Mali, on suit l’équipe sur le terrain pendant l’opération de promotion.',
             'icon' => 'megaphone',
-            'image' => $photos['the-bamako'],
+            'image' => [
+                'src' => 'assets/images/chm-ideal-plus-groupe.webp',
+                'width' => 1448,
+                'height' => 1086,
+                'alt' => 'Photo de groupe avec, au centre, une femme présentant des boîtes de thé.',
+                'caption' => 'Photo d’équipe issue du dossier Tournoi du Peuple.',
+            ],
+            'videoPreview' => $photos['the-bamako'],
             'galleryTitle' => 'Visuels de dégustation',
             'gallery' => [
                 [
@@ -226,6 +233,7 @@ $site = [
             'contactMessage' => 'Je souhaite une prestation similaire à la promotion du thé Idéal Plus à Bamako.',
             'url' => $idealPlusPublication,
         ],
+        ...require __DIR__ . '/realisations.php',
     ],
 
 
@@ -253,7 +261,7 @@ $site = [
         ],
     ],
 
-    'features' => ['stats' => false, 'logos' => false, 'testimonials' => false, 'gallery' => false],
+    'features' => ['stats' => false, 'logos' => false, 'testimonials' => false, 'gallery' => false, 'team' => false],
     'stats' => [],
     'logos' => [],
     'testimonials' => [],

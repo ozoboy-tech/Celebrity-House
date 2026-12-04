@@ -17,7 +17,7 @@ $showTestimonials = $site['features']['testimonials'] && $site['testimonials'] !
 $showGallery = $site['features']['gallery'] && $site['gallery'] !== [];
 site_head($site, $site['seo']['title'], $site['seo']['description'], home: true);
 ?>
-<body>
+<body class="home-page">
   <div class="chm-logo-intro" aria-hidden="true">
     <?php
     $introLogo = __DIR__ . '/assets/images/Celebrity-House-logo.svg';
