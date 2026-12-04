@@ -1848,18 +1848,9 @@ p {
   max-width: 52ch;
 }
 
-.agency-intro__city {
+.agency-intro__heading {
   color: var(--violet);
   font-size: clamp(1.75rem, 3.1vw, 3rem);
-}
-
-.agency-intro__status {
-  margin-top: .65rem;
-  color: var(--violet-deep);
-  font-size: .78rem;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
 }
 
 .agency-intro__text {
@@ -1984,7 +1975,7 @@ p {
 }
 
 .agency-editorial__card h3,
-.agency-interventions__card h3 {
+.agency-interventions__card h2 {
   font-size: clamp(1.3rem, 2.6vw, 2rem);
 }
 
@@ -2117,8 +2108,10 @@ p {
   padding-block: clamp(2.25rem, 6vw, 5rem);
 }
 
-.services-page .section-heading h1 {
-  font-size: clamp(2.25rem, 6vw, 5.2rem);
+#services .section-heading :is(h1, h2) {
+  max-width: 44ch;
+  font-size: clamp(1.45rem, 3vw, 2.6rem);
+  line-height: 1.2;
 }
 
 .services-index {

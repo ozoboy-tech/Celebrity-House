@@ -1,4 +1,4 @@
-<?php $cityTitleTag = $sectionTitleTag === 'h1' ? 'h2' : 'h3'; ?>
+<?php $historyTitleTag = $sectionTitleTag === 'h1' ? 'h2' : 'h3'; ?>
 <section class="section about agency-intro<?= $isSectionPage ? ' agency-intro--portrait' : '' ?>" aria-labelledby="about-title">
   <div class="container">
     <?php if ($isSectionPage): ?>
@@ -24,9 +24,10 @@
       </div>
     <?php endif; ?>
     <div class="agency-intro__story">
-      <<?= $cityTitleTag ?> class="agency-intro__city"><?= h($site['city']) ?></<?= $cityTitleTag ?>>
-      <p class="agency-intro__status">Récit fictif provisoire</p>
-      <p class="agency-intro__text"><?= h($site['about']['provisionalIntro']) ?></p>
+      <<?= $historyTitleTag ?> class="agency-intro__heading"><?= h($site['about']['historyTitle']) ?></<?= $historyTitleTag ?>>
+      <?php foreach ($site['about']['history'] as $paragraph): ?>
+        <p class="agency-intro__text"><?= h($paragraph) ?></p>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>

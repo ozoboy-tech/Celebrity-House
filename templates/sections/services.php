@@ -1,8 +1,8 @@
 <?php
-$servicesHeading = $site['servicesHeading'];
-if (!$isSectionPage) {
-    $servicesHeading['description'] = $servicesHeading['homeDescription'];
-}
+$servicesHeading = [
+    'label' => $site['servicesHeading']['label'],
+    'title' => $site['servicesHeading']['description'],
+];
 ?>
 <section class="section dark<?= $isSectionPage ? ' services-page' : '' ?>" id="services" aria-labelledby="services-title">
       <div class="container">
@@ -25,7 +25,7 @@ if (!$isSectionPage) {
 
                 <div class="service-detail__body">
                   <div>
-                    <h3>Ce que fait l’agence</h3>
+                    <h3>Comment nous vous accompagnons</h3>
                     <ul class="service-detail__tasks">
                       <?php foreach ($service['actions'] as $action): ?>
                         <li><?= h($action) ?></li>
@@ -38,20 +38,28 @@ if (!$isSectionPage) {
                     <p><?= h($service['benefit']) ?></p>
                   </div>
 
-                  <?php $sources = $service['example']['sources'] ?? []; ?>
                   <div class="service-detail__example">
-                    <h3><?= $sources === [] ? 'Exemple de projet' : 'Exemple documenté' ?></h3>
+                    <h3><?= h($service['example']['title']) ?></h3>
                     <p><?= h($service['example']['text']) ?></p>
-                    <?php foreach ($sources as $source): ?>
+                    <?php foreach ($service['example']['sources'] ?? [] as $source): ?>
                       <?= external_link($source['label'], $source['url']) ?>
                     <?php endforeach; ?>
-                    <?php foreach ($site['projects'] as $slug => $project): ?>
-                      <?php if ($project['serviceKey'] !== $key) continue; ?>
-                      <a class="text-link" href="<?= h(project_url($slug)) ?>">
-                        <?= h($project['title']) ?><?= icon('arrow') ?>
-                      </a>
-                    <?php endforeach; ?>
                   </div>
+
+                  <?php if (!empty($service['relatedProjects'])): ?>
+                    <div>
+                      <h3>À découvrir aussi</h3>
+                      <ul class="service-detail__tasks">
+                        <?php foreach ($service['relatedProjects'] as $slug): ?>
+                          <li>
+                            <a class="text-link" href="<?= h(project_url($slug)) ?>">
+                              <?= h($site['projects'][$slug]['title']) ?><?= icon('arrow') ?>
+                            </a>
+                          </li>
+                        <?php endforeach; ?>
+                      </ul>
+                    </div>
+                  <?php endif; ?>
 
                   <?php if (isset($service['reference'])): ?>
                     <?= external_link($service['reference']['label'], $service['reference']['url']) ?>

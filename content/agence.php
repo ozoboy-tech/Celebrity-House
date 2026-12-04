@@ -6,34 +6,35 @@ return [
     'label' => 'L’agence',
     'title' => 'Nous créons des occasions de rencontre entre les marques et leur public, sur le terrain.',
     'description' => 'Découvrez l’approche de Celebrity House Mali à Bamako et les métiers de l’agence en promotion, animation commerciale et événementiel.',
-    // TEXTE PROVISOIRE — récit fictif partagé par l’accueil et la page À propos.
-    'provisionalIntro' => 'En 2005, à Bamako, une petite équipe issue du commerce de proximité fonde Celebrity House Mali pour rapprocher les marques de leurs publics. Les premières démonstrations en boutique donnent le ton. On y prend le temps de faire essayer un produit, d’écouter les réactions et d’ajuster la présentation. Cette attention au terrain guide aussi l’animation commerciale et l’événementiel. Pour chaque opération, l’agence choisit le format selon le lieu et le public, prépare les équipes et soigne les détails qui comptent au moment de la rencontre. La même exigence relie ainsi une dégustation en magasin, une animation en point de vente et un événement de marque.',
-    // TEXTES PROVISOIRES — à remplacer ou à valider avant publication finale.
+    'historyTitle' => 'Notre histoire à Bamako',
+    'history' => [
+        'Astou N’Diaye, aujourd’hui directrice de Celebrity House Mali, a fondé l’agence à Bamako en 2018. L’idée était simple : créer des occasions pour les marques d’aller à la rencontre de leur public.',
+        'Qu’il s’agisse d’une dégustation en magasin, d’une animation en point de vente ou d’un événement de marque, nous adaptons chaque opération au lieu et aux personnes que vous souhaitez toucher. Nous préparons les équipes et soignons les détails qui font la différence sur le terrain, de l’accueil du public à la présentation du produit.',
+    ],
     'editorial' => [
-        'note' => 'Textes provisoires à valider par l’agence.',
         'topics' => [
             [
-                'title' => 'Mission',
-                'text' => 'Aider les marques à rencontrer leur public dans des situations concrètes. Une personne doit pouvoir comprendre l’offre, poser une question ou essayer le produit lorsque le format le permet. La mission de l’agence est de préparer ce moment avec le client et les personnes qui seront sur place.',
+                'title' => 'Notre mission',
+                'text' => 'Nous aidons les marques à aller à la rencontre de leur public. Lors d’une dégustation, d’une animation en magasin ou d’un lancement, chacun doit pouvoir comprendre l’offre, poser ses questions et, quand le format s’y prête, essayer le produit. Nous préparons ces moments avec vous et avec l’équipe qui sera sur place.',
             ],
             [
-                'title' => 'Vision',
-                'text' => 'Faire de chaque opération une rencontre qui mérite le temps du public. Une dégustation, une animation en magasin ou un lancement peut laisser une impression claire quand le message, le lieu et l’accueil vont dans le même sens. C’est cette cohérence que l’agence souhaite cultiver à Bamako.',
+                'title' => 'Notre vision',
+                'text' => 'Nous voulons que chaque opération à Bamako donne au public une bonne raison de s’arrêter, d’échanger et de s’intéresser à ce que vous proposez. Cela passe par un accueil soigné, un message facile à comprendre et un format adapté au lieu.',
             ],
             [
-                'title' => 'Valeurs',
-                'text' => 'Observer le terrain avant de choisir un format, garder un échange direct avec le client et proposer des idées que l’équipe peut mettre en œuvre le jour prévu. Cela se traduit par des consignes compréhensibles, de l’attention à l’accueil et des choix proportionnés au lieu, au public et aux moyens disponibles.',
+                'title' => 'Nos valeurs',
+                'text' => 'Nous prenons le temps de comprendre ce qui se passe sur le terrain avant de vous proposer une idée. Nous échangeons directement avec vous, donnons des consignes claires à nos équipes et faisons des choix qui tiennent compte du lieu, du public et des moyens disponibles.',
             ],
             [
-                'title' => 'Manière de travailler',
-                'text' => 'Le premier échange précise l’objectif, le public, le lieu et les contraintes. L’agence et le client conviennent ensuite du déroulement, de la répartition des rôles et des messages à transmettre. Après l’opération, un échange permet de revenir sur ce qui s’est passé et sur les ajustements utiles pour la suite.',
+                'title' => 'Notre manière de travailler',
+                'text' => 'Lors du premier échange, nous parlons de votre objectif, des personnes que vous souhaitez toucher et des contraintes du lieu. Avant le jour J, nous décidons ensemble du déroulement, des messages à transmettre et du rôle de chacun. Après l’opération, nous revenons avec vous sur ce qui a bien fonctionné, les réactions du public et ce que nous pouvons améliorer pour la suite.',
             ],
         ],
     ],
     'glossary' => [
-        'promotion' => 'Faire découvrir un produit et expliquer son usage. Le public peut le voir en démonstration, l’essayer ou le goûter selon le produit.',
-        'animation' => 'Faire vivre une offre dans un point de vente. Une équipe accueille les visiteurs, explique l’offre et répond à leurs questions.',
-        'evenement' => 'Préparer une rencontre comme un lancement ou une présentation. Cela comprend le déroulement, l’accueil et la coordination des interventions prévues.',
-        'animatrices' => 'Une animatrice présente les produits, montre comment les utiliser et répond aux questions. Une hôtesse accueille et oriente les visiteurs.',
+        'promotion' => 'Nous faisons découvrir votre produit au public en lui montrant comment il s’utilise ou en lui proposant de l’essayer ou de le goûter.',
+        'animation' => 'Nous mettons votre offre en avant dans votre point de vente. Notre équipe explique aux visiteurs comment en profiter et les guide vers les produits concernés.',
+        'evenement' => 'Vous préparez un lancement ou une présentation ? Nous construisons le programme avec vous et coordonnons l’accueil et les interventions le jour J.',
+        'animatrices' => 'Nos animatrices présentent vos produits, montrent comment les utiliser et répondent aux questions. Nos hôtesses accueillent et orientent les visiteurs.',
     ],
 ];

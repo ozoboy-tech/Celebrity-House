@@ -4,7 +4,7 @@
         <ol class="process-cards">
           <?php foreach ($site['process'] as $i => $step): ?>
             <li class="process-card" data-reveal>
-              <span class="step" aria-hidden="true"><?= sprintf('%02d', $i + 1) ?></span>
+              <span class="step" aria-hidden="true"><?= $i + 1 ?>.</span>
               <h3><?= h($step['title']) ?></h3>
               <p><?= h($step['description']) ?></p>
             </li>

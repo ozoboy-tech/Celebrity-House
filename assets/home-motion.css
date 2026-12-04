@@ -28,7 +28,7 @@ html {
   color: var(--light-text);
 }
 
-.home-main :is(.eyebrow, .agency-intro__city, .agency-intro__status, .marquee-list span, .faq summary .icon, .faq summary:hover) {
+.home-main :is(.eyebrow, .agency-intro__heading, .marquee-list span, .faq summary .icon, .faq summary:hover) {
   color: var(--lilac);
 }
 

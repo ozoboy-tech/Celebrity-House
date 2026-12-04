@@ -2,9 +2,6 @@
   <div class="container">
     <div class="section-heading">
       <h2 id="agency-editorial-title">Ce qui guide l’agence</h2>
-      <?php if ($site['about']['editorial']['note'] !== ''): ?>
-        <p><?= h($site['about']['editorial']['note']) ?></p>
-      <?php endif; ?>
     </div>
     <div class="grid agency-editorial__grid">
       <?php foreach ($site['about']['editorial']['topics'] as $topic): ?>
@@ -22,7 +19,7 @@
 <section class="section agency-glossary" id="glossaire" aria-labelledby="agency-glossary-title">
   <div class="container">
     <div class="section-heading">
-      <h2 id="agency-glossary-title">Glossaire des métiers</h2>
+      <h2 id="agency-glossary-title">Nos métiers en quelques mots</h2>
     </div>
     <dl class="agency-glossary__terms">
       <?php foreach ($site['about']['glossary'] as $key => $definition): ?>
@@ -72,17 +69,13 @@
 </section>
 <?php endif; ?>
 
-<section class="section agency-interventions dark" id="interventions" aria-labelledby="agency-profile-title">
+<section class="section agency-interventions dark" id="interventions" aria-label="Interventions et devis">
   <div class="container">
-    <div class="section-heading">
-      <h2 id="agency-profile-title">L’équipe et les interventions</h2>
-      <p>Les informations utiles pour préparer une intervention et demander un devis.</p>
-    </div>
     <div class="grid grid-three">
       <?php foreach ($site['agencyProfile']['facts'] as $fact): ?>
         <article class="work-card agency-interventions__card">
           <div class="card-copy">
-            <h3><?= h($fact['title']) ?></h3>
+            <h2><?= h($fact['title']) ?></h2>
             <p><?= h($fact['description']) ?></p>
           </div>
         </article>

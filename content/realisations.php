@@ -82,7 +82,7 @@ return [
         'url' => null,
     ],
     'ramadan-janus-cowmilk' => [
-        'title' => 'Ramadan · Janus CowMilk',
+        'title' => 'Ramadan avec Janus CowMilk',
         'category' => 'Campagne produit',
         'description' => 'Un visuel Ramadan qui présente le lait entier en poudre instantané Janus CowMilk.',
         'story' => 'Janus Services a communiqué sur sa gamme CowMilk à l’occasion du Ramadan. L’affiche présente trois formats et met en scène le produit à table, dans le cadre d’un repas en famille.',
