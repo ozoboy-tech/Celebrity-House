@@ -528,8 +528,7 @@
     hint.hidden = false;
   }
 
-  const gallery = document.querySelector('[data-gallery]');
-  if (gallery) {
+  document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     const dialog = gallery.querySelector('.lightbox');
     if (typeof dialog.showModal === 'function') {
       const items = Array.from(gallery.querySelectorAll('[data-gallery-item]'));
@@ -537,25 +536,30 @@
       const caption = dialog.querySelector('[data-gallery-caption]');
       const position = dialog.querySelector('[data-gallery-position]');
       let imageIndex = 0;
+      let opener;
 
       const showImage = (index) => {
         imageIndex = (index + items.length) % items.length;
         const item = items[imageIndex];
         image.alt = item.querySelector('img').alt;
         image.src = item.href;
-        caption.textContent = item.dataset.caption;
+        caption.textContent = item.dataset.caption ?? '';
+        caption.hidden = !caption.textContent;
         position.textContent = (imageIndex + 1) + ' / ' + items.length;
       };
 
       items.forEach((item, index) => {
+        item.setAttribute('aria-haspopup', 'dialog');
         item.addEventListener('click', (event) => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
+          opener = item;
           showImage(index);
           dialog.showModal();
         });
       });
       dialog.querySelector('[data-gallery-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
       });
@@ -566,7 +570,7 @@
         keyNavigation(dialog, move);
       }
     }
-  }
+  });
 
   const form = document.querySelector('#contact-form');
   if (form) {

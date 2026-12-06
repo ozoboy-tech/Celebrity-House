@@ -11,6 +11,23 @@ $image = static fn(string $name, int $width, int $height, string $alt, bool $sho
 ];
 
 return [
+    'promotion-sanya' => [
+        'title' => 'Promotion de l’eau Sanya',
+        'category' => 'Campagne produit',
+        'description' => 'Celebrity House Mali présente l’eau en bouteille de Sanya Industrie.',
+        'story' => 'Une animatrice présente une bouteille d’eau Sanya aux couleurs de la marque. La photo de groupe montre des participants portant les casquettes bleues de Sanya.',
+        'brand' => 'Sanya',
+        'client' => null,
+        'serviceKey' => 'promotion',
+        'icon' => 'megaphone',
+        'image' => $image('tournoi-du-peuple-groupe', 1280, 960, 'Photo de groupe avec des participants portant des casquettes bleues Sanya.'),
+        'gallery' => [
+            $image('tournoi-du-peuple-sanya', 810, 1080, 'Une animatrice en polo bleu Sanya présente une bouteille d’eau devant le logo de la marque.'),
+        ],
+        'contactMessage' => 'Je souhaite une prestation similaire à la promotion de l’eau Sanya.',
+        'video' => null,
+        'url' => null,
+    ],
     'forum-italie-afrique-calabre-mali' => [
         'title' => 'Forum Italie–Afrique · Calabre–Mali',
         'category' => 'Forum économique',
@@ -50,10 +67,6 @@ return [
         'gallery' => [
             $image('tournoi-du-peuple-affiche', 457, 1080, 'Affiche de la première édition avec les logos de la Fondation OMS et de Sanya Industrie.'),
             $image('tournoi-du-peuple-maillot', 1440, 1080, 'Photo de groupe avec un ballon et un maillot rouge du Tournoi du Peuple.'),
-            $image('tournoi-du-peuple-studio', 1440, 1080, 'Photo sur un plateau avec des polos aux couleurs du tournoi.'),
-            $image('tournoi-du-peuple-casquettes', 1440, 1080, 'Participants à une réunion avec des casquettes bleues Sanya.'),
-            $image('tournoi-du-peuple-cmss', 1080, 810, 'Photo de groupe devant le panneau de la Caisse malienne de sécurité sociale.'),
-            $image('tournoi-du-peuple-rencontre', 1440, 1080, 'Photo de rencontre avec des membres portant des polos du Tournoi du Peuple.'),
             $image('tournoi-du-peuple-groupe', 1280, 960, 'Photo de groupe avec des casquettes bleues et des boîtes de thé.'),
             $image('tournoi-du-peuple-sanya', 810, 1080, 'Une animatrice présente une bouteille d’eau Sanya.'),
         ],
@@ -61,6 +74,34 @@ return [
             ['label' => 'Compte rendu du lancement – Maliweb', 'url' => 'https://www.maliweb.net/sports/sport-vacances-cest-parti-pour-la-premiere-edition-du-tournoi-du-peuple-3107718.html'],
         ],
         'contactMessage' => 'Je souhaite échanger avec vous au sujet d’un événement sportif.',
+        'video' => [
+            'src' => 'assets/video/tournoi-du-peuple.webm',
+            'type' => 'video/webm',
+            'fallbackMp4' => 'assets/video/tournoi-du-peuple.mp4',
+            'poster' => 'assets/images/realisations/tournoi-du-peuple-video.webp',
+        ],
+        'url' => null,
+    ],
+    'caisse-malienne-securite-sociale' => [
+        'title' => 'Caisse malienne de sécurité sociale',
+        'category' => 'Rencontre institutionnelle',
+        'description' => 'Une rencontre à la Caisse malienne de sécurité sociale (CMSS) autour du Tournoi du Peuple.',
+        'story' => 'Des participants du tournoi posent devant le panneau de la CMSS avec un maillot et un ballon. La galerie rassemble aussi des images prises en réunion et sur un plateau.',
+        'brand' => null,
+        'client' => null,
+        'serviceKey' => null,
+        'icon' => 'people',
+        'image' => $image('tournoi-du-peuple-cmss', 1080, 810, 'Photo de groupe devant le panneau de la Caisse malienne de sécurité sociale.'),
+        'galleryTitle' => 'Photos de la rencontre',
+        'gallery' => [
+            $image('tournoi-du-peuple-studio', 1440, 1080, 'Photo sur un plateau avec des polos aux couleurs du tournoi.'),
+            $image('tournoi-du-peuple-casquettes', 1440, 1080, 'Participants à une réunion avec des casquettes bleues Sanya.'),
+            $image('tournoi-du-peuple-rencontre', 1440, 1080, 'Photo de rencontre avec des membres portant des polos du Tournoi du Peuple.'),
+        ],
+        'sources' => [
+            ['label' => 'Site officiel de la CMSS', 'url' => 'https://cmss.ml/'],
+        ],
+        'contactMessage' => 'Je souhaite échanger avec vous au sujet d’une rencontre institutionnelle.',
         'video' => null,
         'url' => null,
     ],

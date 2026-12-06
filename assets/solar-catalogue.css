@@ -1,0 +1,1072 @@
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) {
+  --bg: #07090d;
+  --fg: #fff;
+  --fg-secondary: rgb(255 255 255 / .65);
+  --rule: rgb(255 255 255 / .14);
+  --accent: #f4c079;
+  --title-weight: 300;
+  --text-weight: 400;
+  --content-width: min(74rem, calc(100% - 2 * clamp(1rem, 5vw, 4.5rem)));
+  color-scheme: dark;
+  color: var(--fg);
+  background: var(--bg);
+  font-family: var(--sans);
+  font-weight: var(--text-weight);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-hero-copy, .shop-catalogue, .shop-home-section, .shop-main--detail, .shop-main--cart, .shop-main--list, .shop-main--contact, .shop-footer .container) {
+  width: var(--content-width);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :focus-visible {
+  outline-color: var(--accent);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-hero, .shop-footer) {
+  background-color: var(--bg);
+}
+
+.solar-shop--catalogue .shop-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 34%;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+  content: '';
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart) :is(.shop-hero h1, .shop-catalogue h2, .shop-catalogue h3, .shop-kit-intro h1, .shop-kit-section h2, .shop-cart-title h1, .shop-receipt [data-receipt-title]) {
+  color: var(--fg);
+  font-weight: var(--title-weight);
+  letter-spacing: -.03em;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart) :is(.shop-hero h1, .shop-kit-intro h1) {
+  line-height: 1.06;
+}
+
+.solar-shop--catalogue .shop-hero-subtitle {
+  margin-top: clamp(.65rem, 1.7vw, 1rem);
+}
+
+.solar-shop--catalogue :is(.shop-hero-subtitle, .shop-hero-details, .shop-catalogue .shop-note) {
+  color: var(--fg-secondary);
+}
+
+.solar-shop--catalogue .shop-hero-details {
+  border-color: var(--rule);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-hero-nav, .shop-hero-cta, .shop-secondary-button) {
+  border-color: var(--rule);
+  color: var(--fg);
+  background-color: rgb(7 9 13 / .28);
+  backdrop-filter: blur(8px);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-hero-nav .shop-hero-brand {
+  width: clamp(2.75rem, 6vw, 3.5rem);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-hero-brand img {
+  width: 100%;
+  height: auto;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-hero-nav a, .shop-hero-cta, .shop-footer a, .shop-secondary-button) {
+  font-weight: var(--text-weight);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-hero-nav .shop-cart-count {
+  min-width: 0;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-hero-nav a, .shop-hero-cta, .shop-hero-details a, .shop-footer a, .shop-secondary-button):is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-hero-nav a, .shop-hero-cta):hover {
+  background-color: rgb(255 255 255 / .06);
+}
+
+.solar-shop--catalogue .shop-catalogue {
+  margin-top: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.solar-shop--catalogue .shop-catalogue-head {
+  display: grid;
+  align-items: end;
+  gap: .85rem 2rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.solar-shop--catalogue .shop-catalogue-head h2 {
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.solar-shop--catalogue [data-catalogue-availability] {
+  margin-top: .45rem;
+}
+
+.solar-shop--catalogue .shop-catalogue-list {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.solar-shop--catalogue .shop-catalogue-row {
+  border-top: 1px solid var(--rule);
+}
+
+.solar-shop--catalogue .shop-catalogue-row__link {
+  display: grid;
+  min-height: 48px;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(1.25rem, 2.4vw, 2rem);
+  color: inherit;
+  text-decoration: none;
+}
+
+.solar-shop--catalogue .shop-catalogue-row__link:focus-visible {
+  outline-offset: .25rem;
+}
+
+.solar-shop--catalogue .shop-catalogue-row__intro h3 {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.15;
+}
+
+.solar-shop--catalogue .shop-catalogue-row__intro p {
+  margin-top: .35rem;
+  color: var(--fg-secondary);
+  font-size: .875rem;
+  font-weight: var(--text-weight);
+}
+
+.solar-shop--catalogue .shop-metrics {
+  gap: .5rem 1.25rem;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart) .shop-metrics > div {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart) .shop-metrics dd {
+  font-weight: var(--text-weight);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart) :is(.shop-metrics dt, .shop-metrics .shop-metric-note) {
+  color: var(--fg-secondary);
+}
+
+.solar-shop--catalogue .shop-catalogue-row__action {
+  width: fit-content;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--fg-secondary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+.solar-shop--catalogue .shop-catalogue-row__link:is(:hover, :focus-visible) .shop-catalogue-row__action {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-footer {
+  border-color: var(--rule);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-footer .container {
+  padding-block: .6rem;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-footer a {
+  color: var(--fg-secondary);
+  font-size: .875rem;
+  text-decoration: none;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) {
+  --kit-nav-top: max(1rem, env(safe-area-inset-top));
+  --kit-nav-clearance: calc(var(--kit-nav-top) + 4.75rem);
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-kit-nav-wrap {
+  position: fixed;
+  z-index: 10;
+  inset: var(--kit-nav-top) 0 auto;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-kit-nav-wrap .shop-hero-nav {
+  pointer-events: auto;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-kit-nav-wrap a {
+  transition: none;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) :is(.shop-main--detail, .shop-main--cart, .shop-main--list, .shop-main--contact) {
+  margin-inline: auto;
+  padding-block-start: calc(var(--kit-nav-clearance) + clamp(.65rem, 4vw, 3.5rem));
+}
+
+.solar-shop--detail .shop-kit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.7rem, 4vw, 3.25rem);
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-kit-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: .75rem;
+  color: var(--fg-secondary);
+  font-size: .875rem;
+  text-decoration-color: var(--rule);
+  text-underline-offset: .22em;
+}
+
+:is(.solar-shop--catalogue, .solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-kit-back:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.solar-shop--detail .shop-kit-intro h1 {
+  max-width: 21ch;
+  font-size: clamp(2rem, 5.05vw, 4.6rem);
+  overflow-wrap: normal;
+}
+
+.solar-shop--detail .shop-kit-description {
+  max-width: 55ch;
+  margin-block-start: clamp(.9rem, 2vw, 1.35rem);
+  color: var(--fg-secondary);
+  font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.solar-shop--detail .shop-kit-buy {
+  min-width: 0;
+}
+
+.solar-shop--detail .shop-kit-buy .shop-metrics {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.solar-shop--detail .shop-kit-buy .shop-metrics > div {
+  padding-block: .8rem;
+  border-top: 1px solid var(--rule);
+}
+
+.solar-shop--detail .shop-kit-buy .shop-metrics dd {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.solar-shop--detail .shop-kit-buy .shop-metrics .shop-metric-note {
+  font-size: .85rem;
+}
+
+.solar-shop--detail .shop-kit-buy :is(.shop-note, .shop-stock, .shop-add-status) {
+  color: var(--fg-secondary);
+  font-weight: var(--text-weight);
+}
+
+.solar-shop--detail .shop-kit-buy .shop-note {
+  margin-block-start: .85rem;
+}
+
+.solar-shop--detail .shop-kit-buy :is(.shop-stock, .shop-add-status) {
+  margin-block-start: .35rem;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-primary-button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: .7rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  color: var(--bg);
+  background: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.solar-shop--detail .shop-kit-buy .shop-primary-button {
+  margin-block-start: 1rem;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-primary-button:disabled {
+  cursor: default;
+}
+
+.solar-shop--detail .shop-kit-sections {
+  border-bottom: 1px solid var(--rule);
+}
+
+.solar-shop--detail .shop-kit-section {
+  display: grid;
+  gap: .75rem 1.5rem;
+  padding-block: clamp(1.25rem, 3vw, 2.1rem);
+  border-top: 1px solid var(--rule);
+}
+
+.solar-shop--detail .shop-kit-section h2 {
+  font-size: clamp(1.25rem, 2.35vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.solar-shop--detail .shop-kit-section ul {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--fg-secondary);
+  font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
+  line-height: 1.6;
+  list-style: none;
+}
+
+.solar-shop--detail .shop-kit-section li + li {
+  margin-block-start: .5rem;
+}
+
+:is(.solar-shop--detail, .solar-shop--cart) :is(.shop-kit-mobile, .shop-cart-mobile) {
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  padding-block: .75rem calc(.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+:is(.solar-shop--detail, .solar-shop--cart) :is(.shop-kit-mobile, .shop-cart-mobile) .shop-primary-button {
+  width: var(--content-width);
+}
+
+.solar-shop--cart {
+  --shop-control-border: rgb(255 255 255 / .36);
+  --shop-error: #ffaaa7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.solar-shop--cart .shop-main--cart {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.solar-shop .shop-hero-nav [aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+
+.solar-shop--cart .shop-hero-nav [data-cart-count][data-empty] {
+  color: var(--fg-secondary);
+}
+
+.solar-shop--cart :is(.shop-cart-title h1, .shop-receipt [data-receipt-title]) {
+  font-size: clamp(2rem, 5.05vw, 4.6rem);
+  line-height: 1.06;
+}
+
+.solar-shop--cart .shop-cart-title {
+  margin-block-end: clamp(1.7rem, 4vw, 3.25rem);
+}
+
+.solar-shop--cart:has(.shop-receipt:not([hidden])) .shop-cart-title {
+  display: none;
+}
+
+.solar-shop--cart :is(.shop-note, .shop-field, .shop-form label, .shop-quantity, [data-receipt-reference]) {
+  color: var(--fg-secondary);
+  font-weight: var(--text-weight);
+}
+
+.solar-shop--cart :is(.shop-empty, .shop-delivery, .shop-review, .shop-order-details, .shop-receipt) {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.solar-shop--cart :is(.shop-empty, .shop-checkout, .shop-receipt) {
+  margin-block-start: 0;
+}
+
+.solar-shop--cart :is(.shop-empty .shop-primary-button, .shop-receipt-actions .shop-primary-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  text-align: center;
+  text-decoration: none;
+}
+
+.solar-shop--cart .shop-checkout {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.solar-shop--cart .shop-checkout-side {
+  min-width: 0;
+  gap: clamp(1.35rem, 3vw, 2.15rem);
+}
+
+.solar-shop--cart :is(.shop-checkout h2, .shop-form h3) {
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+  font-weight: var(--title-weight);
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+
+.solar-shop--cart :is(.shop-cart-items, .shop-summary-items) {
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.solar-shop--cart .shop-cart-item {
+  display: block;
+  padding: 0;
+  border-block-start: 1px solid var(--rule);
+  border-block-end: 0;
+}
+
+.solar-shop--cart .shop-cart-item__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .9rem 1.2rem;
+  padding-block: clamp(1.1rem, 2.5vw, 1.65rem);
+}
+
+.solar-shop--cart .shop-cart-info {
+  flex: 1 1 13rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.solar-shop--cart .shop-cart-info a {
+  display: inline-block;
+  margin-block-end: .3rem;
+  color: var(--fg);
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: var(--title-weight);
+  letter-spacing: -.03em;
+  line-height: 1.15;
+  text-decoration-color: var(--rule);
+}
+
+.solar-shop--cart .shop-cart-actions {
+  align-items: center;
+}
+
+.solar-shop--cart .shop-cart-remove {
+  min-height: 48px;
+  color: var(--fg-secondary);
+  text-decoration-color: var(--rule);
+}
+
+.solar-shop--cart :is(.shop-cart-info a, .shop-cart-remove, .shop-form .shop-note a):is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.solar-shop--cart .shop-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 3rem);
+  width: fit-content;
+  border: 1px solid var(--shop-control-border);
+  border-radius: .55rem;
+  background: rgb(255 255 255 / .04);
+  backdrop-filter: blur(8px);
+}
+
+.solar-shop--cart .shop-stepper :is(input, button) {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--fg);
+  background: transparent;
+}
+
+.solar-shop--cart .shop-stepper button {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.solar-shop--cart .shop-stepper button:enabled:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.solar-shop--cart .shop-stepper button:disabled {
+  color: var(--fg-secondary);
+  cursor: default;
+}
+
+.solar-shop--cart .shop-stepper input {
+  appearance: textfield;
+  border-inline: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.solar-shop--cart .shop-stepper input::-webkit-inner-spin-button,
+.solar-shop--cart .shop-stepper input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.solar-shop--cart .shop-stepper :focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -3px;
+}
+
+.solar-shop--cart :is(.shop-delivery, .shop-review, .shop-order-details) {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.solar-shop--cart .shop-payment {
+  margin-block: .4rem;
+}
+
+.solar-shop--cart .shop-payment label {
+  min-height: 48px;
+  font-weight: var(--text-weight);
+}
+
+.solar-shop--cart .shop-payment input {
+  accent-color: var(--accent);
+}
+
+.solar-shop--cart .shop-form {
+  width: min(100%, 35rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: .9rem 1rem;
+}
+
+.solar-shop--cart .shop-field {
+  min-width: 0;
+}
+
+:is(.solar-shop--cart, .solar-shop--contact) :is(.shop-field input, .shop-field select, .shop-form input, .shop-form textarea) {
+  min-width: 0;
+  min-height: 48px;
+  border-color: var(--shop-control-border);
+  color: var(--fg);
+  background: rgb(255 255 255 / .04);
+}
+
+:is(.solar-shop--cart, .solar-shop--contact) :is(.shop-field input, .shop-field select, .shop-form input, .shop-form textarea)[aria-invalid="true"] {
+  border-color: var(--shop-error);
+}
+
+:is(.solar-shop--cart, .solar-shop--contact) :is(.shop-field input, .shop-field select, .shop-form input, .shop-form textarea):focus-visible {
+  border-color: var(--accent);
+  outline-offset: 1px;
+}
+
+.solar-shop--cart .shop-notice {
+  padding: 0;
+  border-radius: 0;
+  color: var(--fg-secondary);
+  background: transparent;
+}
+
+.solar-shop--cart :is(.shop-field-error, .shop-notice[role="alert"]) {
+  color: var(--shop-error);
+}
+
+:is(.solar-shop--cart, .solar-shop--contact) .shop-field-error {
+  font-size: .85rem;
+}
+
+.solar-shop--cart .shop-summary-items {
+  gap: 0;
+  margin-block-start: 1rem;
+}
+
+.solar-shop--cart .shop-summary-items li {
+  padding-block: .7rem;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.solar-shop--cart :is(.shop-summary-items strong, .shop-notice strong, .shop-totals > div:last-child) {
+  font-weight: var(--text-weight);
+}
+
+.solar-shop--cart .shop-totals > div {
+  padding-block: .55rem;
+  border-color: var(--rule);
+}
+
+.solar-shop--cart .shop-totals > div:not(:last-child) dt {
+  color: var(--fg-secondary);
+}
+
+.solar-shop--cart .shop-totals > div:last-child {
+  font-size: 1.05rem;
+}
+
+.solar-shop--cart .shop-receipt {
+  max-width: 49rem;
+  margin-inline: auto;
+}
+
+.solar-shop--cart .shop-receipt-actions {
+  margin-block-start: .7rem;
+}
+
+:is(.solar-shop--cart, .solar-shop--list, .solar-shop--contact) .shop-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: .7rem 1rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 99px;
+  text-align: center;
+}
+
+@media (max-width: 819px) {
+  .solar-shop--detail .shop-footer,
+  .solar-shop--cart:has(.shop-checkout:not([hidden])) .shop-footer {
+    padding-block-end: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  .solar-shop--cart .shop-cart-item__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solar-shop--cart .shop-checkout :is(a, button, input, textarea) {
+    scroll-margin-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 820px) {
+  .solar-shop--catalogue .shop-catalogue-head {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
+  }
+
+  .solar-shop--catalogue .shop-catalogue-row__link {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, .85fr) auto;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .solar-shop--detail .shop-kit-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(.75rem, 2vw, 1.5rem);
+  }
+
+  .solar-shop--detail :is(.shop-kit-intro, .shop-kit-sections) {
+    grid-column: 1 / span 7;
+  }
+
+  .solar-shop--detail .shop-kit-buy {
+    position: sticky;
+    top: var(--kit-nav-clearance);
+    grid-area: 1 / 9 / span 2 / -1;
+    align-self: start;
+  }
+
+  .solar-shop--detail .shop-kit-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+  }
+
+  :is(.solar-shop--detail, .solar-shop--cart) :is(.shop-kit-mobile, .shop-cart-mobile) {
+    display: none;
+  }
+
+  .solar-shop--cart .shop-checkout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(.75rem, 2vw, 1.5rem);
+  }
+
+  .solar-shop--cart :is(.shop-cart-list-side, .shop-order-details) {
+    grid-column: 1 / span 7;
+  }
+
+  .solar-shop--cart .shop-checkout-side {
+    position: sticky;
+    top: var(--kit-nav-clearance);
+    grid-area: 1 / 9 / span 2 / -1;
+    max-height: calc(100svh - var(--kit-nav-clearance) - .75rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .solar-shop--cart .shop-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .solar-shop--cart .shop-form > :not(.shop-field--short) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .solar-shop--catalogue .shop-catalogue-list:has(.shop-catalogue-row:hover)
+    .shop-catalogue-row:not(:hover, :focus-within) {
+    opacity: .82;
+  }
+
+  :is(.solar-shop--detail, .solar-shop--cart) .shop-primary-button:enabled:hover {
+    filter: brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .solar-shop--catalogue .shop-catalogue-row.is-revealed,
+  .solar-shop--detail [data-kit-reveal].is-revealed,
+  .solar-shop--cart [data-cart-heading].is-revealed {
+    animation: solar-catalogue-unmask .52s cubic-bezier(.2, .65, .3, 1);
+  }
+}
+
+@keyframes solar-catalogue-unmask {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@media print {
+  .solar-shop--cart:has(.shop-receipt:not([hidden])) {
+    --bg: #fff;
+    --fg: #000;
+    --fg-secondary: #000;
+    --rule: rgb(0 0 0 / .25);
+    display: block;
+    min-height: 0;
+    color-scheme: light;
+  }
+
+  .solar-shop--cart:has(.shop-receipt:not([hidden])) :is(.shop-kit-nav-wrap, .shop-cart-title, .shop-cart-mobile) {
+    display: none !important;
+  }
+
+  .solar-shop--cart .shop-receipt :is(.shop-summary-items li, .shop-totals > div) {
+    break-inside: avoid;
+  }
+}
+
+.shop-home-section {
+  margin: clamp(3.5rem, 8vw, 7rem) auto 0;
+  scroll-margin-block-start: 1.5rem;
+}
+
+.solar-shop--catalogue .shop-hero-details nav {
+  flex-wrap: wrap;
+}
+
+.shop-home-section h2,
+:is(.shop-main--list, .shop-main--contact) h1,
+.shop-list-product h2,
+.shop-contact-privacy h2 {
+  font-weight: var(--title-weight);
+  letter-spacing: -.03em;
+  line-height: 1.12;
+}
+
+.shop-home-section h2 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+}
+
+.shop-home-section > h2 {
+  margin-block-end: clamp(1rem, 3vw, 2rem);
+}
+
+.shop-home-section dl,
+.shop-home-section dd {
+  margin: 0;
+}
+
+.shop-home-line {
+  display: grid;
+  gap: .65rem 2rem;
+  padding-block: clamp(1rem, 3vw, 1.75rem);
+  border-block-start: 1px solid var(--rule);
+}
+
+.shop-home-line dt {
+  font-size: clamp(1.15rem, 2.1vw, 1.6rem);
+  font-weight: var(--title-weight);
+}
+
+.shop-home-line :is(p, dd) {
+  max-width: 62ch;
+  color: var(--fg-secondary);
+}
+
+.shop-page-intro {
+  margin-block-end: clamp(1.75rem, 4vw, 3rem);
+}
+
+.shop-page-intro h1 {
+  margin-block-end: .65rem;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+}
+
+.shop-page-intro p {
+  max-width: 68ch;
+  color: var(--fg-secondary);
+}
+
+.shop-page-intro .shop-note {
+  margin-block-start: .7rem;
+}
+
+.shop-list-columns { display: none; }
+
+.solar-shop--list .shop-catalogue-list {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.solar-shop--list .shop-catalogue-row {
+  position: relative;
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.shop-list-link {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .7rem clamp(.6rem, 2vw, 1.4rem);
+  min-height: 56px;
+  padding: 1rem clamp(.55rem, 1.4vw, 1rem) 1.1rem;
+  border-radius: .6rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.shop-list-link,
+.shop-list-add {
+  scroll-margin-block-start: calc(var(--kit-nav-clearance) + 2.5rem);
+}
+
+.shop-list-link:focus-visible,
+.solar-shop--list .shop-catalogue-row:focus-within .shop-list-link {
+  background: rgb(255 255 255 / .05);
+}
+
+.shop-list-product { grid-column: 1 / -1; }
+
+.shop-list-product h2 { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+
+.shop-list-product p,
+.shop-list-link .shop-metrics :is(dt, .shop-metric-note) {
+  color: var(--fg-secondary);
+  font-weight: var(--text-weight);
+}
+
+.shop-list-link .shop-metrics { display: contents; }
+
+.shop-list-link .shop-metrics > div {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow-wrap: anywhere;
+}
+
+.shop-list-link .shop-metrics dd {
+  color: var(--fg);
+  font-size: 1rem;
+  font-weight: var(--text-weight);
+}
+
+.shop-list-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--fg-secondary);
+  text-underline-offset: .22em;
+}
+
+.shop-list-link:is(:hover, :focus-visible) .shop-list-action {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.solar-shop--list .shop-list-add {
+  position: absolute;
+  inset: auto clamp(.55rem, 1.4vw, 1rem) .8rem auto;
+  min-height: 44px;
+  padding: .45rem .7rem;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.shop-contact-layout {
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.solar-shop--contact {
+  --shop-control-border: rgb(255 255 255 / .36);
+  --shop-error: #ffaaa7;
+}
+
+.shop-contact-layout .shop-form {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shop-contact-form :is(.shop-field, label, legend, .shop-note),
+.shop-contact-details dt,
+.shop-contact-privacy p {
+  color: var(--fg-secondary);
+  font-weight: var(--text-weight);
+}
+
+.shop-contact-form .shop-field select {
+  padding: .65rem .75rem;
+  border: 1px solid var(--shop-control-border);
+  border-radius: .55rem;
+  font: inherit;
+}
+
+.shop-contact-form select option { background: var(--bg); }
+
+.shop-contact-form .shop-field-error { color: var(--shop-error); }
+
+.shop-contact-form [data-contact-status] { color: var(--fg); }
+
+.shop-contact-event {
+  display: grid;
+  gap: .7rem;
+  min-width: 0;
+  padding: .75rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.shop-contact-details {
+  min-width: 0;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.shop-contact-details dl { margin: 0; }
+
+.shop-contact-details dl > div {
+  display: grid;
+  gap: .35rem;
+  padding-block: .85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.shop-contact-details dt { font-size: .9rem; }
+.shop-contact-details dd { margin: 0; }
+.shop-contact-details a { margin: 0; }
+
+.shop-contact-details .shop-kit-back {
+  color: var(--fg);
+  font-size: 1rem;
+}
+
+.shop-contact-details .shop-kit-back:is(:hover, :focus-visible) { color: var(--accent); }
+
+.shop-contact-privacy {
+  max-width: 65ch;
+  margin-block-start: clamp(2.75rem, 6vw, 5rem);
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-block-start: var(--kit-nav-clearance);
+}
+
+.shop-contact-privacy p { margin-block-start: .65rem; }
+
+@media (min-width: 820px) {
+  .shop-home-line { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+
+  .shop-list-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2.5fr) minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(8.65rem, 1fr);
+    gap: clamp(.6rem, 2vw, 1.4rem);
+    padding-inline: clamp(.55rem, 1.4vw, 1rem);
+  }
+
+  .shop-list-columns {
+    position: sticky;
+    z-index: 2;
+    top: var(--kit-nav-clearance);
+    padding-block: .7rem;
+    color: var(--fg-secondary);
+    background: var(--bg);
+    font-size: .875rem;
+  }
+
+  .shop-list-product { grid-column: auto; }
+  .shop-list-link { min-height: 7rem; }
+
+  .shop-contact-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(.5rem, 2vw, 1.5rem);
+  }
+
+  .shop-contact-details { grid-area: 1 / 1 / 2 / 6; }
+  .shop-contact-form { grid-area: 1 / 7 / 2 / -1; }
+}
+
+@media (min-width: 820px) and (hover: hover) and (pointer: fine) {
+  .solar-shop--list .shop-catalogue-row:hover .shop-list-link { background: rgb(255 255 255 / .05); }
+
+  .solar-shop--list .shop-catalogue-row:not(:hover, :focus-within) :is(.shop-list-action, .shop-list-add) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .solar-shop--list .shop-catalogue-row.is-revealed,
+  .solar-shop--catalogue [data-shop-reveal].is-revealed {
+    animation: solar-catalogue-unmask .52s cubic-bezier(.2, .65, .3, 1);
+  }
+}
