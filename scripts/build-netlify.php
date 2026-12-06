@@ -60,6 +60,20 @@ function writeOutput(string $directory, string $file, string $content): void
     }
 }
 
+$solarShopUrl = getenv('SOLAR_SHOP_URL');
+if ($solarShopUrl !== false && $solarShopUrl !== '') {
+    $shopParts = parse_url($solarShopUrl);
+    $publicHost = $publicUrl === false ? null : parse_url($publicUrl, PHP_URL_HOST);
+    if (!filter_var($solarShopUrl, FILTER_VALIDATE_URL)
+        || ($shopParts['scheme'] ?? '') !== 'https'
+        || isset($shopParts['user']) || isset($shopParts['fragment']) || isset($shopParts['query'])
+        || strcasecmp($shopParts['host'] ?? '', (string) $publicHost) === 0) {
+        throw new RuntimeException('SOLAR_SHOP_URL doit être une URL HTTPS de boutique sur un hôte distinct, sans identifiants, requête ni fragment.');
+    }
+} else {
+    $solarShopUrl = null;
+}
+
 $output = $root . DIRECTORY_SEPARATOR . 'netlify-public';
 if (is_link($output) || (file_exists($output) && realpath($output) !== $output)) {
     throw new RuntimeException('Le dossier de sortie doit se trouver à la racine du dépôt.');
@@ -83,11 +97,32 @@ if (is_dir($output)) {
 
 $site = require $root . '/content/site.php';
 $routes = ['/index.php / 301'];
-foreach (['index', '404', 'services', 'realisations', 'a-propos', 'actualites', 'contact', 'mentions-legales', 'confidentialite', 'conditions-utilisation'] as $page) {
+foreach (['index', '404', 'services', 'realisations', 'a-propos', 'actualites', 'contact', 'mentions-legales', 'confidentialite', 'conditions-utilisation', 'solar-house'] as $page) {
     writeOutput($output, $page . '.html', renderPage($page . '.php'));
-    if (!in_array($page, ['index', '404', 'contact'], true)) {
+    if (!in_array($page, ['index', '404', 'contact', 'solar-house'], true)) {
         $routes[] = "/{$page}.php /{$page}.html 200";
     }
+}
+
+$solarRoutes = [];
+foreach (['catalogue', 'contact', 'panier'] as $view) {
+    $file = "solar-house-{$view}.html";
+    writeOutput($output, $file, renderPage('solar-house.php', ['view' => $view]));
+    $solarRoutes[] = "/solar-house.php view={$view} /{$file} 200";
+}
+$solarCatalogue = require $root . '/solar-house/catalogue.php';
+foreach (array_keys($solarCatalogue) as $kit) {
+    $file = "kits-solaires/{$kit}.html";
+    writeOutput($output, $file, renderPage('solar-house.php', ['kit' => $kit]));
+    $solarRoutes[] = "/solar-house.php kit={$kit} /{$file} 200";
+}
+if ($solarShopUrl === null) {
+    writeOutput($output, 'kit-solaire-introuvable.html', renderPage('solar-house.php', ['kit' => 'introuvable']));
+    $solarRoutes[] = '/solar-house.php kit=:kit /kit-solaire-introuvable.html 404';
+    array_push($routes, ...$solarRoutes);
+    $routes[] = '/solar-house.php /solar-house.html 200';
+} else {
+    $routes[] = "/solar-house.php {$solarShopUrl} 302";
 }
 
 foreach (array_keys($site['projects']) as $slug) {

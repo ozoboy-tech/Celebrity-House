@@ -28,30 +28,13 @@
             <<?= $galleryTitleTag ?> id="gallery-title"><?= h($site['galleryHeading']) ?></<?= $galleryTitleTag ?>>
             <div class="grid grid-three">
               <?php foreach ($site['gallery'] as $image): ?>
-                <a href="<?= h(site_path($image['src'])) ?>" data-gallery-item data-caption="<?= h($image['caption']) ?>"
+                <a href="<?= h(site_path($image['src'])) ?>" data-gallery-item data-caption="<?= h($image['caption'] ?? '') ?>"
                    aria-label="<?= h($ui['viewImage'] . ' · ' . $image['alt']) ?>">
                   <?php media($image, 'spark', photoOnly: true); ?>
                 </a>
               <?php endforeach; ?>
             </div>
-            <dialog class="lightbox dark" aria-label="<?= h($site['galleryHeading']) ?>">
-              <div class="dialog-bar">
-                <p data-gallery-position aria-live="polite"></p>
-                <button class="icon-control" type="button" data-gallery-close aria-label="<?= h($ui['close']) ?>" autofocus><?= icon('close') ?></button>
-              </div>
-              <figure>
-                <img class="lightbox-image" alt="">
-                <figcaption class="dialog-bar" data-gallery-caption></figcaption>
-              </figure>
-              <?php if (count($site['gallery']) > 1): ?>
-                <div class="dialog-bar">
-                  <div class="gallery-controls">
-                    <button class="icon-control" type="button" data-gallery-previous aria-label="<?= h($ui['previous']) ?>"><?= icon('previous') ?></button>
-                    <button class="icon-control" type="button" data-gallery-next aria-label="<?= h($ui['next']) ?>"><?= icon('next') ?></button>
-                  </div>
-                </div>
-              <?php endif; ?>
-            </dialog>
+            <?php photo_lightbox($ui, count($site['gallery'])); ?>
           </section>
         <?php endif; ?>
       </div>

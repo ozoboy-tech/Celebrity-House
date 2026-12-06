@@ -16,6 +16,7 @@ $service = $site['services'][$project['serviceKey']] ?? null;
 $video = $project['approvedMedia']['video'] ?? $project['video'];
 $gallery = array_merge($project['gallery'], $project['approvedMedia']['photos'] ?? []);
 $cover = $project['image'];
+$photoCount = count($gallery) + (int) ($cover !== null);
 $sources = $project['sources'] ?? [];
 if ($cover !== null) {
     $site['seo']['image'] = $cover['src'];
@@ -27,7 +28,7 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
   <?php site_header($site); ?>
 
   <main class="section dark" id="contenu" tabindex="-1">
-    <div class="container project-story" data-project-detail>
+    <div class="container project-story" data-project-detail<?= $photoCount > 0 ? ' data-gallery' : '' ?>>
       <a class="text-link" href="<?= h(nav_url('realisations')) ?>">
         <?= icon('previous') ?> Toutes les réalisations
       </a>
@@ -40,7 +41,8 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
 
       <?php if ($cover !== null): ?>
         <figure class="project-cover">
-          <a href="<?= h(site_path($cover['src'])) ?>" aria-label="<?= h('Agrandir le visuel · ' . $cover['alt']) ?>">
+          <a href="<?= h(site_path($cover['src'])) ?>" data-gallery-item data-caption="<?= h($cover['caption'] ?? '') ?>"
+             aria-label="<?= h($site['ui']['viewImage'] . ' · ' . $cover['alt']) ?>">
             <?php media($cover, $project['icon'], 2, photoOnly: true); ?>
           </a>
           <?php if (!empty($cover['caption'])): ?>
@@ -86,8 +88,8 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
           <div class="grid grid-three project-photos">
             <?php foreach ($gallery as $photo): ?>
               <figure>
-                <a href="<?= h(site_path($photo['src'])) ?>"
-                   aria-label="<?= h('Agrandir la photo · ' . $photo['alt']) ?>">
+                <a href="<?= h(site_path($photo['src'])) ?>" data-gallery-item data-caption="<?= h($photo['caption'] ?? '') ?>"
+                   aria-label="<?= h($site['ui']['viewImage'] . ' · ' . $photo['alt']) ?>">
                   <?= image_tag($photo) ?>
                 </a>
                 <?php if (!empty($photo['caption'])): ?>
@@ -114,15 +116,21 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
             <?php elseif ($preview !== null): ?>
               <?= image_tag(array_merge($preview, ['alt' => ''])) ?>
             <?php endif; ?>
-            <span><?= $video !== null ? 'Lire la vidéo' : 'Voir la vidéo sur Facebook' ?> <?= icon('arrow') ?></span>
+            <span><?= $video !== null ? 'Lire la vidéo' : 'Voir la vidéo sur Facebook' ?> <?= icon($video !== null ? 'play' : 'arrow') ?></span>
           </a>
           <?php if ($video !== null): ?>
             <template data-video-player>
               <video class="project-video" controls playsinline preload="none" tabindex="0"
-                     aria-label="<?= h($project['title']) ?>" src="<?= h(site_path($video['src'])) ?>">
+                     aria-label="<?= h($project['title']) ?>"
+                     <?php if (!empty($video['poster'])): ?>poster="<?= h(site_path($video['poster'])) ?>"<?php endif; ?>>
+                <source src="<?= h(site_path($video['src'])) ?>"<?php if (!empty($video['type'])): ?> type="<?= h($video['type']) ?>"<?php endif; ?>>
+                <?php if (!empty($video['fallbackMp4'])): ?>
+                  <source src="<?= h(site_path($video['fallbackMp4'])) ?>" type="video/mp4">
+                <?php endif; ?>
                 <?php if (!empty($video['captions'])): ?>
                   <track kind="captions" srclang="fr" label="Français" src="<?= h(site_path($video['captions'])) ?>">
                 <?php endif; ?>
+                <a href="<?= h(site_path($video['fallbackMp4'] ?? $video['src'])) ?>">Ouvrir la vidéo</a>
               </video>
             </template>
             <?php if (!empty($video['description'])): ?>
@@ -149,6 +157,9 @@ site_head($site, $project['title'] . ' | ' . $site['name'], $project['descriptio
       <div class="actions">
         <?= button_link('Demander une prestation similaire', nav_url('contact') . '?realisation=' . rawurlencode($slug) . '#contact-form') ?>
       </div>
+      <?php if ($photoCount > 0): ?>
+        <?php photo_lightbox($site['ui'], $photoCount); ?>
+      <?php endif; ?>
     </div>
   </main>
 

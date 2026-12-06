@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <radialGradient id="sky" cx=".65" cy=".36" r=".72">
+      <stop stop-color="#634621"/>
+      <stop offset="1" stop-color="#19130f"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#f6deb0"/>
+      <stop offset="1" stop-color="#dcb250"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#534534"/>
+      <stop offset=".55" stop-color="#29241e"/>
+      <stop offset="1" stop-color="#171412"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="598" height="358" rx="30" fill="url(#sky)" stroke="#795d37" stroke-width="2"/>
+  <g fill="none" stroke="#e6c878" stroke-opacity=".24">
+    <circle cx="405" cy="113" r="69"/>
+    <circle cx="405" cy="113" r="84"/>
+    <path d="M405 13v16m100 84h-16m-168 0h-16m30-70 11 11m129 0 11-11"/>
+    <path d="M34 303h532M68 323h464" stroke-opacity=".2"/>
+  </g>
+  <circle cx="405" cy="113" r="53" fill="url(#sun)"/>
+  <path d="M248 240h32l-18 56h-37zm64 0h32l29 56h-37z" fill="#403025" stroke="#947044" stroke-width="2"/>
+  <path d="M207 296h185" stroke="#dcb250" stroke-width="3" stroke-linecap="round"/>
+  <path d="M138 132h265l88 130H50z" fill="url(#panel)" stroke="#dcb250" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M121 158h299m-322 33h345M75 226h392m-263-94-44 130m111-130v130m67-130 44 130" fill="none" stroke="#93764c" stroke-width="2"/>
+  <path d="M137 141h253M60 269h426" fill="none" stroke="#e6c878" stroke-opacity=".48" stroke-linecap="round"/>
+</svg>

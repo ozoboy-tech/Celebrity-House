@@ -50,11 +50,13 @@ function icon(string $name): string
         'nav-gallery' => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 5-4 3 2 3-3 3 3"/>',
         'nav-news' => '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8m-8 4h5"/>',
         'arrow' => '<path d="M6 18 18 6M8 6h10v10"/>',
+        'play' => '<path d="m8 5 12 7-12 7Z"/>',
         'next' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
         'previous' => '<path d="M20 12H5m6-6-6 6 6 6"/>',
         'menu' => '<path d="M4 8h16M4 16h16"/>',
         'close' => '<path d="m6 6 12 12M18 6 6 18"/>',
         'plus' => '<path d="M12 5v14M5 12h14"/>',
+        'minus' => '<path d="M5 12h14"/>',
         'megaphone' => '<path d="M4 10h5l9-4v12l-9-4H4zm4 4 2 5m11-9v4"/>',
         'people' => '<circle cx="9" cy="8" r="3"/><path d="M3 19v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5"/>',
         'spark' => '<path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/>',
@@ -133,6 +135,28 @@ function media(?array $image, string $icon, int $tone = 1, string $attributes = 
       <?= $image === null ? icon($icon) : image_tag($image) ?>
       <?php if (!$photoOnly && !empty($image['note'])): ?><span class="photo-label"><?= h($image['note']) ?></span><?php endif; ?>
     </div>
+    <?php
+}
+
+function photo_lightbox(array $ui, int $count): void
+{
+    ?>
+    <dialog class="lightbox dark" aria-label="Aperçu des photos">
+      <div class="dialog-bar">
+        <p data-gallery-position aria-live="polite"<?= $count < 2 ? ' hidden' : '' ?>></p>
+        <button class="icon-control lightbox-close" type="button" data-gallery-close aria-label="<?= h($ui['close']) ?>" autofocus><?= icon('close') ?></button>
+      </div>
+      <figure>
+        <img class="lightbox-image" alt="" decoding="async">
+        <figcaption class="lightbox-caption" data-gallery-caption hidden></figcaption>
+      </figure>
+      <?php if ($count > 1): ?>
+        <div class="dialog-bar gallery-controls">
+          <button class="icon-control" type="button" data-gallery-previous aria-label="<?= h($ui['previous']) ?>"><?= icon('previous') ?></button>
+          <button class="icon-control" type="button" data-gallery-next aria-label="<?= h($ui['next']) ?>"><?= icon('next') ?></button>
+        </div>
+      <?php endif; ?>
+    </dialog>
     <?php
 }
 

@@ -43,6 +43,49 @@ html {
   scroll-margin-top: 0;
 }
 
+.solar-house {
+  scroll-margin-top: var(--header);
+}
+
+.solar-house__layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding: clamp(1rem, 3vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--dark-soft);
+}
+
+.solar-house__copy {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+}
+
+.solar-house__copy h2 {
+  font-size: clamp(2.15rem, 5.5vw, 4.5rem);
+}
+
+.solar-house__copy p {
+  max-width: 48ch;
+  color: var(--light-text);
+}
+
+.solar-house__art {
+  width: 100%;
+  height: auto;
+  max-height: min(34vh, 22rem);
+  max-height: min(34svh, 22rem);
+  object-fit: contain;
+}
+
+@media (min-width: 700px) {
+  .solar-house__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
 .home-main > .section:not(.hero),
 .home-main > .cta-wrap {
   --section: clamp(1.5rem, 3.4vw, 3rem);

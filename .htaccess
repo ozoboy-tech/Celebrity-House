@@ -10,7 +10,7 @@ RewriteCond %{HTTP_HOST} !^(?:localhost|[^.:]+|.+\.(?:localhost|test|local)|127\
 RewriteCond %{HTTP_HOST} ^([a-z0-9.-]+|\[[a-f0-9:]+\])(?::\d+)?$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=308,END]
 
-RewriteRule ^(?:content|templates)(?:/|$) 404.php [END]
+RewriteRule ^(?:content|templates|solar-house)(?:/|$) 404.php [END]
 RewriteRule ^(robots\.txt|sitemap\.xml)$ templates/seo.php?resource=$1 [END]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
@@ -32,4 +32,5 @@ RewriteRule ^ 404.php [END]
     ExpiresByType image/png "access plus 1 week"
     ExpiresByType font/woff2 "access plus 1 month"
     ExpiresByType video/mp4 "access plus 1 week"
+    ExpiresByType video/webm "access plus 1 week"
 </IfModule>

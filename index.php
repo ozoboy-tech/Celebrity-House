@@ -56,6 +56,7 @@ site_head($site, $site['seo']['title'], $site['seo']['description'], home: true)
     </section>
 
     <?php require __DIR__ . '/templates/sections/a-propos.php'; ?>
+    <?php require __DIR__ . '/templates/sections/solar-house.php'; ?>
        
       	<?php require __DIR__ . '/templates/sections/services.php'; ?>
     <?php require __DIR__ . '/templates/sections/realisations.php'; ?>

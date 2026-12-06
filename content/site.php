@@ -206,11 +206,10 @@ $site = [
             'story' => 'Dans la vidéo publiée par Celebrity House Mali, on suit l’équipe sur le terrain pendant l’opération de promotion.',
             'icon' => 'megaphone',
             'image' => [
-                'src' => 'assets/images/chm-ideal-plus-groupe.webp',
-                'width' => 1448,
-                'height' => 1086,
-                'alt' => 'Photo de groupe avec, au centre, une femme présentant des boîtes de thé.',
-                'caption' => 'Photo d’équipe issue du dossier Tournoi du Peuple.',
+                'src' => 'assets/images/realisations/ideal-plus-promotion.webp',
+                'width' => 1080,
+                'height' => 607,
+                'alt' => 'Une femme tient un sac Idéal Plus devant un congélateur ouvert.',
             ],
             'videoPreview' => $photos['the-bamako'],
             'galleryTitle' => 'Visuels de dégustation',
@@ -440,12 +439,16 @@ $site = [
         'retention' => '',
         'sections' => [
             'Données et usage' => [
-                'Le formulaire utilise votre nom, votre numéro de rappel facultatif et votre brief, avec le type de projet et les précisions que vous renseignez. Ces informations servent à répondre à votre demande et à préparer les échanges sur la prestation.',
-                'Le navigateur assemble le message sur votre appareil. Le formulaire ne transmet pas ces champs au serveur du site.',
+                'Le formulaire de contact utilise votre nom, votre numéro de rappel facultatif et votre brief, avec le type de projet et les précisions que vous renseignez. Ces informations servent à répondre à votre demande et à préparer les échanges sur la prestation.',
+                'Le navigateur assemble le message de contact sur votre appareil avant l’ouverture de WhatsApp.',
             ],
             'Passage par WhatsApp et accès aux échanges' => [
                 'À l’ouverture du brouillon, les champs sont placés dans le lien transmis à WhatsApp. Vous pouvez relire et modifier le message avant de l’envoyer. WhatsApp traite les informations selon ses propres conditions.',
                 'Les personnes de l’agence qui répondent aux demandes accèdent aux messages envoyés sur ses canaux de contact.',
+            ],
+            'Demandes et commandes Solar House' => [
+                'Quand vous validez un panier Solar House, le serveur enregistre le nom, le téléphone, la ville, l’adresse, l’e-mail si vous l’indiquez et les détails du panier. Ces informations servent à traiter la demande, préparer la livraison et suivre la commande.',
+                'L’équipe accède aux dossiers dans l’administration de la boutique. Le navigateur conserve les références et quantités de votre panier pour vous permettre de le retrouver.',
             ],
             'Conservation' => [
                 'La durée de conservation des échanges par l’agence reste à préciser.',
