@@ -1,0 +1,325 @@
+[
+  {
+    "id": "kit-solaire-djiguya",
+    "nom": "Kit solaire Djiguya",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné aux ménages pour l’éclairage et les appareils courants.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "500 W–2 kW",
+      "taille_menage_recommandee_personnes": {
+        "min": 5,
+        "max": 8
+      },
+      "usages_annonces": [
+        "Éclairage LED pour la maison",
+        "Télévision",
+        "Ventilateurs",
+        "Réfrigérateur",
+        "Recharge de téléphones",
+        "Petits appareils, dont cuiseur et mixeur"
+      ],
+      "option_annoncee": "Box internet"
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 20 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 20 at 11.23.11.jpeg",
+        "zone": "Titre, bandeau « Capacité du kit », liste des usages et pictogramme « Box internet (en option) »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-petite-entreprise",
+    "nom": "Kit solaire Petite entreprise",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné aux petites entreprises pour l’éclairage et les équipements du quotidien.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "3–5 kW",
+      "usages_annonces": [
+        "Éclairage de boutique ou de bureau",
+        "Ordinateurs",
+        "Réfrigérateur",
+        "Caméras de surveillance",
+        "Ventilateurs",
+        "Recharge de téléphones",
+        "Imprimante et autres petits appareils"
+      ],
+      "exemples_de_lieux": [
+        "Boutique",
+        "Bureau",
+        "Restaurant",
+        "Salon de coiffure"
+      ],
+      "composition_exemple": {
+        "panneaux_solaires": {
+          "quantite_min": 2,
+          "quantite_max": 4,
+          "puissance_unitaire_w": 550
+        },
+        "onduleur_hybride": {
+          "puissance_annoncee": "3–5 kW"
+        },
+        "batteries": {
+          "technologies_mentionnees": [
+            "lithium",
+            "gel"
+          ],
+          "capacite_annoncee": "5–10 kWh"
+        },
+        "autres_elements": [
+          "Régulateur de charge",
+          "Câbles et accessoires",
+          "Éclairage LED et prises"
+        ]
+      }
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.10.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.10.jpeg",
+        "zone": "Titre, rubriques « Ce kit permet de », « Exemple d’utilisation », « Contenu du kit (exemple) » et « Capacité »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-camera",
+    "nom": "Kit solaire Caméra",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné à la surveillance autonome à distance.",
+    "caracteristiques": {
+      "connectivite_annoncee": "WiFi/4G",
+      "vision_nocturne": true,
+      "detection_mouvement": true,
+      "batterie_integree": true,
+      "resistance_intemperies_annoncee": true,
+      "surveillance_distance": "Sur téléphone"
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg",
+        "zone": "Encadré 1, « Kit solaire caméra »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-menage",
+    "nom": "Kit solaire Ménage",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné à l’éclairage de la maison et aux appareils essentiels.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "500 W–2 kW",
+      "usages_annonces": [
+        "Éclairage LED pour la maison",
+        "Télévision",
+        "Ventilateur",
+        "Recharge de téléphones",
+        "Petit réfrigérateur",
+        "Autres petits appareils"
+      ]
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg",
+        "zone": "Encadré 2, « Kit solaire ménage »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-ecole",
+    "nom": "Kit solaire École",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné à l’éclairage des salles de classe et aux équipements scolaires.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "2–5 kW",
+      "usages_annonces": [
+        "Éclairage des salles de classe",
+        "Ordinateurs",
+        "Vidéoprojecteur",
+        "Imprimante",
+        "Recharge de téléphones",
+        "Ventilateurs"
+      ]
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg",
+        "zone": "Encadré 3, « Kit solaire école »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-centre-de-sante",
+    "nom": "Kit solaire Centre de santé",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné à l’éclairage et à l’alimentation d’équipements d’un centre de santé.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "3–10 kW",
+      "usages_annonces": [
+        "Éclairage du centre",
+        "Réfrigérateur médical (conservation des vaccins mentionnée sur l’affiche)",
+        "Ordinateurs",
+        "Appareils médicaux",
+        "Recharge de téléphones",
+        "Ventilateurs"
+      ]
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg",
+        "zone": "Encadré 4, « Kit solaire centre de santé »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-entreprise",
+    "nom": "Kit solaire Entreprise",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné à l’éclairage des bureaux et à l’alimentation d’équipements professionnels.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "5–50 kW",
+      "usages_annonces": [
+        "Éclairage des bureaux",
+        "Ordinateurs et imprimantes",
+        "Climatisation",
+        "Machines et équipements"
+      ]
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg",
+        "zone": "Encadré 5, « Kit solaire entreprise »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  },
+  {
+    "id": "kit-solaire-agricole-rural",
+    "nom": "Kit solaire Agricole / rural",
+    "categorie": "kit solaire",
+    "marque_fabricant": "A_CONFIRMER",
+    "description_courte": "Kit destiné au pompage, à l’irrigation et à l’alimentation d’équipements en zone rurale.",
+    "caracteristiques": {
+      "capacite_kit_annoncee": "Selon vos besoins",
+      "usages_annonces": [
+        "Pompage d’eau solaire",
+        "Irrigation",
+        "Alimentation d’équipements agricoles",
+        "Éclairage"
+      ]
+    },
+    "prix_fcfa": "A_CONFIRMER",
+    "disponibilite": "A_CONFIRMER",
+    "images": [
+      "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg"
+    ],
+    "sources": [
+      {
+        "chemin": "C:/Users/HP/Desktop/ch/WhatsApp Image 2026-12-05 at 11.23.11.jpeg",
+        "zone": "Encadré 6, « Kit solaire agricole / rural »",
+        "champs": [
+          "nom",
+          "categorie",
+          "description_courte",
+          "caracteristiques",
+          "images"
+        ]
+      }
+    ],
+    "statut": "a_confirmer"
+  }
+]
